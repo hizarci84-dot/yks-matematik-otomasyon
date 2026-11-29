@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-11-28 14:56:47",
+  "last_published_date": "2026-11-29 14:55:46",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -135,18 +135,26 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematikte_formuller_neden_en_son_ogretilmeli.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "matematikte_hata_yapmanin_gizli_gucu",
       "title": "Matematikte Hata Yapmanın Gizli Gücü",
       "source_file": "Matematikte_Hata_Yapmanın_Gizli_Gücü.mp4",
       "sha256": "edd9a65374ab670c83cf44a8a8c39d386318c3f4616013c9777f4fbb96577613",
       "video_path": "dist/stories/short_videos/matematikte_hata_yapmanin_gizli_gucu.mp4",
-      "duration": 58.48,
-      "speed": 1.25
-    },
+      "published_at": "2026-11-29 14:55:46",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18417127624091494"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematikte_hata_yapmanin_gizli_gucu.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "soyut_matematigin_somut_gucu",
       "title": "Soyut Matematiğin Somut Gücü",
