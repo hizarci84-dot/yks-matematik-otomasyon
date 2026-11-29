@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-11-28",
+  "last_generated_date": "2026-11-29",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 1,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 1,
@@ -20,7 +20,10 @@
     "8f663bd5-5038-4723-bb16-1144540b8405": 1,
     "67f10212-d7ef-4040-9e60-68f5af007d0b": 1,
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 1,
-    "2b15b622-b580-4dec-a15c-1373e617a10a": 1
+    "2b15b622-b580-4dec-a15c-1373e617a10a": 1,
+    "7c1d8e15-d6e2-4979-8add-318459fb00af": 1,
+    "955950f7-0eaf-4582-99f8-cb603f8abdfb": 1,
+    "b59839a4-9436-4762-8d16-ab721047be1d": 1
   },
   "generated_history": [
     {
@@ -169,6 +172,27 @@
       "processed_video_path": "dist/stories/short_videos/bir_milyon_dolari_reddeden_deha.mp4",
       "duration": 58.48,
       "speed": 1.28
+    },
+    {
+      "date": "2026-11-29",
+      "generated_at": "2026-11-29 12:02:35",
+      "topic_title": "Matematik Sınavlarında Beynimiz Neden Kilitlenir?",
+      "planned_title": "Matematik Kaygısı Zihnini Nasıl Felç Eder?",
+      "artifact_id": "5a5582eb-6b2d-4284-9a7d-231e26e54714",
+      "source_ids": [
+        "7c1d8e15-d6e2-4979-8add-318459fb00af",
+        "955950f7-0eaf-4582-99f8-cb603f8abdfb",
+        "b59839a4-9436-4762-8d16-ab721047be1d"
+      ],
+      "source_titles": [
+        "RICHARD SKEMP'S LEARNING THEORY IN MATHEMATICS.pptx - Slideshare",
+        "Skemp's Theory in Mathematical Learning Ability Using Relational and Instrumental Understanding | Zenodo",
+        "Relational Understanding and Instrumental Understanding - ResearchGate"
+      ],
+      "raw_video_path": "hikaye videolari/Matematik_Sınavlarında_Beynimiz_Neden_Kilitlenir_.mp4",
+      "processed_video_path": "dist/stories/short_videos/matematik_sinavlarinda_beynimiz_neden_kilitlenir.mp4",
+      "duration": 58.5,
+      "speed": 1.32
     }
   ]
 }

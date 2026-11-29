@@ -254,6 +254,15 @@
       "video_path": "dist/stories/short_videos/bir_milyon_dolari_reddeden_deha.mp4",
       "duration": 58.48,
       "speed": 1.28
+    },
+    {
+      "slug": "matematik_sinavlarinda_beynimiz_neden_kilitlenir",
+      "title": "Matematik Sınavlarında Beynimiz Neden Kilitlenir",
+      "source_file": "Matematik_Sınavlarında_Beynimiz_Neden_Kilitlenir_.mp4",
+      "sha256": "201685b2b48e2992f30ccd7d1035b39c91d369e76a5861f1c2eb108b18c49e5c",
+      "video_path": "dist/stories/short_videos/matematik_sinavlarinda_beynimiz_neden_kilitlenir.mp4",
+      "duration": 58.5,
+      "speed": 1.32
     }
   ]
 }

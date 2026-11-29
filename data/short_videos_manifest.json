@@ -23,7 +23,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5243603,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "bir_milyon_dolari_reddeden_deha",
     "source_file": "Bir_Milyon_Doları_Reddeden_Deha.mp4",
     "sha256": "bf8047e3c0876adcfc2ac781127c009d500fea71f7e80bf698f2ef289096067c",
@@ -103,6 +103,21 @@
     "source_file": "Matematik_Neden_Sadece_Sayılar_Değildir_.mp4",
     "sha256": "017027fe960fd444512c3e5d1d2d84c23e1f3ec38bf3ba97f54cb5a459e779b5",
     "title": "Matematik Neden Sadece Sayılar Değildir"
+  },
+  {
+    "input_path": "hikaye videolari/Matematik_Sınavlarında_Beynimiz_Neden_Kilitlenir_.mp4",
+    "output_path": "dist/stories/short_videos/matematik_sinavlarinda_beynimiz_neden_kilitlenir.mp4",
+    "original_duration": 77.25,
+    "output_duration": 58.5,
+    "speed": 1.3205128205128205,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 6324246,
+    "skipped_existing": false,
+    "slug": "matematik_sinavlarinda_beynimiz_neden_kilitlenir",
+    "source_file": "Matematik_Sınavlarında_Beynimiz_Neden_Kilitlenir_.mp4",
+    "sha256": "201685b2b48e2992f30ccd7d1035b39c91d369e76a5861f1c2eb108b18c49e5c",
+    "title": "Matematik Sınavlarında Beynimiz Neden Kilitlenir"
   },
   {
     "input_path": "hikaye videolari/Matematik_Öğrenmenin_Altı_Aşaması.mp4",
