@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-11-29",
+  "last_generated_date": "2026-11-30",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 1,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 1,
@@ -23,7 +23,10 @@
     "2b15b622-b580-4dec-a15c-1373e617a10a": 1,
     "7c1d8e15-d6e2-4979-8add-318459fb00af": 1,
     "955950f7-0eaf-4582-99f8-cb603f8abdfb": 1,
-    "b59839a4-9436-4762-8d16-ab721047be1d": 1
+    "b59839a4-9436-4762-8d16-ab721047be1d": 1,
+    "bc6031cf-b586-44aa-aed8-5c21be773817": 1,
+    "f80e9467-eb78-47e4-8ffb-5aae41be5aa8": 1,
+    "01eb77a5-2eff-4445-9367-0c36bfcbf828": 1
   },
   "generated_history": [
     {
@@ -193,6 +196,27 @@
       "processed_video_path": "dist/stories/short_videos/matematik_sinavlarinda_beynimiz_neden_kilitlenir.mp4",
       "duration": 58.5,
       "speed": 1.32
+    },
+    {
+      "date": "2026-11-30",
+      "generated_at": "2026-11-30 16:02:14",
+      "topic_title": "Bütünleşik STEM: Matematik Dünyayı Nasıl Birbirine Bağlar?",
+      "planned_title": "Matematik Tek Başına Neden Eksik Kalır?",
+      "artifact_id": "d95c9552-6eae-489a-a800-c37c9cfdd655",
+      "source_ids": [
+        "bc6031cf-b586-44aa-aed8-5c21be773817",
+        "f80e9467-eb78-47e4-8ffb-5aae41be5aa8",
+        "01eb77a5-2eff-4445-9367-0c36bfcbf828"
+      ],
+      "source_titles": [
+        "STEM Education Across the Learning Continuum Early Childhood to Senior Secondary - ResearchGate",
+        "Sustaining STEM: A Framework for Effective STEM Education Across the Learning Continuum | Request PDF - ResearchGate",
+        "Science, Technology, Engineering and Mathematics (STEM) Education Specification For Primary and Special Schools - Curriculum Online"
+      ],
+      "raw_video_path": "hikaye videolari/Bütünleşik_STEM__Matematik_Dünyayı_Nasıl_Birbirine_Bağlar_.mp4",
+      "processed_video_path": "dist/stories/short_videos/butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar.mp4",
+      "duration": 58.5,
+      "speed": 1.3
     }
   ]
 }

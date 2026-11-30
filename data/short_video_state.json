@@ -271,6 +271,15 @@
       "video_path": "dist/stories/short_videos/matematik_sinavlarinda_beynimiz_neden_kilitlenir.mp4",
       "duration": 58.5,
       "speed": 1.32
+    },
+    {
+      "slug": "butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar",
+      "title": "Bütünleşik STEM  Matematik Dünyayı Nasıl Birbirine Bağlar",
+      "source_file": "Bütünleşik_STEM__Matematik_Dünyayı_Nasıl_Birbirine_Bağlar_.mp4",
+      "sha256": "846e8c65bee6304cb41baa5dfcbe9a827780620ff26307adf2a646199faea1e3",
+      "video_path": "dist/stories/short_videos/butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar.mp4",
+      "duration": 58.5,
+      "speed": 1.3
     }
   ]
 }

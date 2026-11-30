@@ -30,6 +30,21 @@
     "title": "Bir Milyon Doları Reddeden Deha"
   },
   {
+    "input_path": "hikaye videolari/Bütünleşik_STEM__Matematik_Dünyayı_Nasıl_Birbirine_Bağlar_.mp4",
+    "output_path": "dist/stories/short_videos/butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar.mp4",
+    "original_duration": 75.95,
+    "output_duration": 58.5,
+    "speed": 1.2982905982905983,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 4222578,
+    "skipped_existing": false,
+    "slug": "butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar",
+    "source_file": "Bütünleşik_STEM__Matematik_Dünyayı_Nasıl_Birbirine_Bağlar_.mp4",
+    "sha256": "846e8c65bee6304cb41baa5dfcbe9a827780620ff26307adf2a646199faea1e3",
+    "title": "Bütünleşik STEM  Matematik Dünyayı Nasıl Birbirine Bağlar"
+  },
+  {
     "input_path": "hikaye videolari/Dahilerin_Bile_Aşamadığı_Zihinsel_Eşikler.mp4",
     "output_path": "dist/stories/short_videos/dahilerin_bile_asamadigi_zihinsel_esikler.mp4",
     "original_duration": 84.89,
@@ -113,7 +128,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 6324246,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematik_sinavlarinda_beynimiz_neden_kilitlenir",
     "source_file": "Matematik_Sınavlarında_Beynimiz_Neden_Kilitlenir_.mp4",
     "sha256": "201685b2b48e2992f30ccd7d1035b39c91d369e76a5861f1c2eb108b18c49e5c",
