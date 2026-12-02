@@ -38,7 +38,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 4222578,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar",
     "source_file": "Bütünleşik_STEM__Matematik_Dünyayı_Nasıl_Birbirine_Bağlar_.mp4",
     "sha256": "846e8c65bee6304cb41baa5dfcbe9a827780620ff26307adf2a646199faea1e3",
@@ -88,6 +88,21 @@
     "source_file": "Geometrik_Benzerlik__Öklid_Bize_Ne_Öğretmedi_.mp4",
     "sha256": "bd02c17e9838f1b30e598be1553737146aac1595ac3676460ec1f27eb3d10c6a",
     "title": "Geometrik Benzerlik  Öklid Bize Ne Öğretmedi"
+  },
+  {
+    "input_path": "hikaye videolari/Gerçekçi_Matematik__Formüller_Nasıl_İnşa_Edilir_.mp4",
+    "output_path": "dist/stories/short_videos/gercekci_matematik_formuller_nasil_insa_edilir.mp4",
+    "original_duration": 78.55,
+    "output_duration": 58.5,
+    "speed": 1.3427350427350426,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5637769,
+    "skipped_existing": false,
+    "slug": "gercekci_matematik_formuller_nasil_insa_edilir",
+    "source_file": "Gerçekçi_Matematik__Formüller_Nasıl_İnşa_Edilir_.mp4",
+    "sha256": "c3bf58eb3c245d8e47dce179a9a7dd23a1701b951fb247d34d0eb52f48ab00c6",
+    "title": "Gerçekçi Matematik  Formüller Nasıl İnşa Edilir"
   },
   {
     "input_path": "hikaye videolari/İlişkisel_Anlama__Matematik_Neden_Ezber_Değildir_.mp4",
