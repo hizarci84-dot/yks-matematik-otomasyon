@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-11-30 18:07:13",
+  "last_published_date": "2026-12-02 00:56:47",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -169,18 +169,26 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/soyut_matematigin_somut_gucu.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "tyt_ve_ayt_matematiginin_gercek_mantigi",
       "title": "TYT ve AYT Matematiğinin Gerçek Mantığı",
       "source_file": "TYT_ve_AYT_Matematiğinin_Gerçek_Mantığı.mp4",
       "sha256": "6523a809e49174af838035c229bfeb54ff05df9d0287bd74c0b890027bc308d5",
       "video_path": "dist/stories/short_videos/tyt_ve_ayt_matematiginin_gercek_mantigi.mp4",
-      "duration": 58.48,
-      "speed": 1.15
-    },
+      "published_at": "2026-12-02 00:56:47",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17879314071585155"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/tyt_ve_ayt_matematiginin_gercek_mantigi.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "tuccarlar_sifiri_avrupa_ya_nasil_ogretti",
       "title": "Tüccarlar Sıfırı Avrupa ya Nasıl Öğretti",
