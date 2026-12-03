@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-02 00:56:47",
+  "last_published_date": "2026-12-03 06:03:29",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -186,18 +186,26 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/tyt_ve_ayt_matematiginin_gercek_mantigi.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "tuccarlar_sifiri_avrupa_ya_nasil_ogretti",
       "title": "Tüccarlar Sıfırı Avrupa ya Nasıl Öğretti",
       "source_file": "Tüccarlar_Sıfırı_Avrupa_ya_Nasıl_Öğretti_.mp4",
       "sha256": "4d6b5f5135f34cef6a0ae1170564e01fff2fbc98108927c683b1222396059465",
       "video_path": "dist/stories/short_videos/tuccarlar_sifiri_avrupa_ya_nasil_ogretti.mp4",
-      "duration": 58.48,
-      "speed": 1.14
-    },
+      "published_at": "2026-12-03 06:03:29",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18140260540709775"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/tuccarlar_sifiri_avrupa_ya_nasil_ogretti.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "verilerle_nasil_dogru_karar_aliriz",
       "title": "Verilerle Nasıl Doğru Karar Alırız",
