@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-02",
+  "last_generated_date": "2026-12-03",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 1,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 1,
@@ -18,12 +18,12 @@
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 1,
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 1,
     "8f663bd5-5038-4723-bb16-1144540b8405": 1,
-    "67f10212-d7ef-4040-9e60-68f5af007d0b": 1,
+    "67f10212-d7ef-4040-9e60-68f5af007d0b": 2,
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 1,
-    "2b15b622-b580-4dec-a15c-1373e617a10a": 1,
+    "2b15b622-b580-4dec-a15c-1373e617a10a": 2,
     "7c1d8e15-d6e2-4979-8add-318459fb00af": 1,
     "955950f7-0eaf-4582-99f8-cb603f8abdfb": 1,
-    "b59839a4-9436-4762-8d16-ab721047be1d": 1,
+    "b59839a4-9436-4762-8d16-ab721047be1d": 2,
     "bc6031cf-b586-44aa-aed8-5c21be773817": 1,
     "f80e9467-eb78-47e4-8ffb-5aae41be5aa8": 1,
     "01eb77a5-2eff-4445-9367-0c36bfcbf828": 1,
@@ -240,6 +240,27 @@
       "processed_video_path": "dist/stories/short_videos/gercekci_matematik_formuller_nasil_insa_edilir.mp4",
       "duration": 58.5,
       "speed": 1.34
+    },
+    {
+      "date": "2026-12-03",
+      "generated_at": "2026-12-03 08:15:44",
+      "topic_title": "Doğru Cevap Anlamak Demek Midir?",
+      "planned_title": "Benny Vakası: Doğru Çözmek Anlamak mıdır?",
+      "artifact_id": "23bb3300-2ba4-4bea-b937-0c0b566ca573",
+      "source_ids": [
+        "b59839a4-9436-4762-8d16-ab721047be1d",
+        "67f10212-d7ef-4040-9e60-68f5af007d0b",
+        "2b15b622-b580-4dec-a15c-1373e617a10a"
+      ],
+      "source_titles": [
+        "Relational Understanding and Instrumental Understanding - ResearchGate",
+        "matematik ve eğitim.pdf",
+        "matematik araştırma.pdf"
+      ],
+      "raw_video_path": "hikaye videolari/Doğru_Cevap_Anlamak_Demek_Midir_.mp4",
+      "processed_video_path": "dist/stories/short_videos/dogru_cevap_anlamak_demek_midir.mp4",
+      "duration": 58.48,
+      "speed": 1.29
     }
   ]
 }

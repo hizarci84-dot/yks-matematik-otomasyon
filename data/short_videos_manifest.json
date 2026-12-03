@@ -75,6 +75,21 @@
     "title": "Denklemlerin Ardındaki Asıl Mantık"
   },
   {
+    "input_path": "hikaye videolari/Doğru_Cevap_Anlamak_Demek_Midir_.mp4",
+    "output_path": "dist/stories/short_videos/dogru_cevap_anlamak_demek_midir.mp4",
+    "original_duration": 75.56,
+    "output_duration": 58.48,
+    "speed": 1.2916239316239317,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5696164,
+    "skipped_existing": false,
+    "slug": "dogru_cevap_anlamak_demek_midir",
+    "source_file": "Doğru_Cevap_Anlamak_Demek_Midir_.mp4",
+    "sha256": "7880097939453b6518412dc661a1b6fe42b97eae9dcd6df1c71f2b585ff8f909",
+    "title": "Doğru Cevap Anlamak Demek Midir"
+  },
+  {
     "input_path": "hikaye videolari/Geometrik_Benzerlik__Öklid_Bize_Ne_Öğretmedi_.mp4",
     "output_path": "dist/stories/short_videos/geometrik_benzerlik_oklid_bize_ne_ogretmedi.mp4",
     "original_duration": 77.37,
@@ -98,7 +113,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5637769,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "gercekci_matematik_formuller_nasil_insa_edilir",
     "source_file": "Gerçekçi_Matematik__Formüller_Nasıl_İnşa_Edilir_.mp4",
     "sha256": "c3bf58eb3c245d8e47dce179a9a7dd23a1701b951fb247d34d0eb52f48ab00c6",
