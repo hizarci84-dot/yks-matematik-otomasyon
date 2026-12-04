@@ -83,7 +83,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5696164,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "dogru_cevap_anlamak_demek_midir",
     "source_file": "Doğru_Cevap_Anlamak_Demek_Midir_.mp4",
     "sha256": "7880097939453b6518412dc661a1b6fe42b97eae9dcd6df1c71f2b585ff8f909",
@@ -238,6 +238,21 @@
     "source_file": "Matematikte_Hata_Yapmanın_Gizli_Gücü.mp4",
     "sha256": "edd9a65374ab670c83cf44a8a8c39d386318c3f4616013c9777f4fbb96577613",
     "title": "Matematikte Hata Yapmanın Gizli Gücü"
+  },
+  {
+    "input_path": "hikaye videolari/Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
+    "output_path": "dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
+    "original_duration": 85.89,
+    "output_duration": 58.5,
+    "speed": 1.4682051282051283,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5701922,
+    "skipped_existing": false,
+    "slug": "matematigin_sessiz_muzigi_iliskisel_anlama",
+    "source_file": "Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
+    "sha256": "ebef892ade93794c5731be70c0952695d0e27392beabbf0ef15d7a609bf285f3",
+    "title": "Matematiğin Sessiz Müziği  İlişkisel Anlama"
   },
   {
     "input_path": "hikaye videolari/Sorular_Değişince_Neden_Donup_Kalıyorsun_.mp4",

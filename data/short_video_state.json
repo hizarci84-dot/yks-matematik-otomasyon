@@ -322,6 +322,15 @@
       "video_path": "dist/stories/short_videos/dogru_cevap_anlamak_demek_midir.mp4",
       "duration": 58.48,
       "speed": 1.29
+    },
+    {
+      "slug": "matematigin_sessiz_muzigi_iliskisel_anlama",
+      "title": "Matematiğin Sessiz Müziği  İlişkisel Anlama",
+      "source_file": "Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
+      "sha256": "ebef892ade93794c5731be70c0952695d0e27392beabbf0ef15d7a609bf285f3",
+      "video_path": "dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
+      "duration": 58.5,
+      "speed": 1.47
     }
   ]
 }
