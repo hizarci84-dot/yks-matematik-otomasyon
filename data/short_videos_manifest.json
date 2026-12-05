@@ -248,7 +248,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5701922,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematigin_sessiz_muzigi_iliskisel_anlama",
     "source_file": "Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
     "sha256": "ebef892ade93794c5731be70c0952695d0e27392beabbf0ef15d7a609bf285f3",
@@ -358,6 +358,21 @@
     "source_file": "Yeni_Nesil_Sorularda_Neden_Takılıyorsun_.mp4",
     "sha256": "35304fcd636643375aa0a9d12a0e5e9ac57eef340144b31d0a0fa31e2ceb7b51",
     "title": "Yeni Nesil Sorularda Neden Takılıyorsun"
+  },
+  {
+    "input_path": "hikaye videolari/Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
+    "output_path": "dist/stories/short_videos/cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar.mp4",
+    "original_duration": 76.39,
+    "output_duration": 58.5,
+    "speed": 1.3058119658119658,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5332227,
+    "skipped_existing": false,
+    "slug": "cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar",
+    "source_file": "Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
+    "sha256": "851f69d38f03ea9c1688ee1aa0995038fef311796f000f07edc327029eb7b980",
+    "title": "Çözüm Meclisi  Fikrini Savunmak Matematiği Nasıl Kalıcı Kılar"
   },
   {
     "input_path": "hikaye videolari/Öğrenci_Öğretmenini_Neden_Aşmalıdır.mp4",

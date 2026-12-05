@@ -339,6 +339,15 @@
       "video_path": "dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
       "duration": 58.5,
       "speed": 1.47
+    },
+    {
+      "slug": "cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar",
+      "title": "Çözüm Meclisi  Fikrini Savunmak Matematiği Nasıl Kalıcı Kılar",
+      "source_file": "Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
+      "sha256": "851f69d38f03ea9c1688ee1aa0995038fef311796f000f07edc327029eb7b980",
+      "video_path": "dist/stories/short_videos/cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar.mp4",
+      "duration": 58.5,
+      "speed": 1.31
     }
   ]
 }

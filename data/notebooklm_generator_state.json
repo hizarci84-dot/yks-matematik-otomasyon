@@ -1,7 +1,7 @@
 {
-  "last_generated_date": "2026-12-04",
+  "last_generated_date": "2026-12-05",
   "source_usage_counts": {
-    "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 1,
+    "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 1,
     "eaee5f38-e370-410a-8fbd-9957a00ce486": 2,
     "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 1,
@@ -19,8 +19,8 @@
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 1,
     "8f663bd5-5038-4723-bb16-1144540b8405": 1,
     "67f10212-d7ef-4040-9e60-68f5af007d0b": 2,
-    "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 1,
-    "2b15b622-b580-4dec-a15c-1373e617a10a": 2,
+    "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
+    "2b15b622-b580-4dec-a15c-1373e617a10a": 3,
     "7c1d8e15-d6e2-4979-8add-318459fb00af": 2,
     "955950f7-0eaf-4582-99f8-cb603f8abdfb": 1,
     "b59839a4-9436-4762-8d16-ab721047be1d": 2,
@@ -29,7 +29,8 @@
     "01eb77a5-2eff-4445-9367-0c36bfcbf828": 1,
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 1,
-    "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 1
+    "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 1,
+    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 1
   },
   "generated_history": [
     {
@@ -283,6 +284,29 @@
       "processed_video_path": "dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
       "duration": 58.5,
       "speed": 1.47
+    },
+    {
+      "date": "2026-12-05",
+      "generated_at": "2026-12-05 11:24:59",
+      "topic_title": "Çözüm Meclisi: Fikrini Savunmak Matematiği Nasıl Kalıcı Kılar?",
+      "planned_title": "Çözüm Meclisi: Matematik Neden Tartışılarak Öğrenilir?",
+      "artifact_id": "a4c2250b-7741-455c-b11a-e43a92e09736",
+      "source_ids": [
+        "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5",
+        "2a0a3af1-e318-4a1d-b62d-ee63b5085599",
+        "2b15b622-b580-4dec-a15c-1373e617a10a",
+        "a278d2fd-c188-4565-aa9e-17a4a27b7c51"
+      ],
+      "source_titles": [
+        "matematik ve hayat.pdf",
+        "(PDF) History of Mathematics in Mathematics Education: Recent developments",
+        "matematik araştırma.pdf",
+        "okumalık.pdf"
+      ],
+      "raw_video_path": "hikaye videolari/Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
+      "processed_video_path": "dist/stories/short_videos/cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar.mp4",
+      "duration": 58.5,
+      "speed": 1.31
     }
   ]
 }
