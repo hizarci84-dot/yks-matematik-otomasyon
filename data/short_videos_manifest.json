@@ -15,6 +15,21 @@
     "title": "357 Yıllık Hatayı Düzeltmek"
   },
   {
+    "input_path": "hikaye videolari/Algısal_Çeşitlilik__YKS_Matematikte_Ezber_Neden_Çöker_.mp4",
+    "output_path": "dist/stories/short_videos/algisal_cesitlilik_yks_matematikte_ezber_neden_coker.mp4",
+    "original_duration": 75.4,
+    "output_duration": 58.48,
+    "speed": 1.288888888888889,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 6612065,
+    "skipped_existing": false,
+    "slug": "algisal_cesitlilik_yks_matematikte_ezber_neden_coker",
+    "source_file": "Algısal_Çeşitlilik__YKS_Matematikte_Ezber_Neden_Çöker_.mp4",
+    "sha256": "1771b164f1c4ab8361b77e57dce1d6d3dc290eecd1b3dfc771933bf72c5f7b17",
+    "title": "Algısal Çeşitlilik  YKS Matematikte Ezber Neden Çöker"
+  },
+  {
     "input_path": "hikaye videolari/Bir_Milyon_Doları_Reddeden_Deha.mp4",
     "output_path": "dist/stories/short_videos/bir_milyon_dolari_reddeden_deha.mp4",
     "original_duration": 74.7,
@@ -368,7 +383,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5332227,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar",
     "source_file": "Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
     "sha256": "851f69d38f03ea9c1688ee1aa0995038fef311796f000f07edc327029eb7b980",

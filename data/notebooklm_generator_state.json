@@ -1,10 +1,10 @@
 {
-  "last_generated_date": "2026-12-05",
+  "last_generated_date": "2026-12-06",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 1,
     "eaee5f38-e370-410a-8fbd-9957a00ce486": 2,
-    "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 1,
+    "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 2,
     "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 1,
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
     "7e87d29b-41a5-42c2-882f-5e02f49833c0": 1,
@@ -30,7 +30,9 @@
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 1,
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 1,
-    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 1
+    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 1,
+    "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 1,
+    "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 1
   },
   "generated_history": [
     {
@@ -307,6 +309,27 @@
       "processed_video_path": "dist/stories/short_videos/cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar.mp4",
       "duration": 58.5,
       "speed": 1.31
+    },
+    {
+      "date": "2026-12-06",
+      "generated_at": "2026-12-06 12:08:01",
+      "topic_title": "Algısal Çeşitlilik: YKS Matematikte Ezber Neden Çöker?",
+      "planned_title": "Matematikte Derin Bakis: Stagecoach: The Influential Zoltán Diénès",
+      "artifact_id": "9b99deea-44de-4c4a-be2e-160b540b3c25",
+      "source_ids": [
+        "57cbeb3c-28ea-4396-82be-70f7fe8594b0",
+        "47d0b56f-100f-4c77-90a4-3e5d350a77d4",
+        "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a"
+      ],
+      "source_titles": [
+        "Stagecoach: The Influential Zoltán Diénès - Mathematical Association",
+        "Zoltan Dienes books - MacTutor History of Mathematics - University of St Andrews",
+        "Dienes' Principles and Six Stages of Maths Learning | CTET - ExamAtlas"
+      ],
+      "raw_video_path": "hikaye videolari/Algısal_Çeşitlilik__YKS_Matematikte_Ezber_Neden_Çöker_.mp4",
+      "processed_video_path": "dist/stories/short_videos/algisal_cesitlilik_yks_matematikte_ezber_neden_coker.mp4",
+      "duration": 58.48,
+      "speed": 1.29
     }
   ]
 }
