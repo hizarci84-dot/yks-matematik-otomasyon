@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-05 15:04:50",
+  "last_published_date": "2026-12-06 15:04:26",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -237,18 +237,26 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/ogrenci_ogretmenini_neden_asmalidir.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "dahilerin_bile_asamadigi_zihinsel_esikler",
       "title": "Dahilerin Bile Aşamadığı Zihinsel Eşikler",
       "source_file": "Dahilerin_Bile_Aşamadığı_Zihinsel_Eşikler.mp4",
       "sha256": "dd815f0baa954837d648c43fb0430377d732326c8dfd7ba9ded2632bd32caeae",
       "video_path": "dist/stories/short_videos/dahilerin_bile_asamadigi_zihinsel_esikler.mp4",
-      "duration": 58.5,
-      "speed": 1.45
-    },
+      "published_at": "2026-12-06 15:04:26",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17899673361617359"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/dahilerin_bile_asamadigi_zihinsel_esikler.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "matematik_ogrenmenin_alti_asamasi",
       "title": "Matematik Öğrenmenin Altı Aşaması",
