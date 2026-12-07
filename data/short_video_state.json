@@ -381,6 +381,15 @@
       "video_path": "dist/stories/short_videos/algisal_cesitlilik_yks_matematikte_ezber_neden_coker.mp4",
       "duration": 58.48,
       "speed": 1.29
+    },
+    {
+      "slug": "cember_denklemi_aslinda_nedir",
+      "title": "Çember Denklemi Aslında Nedir",
+      "source_file": "Çember_Denklemi_Aslında_Nedir_.mp4",
+      "sha256": "9268cd4465b05e7c1d7c352e49c22280c85d73022359e04f7618560146005cdf",
+      "video_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
+      "duration": 58.5,
+      "speed": 1.22
     }
   ]
 }

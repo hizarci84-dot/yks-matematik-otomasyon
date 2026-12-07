@@ -1,14 +1,14 @@
 {
-  "last_generated_date": "2026-12-06",
+  "last_generated_date": "2026-12-07",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
-    "306e11b8-7766-47ed-85b1-e695ee08e18d": 1,
+    "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
     "eaee5f38-e370-410a-8fbd-9957a00ce486": 2,
     "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 2,
     "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 1,
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
     "7e87d29b-41a5-42c2-882f-5e02f49833c0": 1,
-    "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 1,
+    "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 2,
     "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 1,
     "883cce4b-aec6-4275-8df7-e50343e62505": 1,
     "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 1,
@@ -17,7 +17,7 @@
     "5c31171e-6069-412b-a460-9ec1a7b88998": 1,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 1,
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 1,
-    "8f663bd5-5038-4723-bb16-1144540b8405": 1,
+    "8f663bd5-5038-4723-bb16-1144540b8405": 2,
     "67f10212-d7ef-4040-9e60-68f5af007d0b": 2,
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
     "2b15b622-b580-4dec-a15c-1373e617a10a": 3,
@@ -330,6 +330,27 @@
       "processed_video_path": "dist/stories/short_videos/algisal_cesitlilik_yks_matematikte_ezber_neden_coker.mp4",
       "duration": 58.48,
       "speed": 1.29
+    },
+    {
+      "date": "2026-12-07",
+      "generated_at": "2026-12-07 21:45:22",
+      "topic_title": "Çember Denklemi Aslında Nedir?",
+      "planned_title": "Matematikte Derin Bakis: Framework for Equitable Opportunities to L",
+      "artifact_id": "4206c925-f4d5-4131-9aa6-c456e97941f3",
+      "source_ids": [
+        "8f663bd5-5038-4723-bb16-1144540b8405",
+        "306e11b8-7766-47ed-85b1-e695ee08e18d",
+        "12e84435-0a8d-4ba0-a5d2-9b71b0e39926"
+      ],
+      "source_titles": [
+        "Framework for Equitable Opportunities to Learn in STEM - Institute of Education Sciences",
+        "HISTORY OF MATHEMATICS IN MATHEMATICS EDUCATION: - Publimath",
+        "MAARİF MODELİ - Öğretim Programları"
+      ],
+      "raw_video_path": "hikaye videolari/Çember_Denklemi_Aslında_Nedir_.mp4",
+      "processed_video_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
+      "duration": 58.5,
+      "speed": 1.22
     }
   ]
 }

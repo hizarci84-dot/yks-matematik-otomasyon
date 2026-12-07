@@ -23,7 +23,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 6612065,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "algisal_cesitlilik_yks_matematikte_ezber_neden_coker",
     "source_file": "Algısal_Çeşitlilik__YKS_Matematikte_Ezber_Neden_Çöker_.mp4",
     "sha256": "1771b164f1c4ab8361b77e57dce1d6d3dc290eecd1b3dfc771933bf72c5f7b17",
@@ -373,6 +373,21 @@
     "source_file": "Yeni_Nesil_Sorularda_Neden_Takılıyorsun_.mp4",
     "sha256": "35304fcd636643375aa0a9d12a0e5e9ac57eef340144b31d0a0fa31e2ceb7b51",
     "title": "Yeni Nesil Sorularda Neden Takılıyorsun"
+  },
+  {
+    "input_path": "hikaye videolari/Çember_Denklemi_Aslında_Nedir_.mp4",
+    "output_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
+    "original_duration": 71.35,
+    "output_duration": 58.5,
+    "speed": 1.2196581196581195,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 7421898,
+    "skipped_existing": false,
+    "slug": "cember_denklemi_aslinda_nedir",
+    "source_file": "Çember_Denklemi_Aslında_Nedir_.mp4",
+    "sha256": "9268cd4465b05e7c1d7c352e49c22280c85d73022359e04f7618560146005cdf",
+    "title": "Çember Denklemi Aslında Nedir"
   },
   {
     "input_path": "hikaye videolari/Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
