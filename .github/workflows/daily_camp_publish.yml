@@ -2,11 +2,16 @@
 
 on:
   schedule:
-    # Off-minute staggered crons avoid :00 GitHub queue spikes; run_next_short_video is idempotent per TSİ day
-    - cron: '19 6 * * *'   # 09:19 TSİ (Ana sabah saati)
-    - cron: '37 10 * * *'  # 13:37 TSİ (1. yedek kontrol)
-    - cron: '23 14 * * *'  # 17:23 TSİ (2. yedek kontrol)
-    - cron: '41 17 * * *'  # 20:41 TSİ (3. yedek akşam emniyeti)
+    # GitHub Actions 10-14 saat kuyruk gecikmesini telafi etmek icin erken + gunduz/aksam kademeli tetikleyiciler.
+    # 08:00-23:59 TSİ disinda erken uyananlar pip kurulumundan once 2 saniyede atlar; gun icindeki ilk uyanan paylasir.
+    - cron: '13 21 * * *'
+    - cron: '29 23 * * *'
+    - cron: '41 1 * * *'
+    - cron: '17 4 * * *'
+    - cron: '19 6 * * *'
+    - cron: '37 10 * * *'
+    - cron: '23 14 * * *'
+    - cron: '41 17 * * *'
   workflow_dispatch:
     inputs:
       day_override:
@@ -46,18 +51,61 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: ⏱️ TSİ Saat Penceresi ve Aynı Gün Kontrolü
+        id: gate
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+
+          tr_tz = timezone(timedelta(hours=3))
+          now_tr = datetime.now(tr_tz)
+          today_tr = now_tr.strftime("%Y-%m-%d")
+          event_name = "${{ github.event_name }}"
+
+          should_run = True
+          if event_name == "schedule":
+              if not (8 <= now_tr.hour <= 23):
+                  print(f"Erken saat ({now_tr.strftime('%H:%M')} TSİ) atlanıyor; 08:00-23:59 TSİ bekleniyor.")
+                  should_run = False
+              elif os.path.exists("data/state.json") and os.path.exists("data/short_video_state.json"):
+                  st = json.load(open("data/state.json", encoding="utf-8"))
+                  if st.get("current_day", 1) > st.get("total_days", 97):
+                      sv = json.load(open("data/short_video_state.json", encoding="utf-8"))
+                      last_tr = sv.get("last_published_date_tr")
+                      if not last_tr and sv.get("last_published_date"):
+                          raw = str(sv["last_published_date"]).strip()
+                          if "TSİ" in raw:
+                              last_tr = raw[:10]
+                          else:
+                              try:
+                                  dt_utc = datetime.strptime(raw[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+                                  last_tr = dt_utc.astimezone(tr_tz).strftime("%Y-%m-%d")
+                              except ValueError:
+                                  last_tr = raw[:10]
+                      if last_tr == today_tr:
+                          print(f"Short video story already published today ({today_tr} TSİ). Skipping.")
+                          should_run = False
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"should_run={'true' if should_run else 'false'}\n")
+          EOF
+
       - name: 🐍 Python Ortamını Kur
+        if: steps.gate.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
 
       - name: 📦 Gereksinimleri Yükle
+        if: steps.gate.outputs.should_run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: 🔍 Gizli Anahtar Kontrolü (Debug Secrets)
+        if: steps.gate.outputs.should_run == 'true'
         env:
           HAS_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID != '' }}
           HAS_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN != '' }}
@@ -74,6 +122,7 @@ jobs:
           fi
 
       - name: 🚀 Günlük Hikayeyi Üret ve Instagram'a Gönder
+        if: steps.gate.outputs.should_run == 'true'
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -97,6 +146,7 @@ jobs:
           python publisher/instagram_publisher.py $ARGS
 
       - name: 💾 Durumu ve Üretilen Görselleri Kaydet (Git Commit & Push)
+        if: steps.gate.outputs.should_run == 'true'
         run: |
           git config --global user.name "Müfit Hoca Bot"
           git config --global user.email "bot@mufithocailematematik.com"
