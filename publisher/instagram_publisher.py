@@ -446,8 +446,48 @@ class InstagramPublisher:
         except Exception as exc:
             print(f"  -> Git push note: {exc}")
 
-    def publish_carousel_post(self, image_paths, caption, use_github_cdn=True):
-        """Publishes a multi-slide image carousel to Instagram Feed via Meta Graph API."""
+    DEFAULT_ANTALYA_LOCATION_ID = "114957048520360"
+
+    def _resolve_location_id(self, location_query="Antalya", explicit_id=None):
+        """Resolves Meta Facebook Place Page ID (location_id) with Antalya fallback."""
+        if explicit_id:
+            return str(explicit_id).strip()
+
+        env_loc = os.environ.get("INSTAGRAM_LOCATION_ID", "").strip()
+        if env_loc:
+            return env_loc
+
+        if not location_query:
+            return None
+
+        query_clean = location_query.strip()
+        try:
+            res = requests.get(
+                "https://graph.facebook.com/v20.0/pages/search",
+                params={
+                    "q": query_clean,
+                    "fields": "id,name,location",
+                    "limit": 5,
+                    "access_token": self.access_token,
+                },
+                timeout=15,
+            )
+            data = res.json() if res.ok else {}
+            for place in data.get("data", []):
+                loc = place.get("location") or {}
+                if place.get("id") and ("latitude" in loc or "longitude" in loc):
+                    print(f"  -> Resolved Meta location '{place.get('name')}': {place['id']}")
+                    return str(place["id"])
+        except Exception as exc:
+            print(f"  -> Meta pages/search skipped ({exc})")
+
+        if query_clean.lower() == "antalya":
+            print(f"  -> Using verified Antalya default location_id: {self.DEFAULT_ANTALYA_LOCATION_ID}")
+            return self.DEFAULT_ANTALYA_LOCATION_ID
+        return None
+
+    def publish_carousel_post(self, image_paths, caption, location_query="Antalya", location_id=None, use_github_cdn=True):
+        """Publishes a multi-slide image carousel (with caption + location_id) to Instagram Feed."""
         self._require_credentials()
         if len(image_paths) < 2 or len(image_paths) > 10:
             raise ValueError(f"Carousel requires 2..10 images, got {len(image_paths)}")
@@ -458,11 +498,13 @@ class InstagramPublisher:
         print("\n==================================================")
         print("🎠 PUBLISHING FEED CAROUSEL VIA META GRAPH API")
         print(f"Target Account ID: {self.account_id}")
-        print(f"Slides: {len(image_paths)}")
+        print(f"Slides: {len(image_paths)} | Location: {location_query or location_id or 'None'}")
         print("==================================================")
 
         if use_github_cdn:
             self._push_maarif_assets(image_paths)
+
+        resolved_location_id = self._resolve_location_id(location_query=location_query, explicit_id=location_id)
 
         child_ids = []
         image_urls = []
@@ -479,14 +521,25 @@ class InstagramPublisher:
             child_ids.append(child_id)
 
         print(f"\n[Carousel Parent] Assembling {len(child_ids)} children...")
-        carousel_container_id = self._create_media_container(
-            {
-                "media_type": "CAROUSEL",
-                "children": ",".join(child_ids),
-                "caption": caption,
-            },
-            timeout=30,
-        )
+        parent_payload = {
+            "media_type": "CAROUSEL",
+            "children": ",".join(child_ids),
+            "caption": caption,
+        }
+        applied_location_id = resolved_location_id
+        if resolved_location_id:
+            parent_payload["location_id"] = resolved_location_id
+
+        try:
+            carousel_container_id = self._create_media_container(parent_payload, timeout=30)
+        except Exception as loc_err:
+            if "location_id" in parent_payload:
+                print(f"  ⚠️ Meta location_id ({applied_location_id}) rejected ({loc_err}); retrying without location tag...")
+                parent_payload.pop("location_id", None)
+                applied_location_id = None
+                carousel_container_id = self._create_media_container(parent_payload, timeout=30)
+            else:
+                raise
         print(f"  -> Parent carousel container created: {carousel_container_id}. Waiting for Meta...")
         self._wait_for_container_ready(carousel_container_id, label="Feed Carousel", max_polls=20, poll_interval=3)
 
@@ -498,11 +551,20 @@ class InstagramPublisher:
             "method": "official_meta_graph_api_carousel",
             "post_id": published_id,
             "carousel_container_id": carousel_container_id,
+            "location_id": applied_location_id,
             "child_ids": child_ids,
             "image_urls": image_urls,
         }
 
-    def run_daily_maarif_post(self, post_num=None, dry_run=False, force=False, use_github_cdn=True):
+    def run_daily_maarif_post(
+        self,
+        post_num=None,
+        dry_run=False,
+        force=False,
+        location_query="Antalya",
+        location_id=None,
+        use_github_cdn=True,
+    ):
         """Generates & publishes next 9-12 Maarif Modeli Mathematics 4-slide Carousel post."""
         curriculum = self._load_json_file(self.maarif_curriculum_file, [])
         if not curriculum:
@@ -547,13 +609,26 @@ class InstagramPublisher:
 
         if dry_run:
             print("\n🧪 DRY-RUN MODE: Skipping Meta Graph API publish & state mutation.")
+            print(f"Location target: {location_query or location_id or 'None'} (default ID: {self.DEFAULT_ANTALYA_LOCATION_ID})")
             print("Generated Slides:")
             for sp in slide_paths:
                 print(f"  -> {sp}")
             print("\nCaption Preview:\n" + caption)
-            return {"status": "dry_run", "post_num": post["post_num"], "slide_paths": slide_paths, "caption": caption}
+            return {
+                "status": "dry_run",
+                "post_num": post["post_num"],
+                "slide_paths": slide_paths,
+                "caption": caption,
+                "location_query": location_query,
+            }
 
-        result = self.publish_carousel_post(slide_paths, caption=caption, use_github_cdn=use_github_cdn)
+        result = self.publish_carousel_post(
+            slide_paths,
+            caption=caption,
+            location_query=location_query,
+            location_id=location_id,
+            use_github_cdn=use_github_cdn,
+        )
 
         state.setdefault("published_posts", []).append(
             {
@@ -561,6 +636,8 @@ class InstagramPublisher:
                 "id": post["id"],
                 "grade": post["grade"],
                 "topic": post["topic"],
+                "location": location_query or "Antalya",
+                "location_id": result.get("location_id"),
                 "published_at": now_tr.strftime("%Y-%m-%d %H:%M:%S TSİ"),
                 "post_id": result["post_id"],
             }
@@ -587,6 +664,9 @@ if __name__ == "__main__":
     parser.add_argument("--maarif-dry-run", action="store_true", help="Render Maarif Carousel slides & caption locally without publishing")
     parser.add_argument("--maarif-num", type=int, default=None, help="Override Maarif post_num (1-80)")
     parser.add_argument("--maarif-force", action="store_true", help="Allow publishing even if already published today")
+    parser.add_argument("--location-query", default="Antalya", help="Instagram geo-tag place name (default: Antalya)")
+    parser.add_argument("--location-id", default=None, help="Explicit Meta Facebook Place Page ID for Instagram location")
+    parser.add_argument("--no-location", action="store_true", help="Disable attaching location_id on Instagram Feed post")
     args = parser.parse_args()
 
     publisher = InstagramPublisher()
@@ -597,6 +677,8 @@ if __name__ == "__main__":
                 post_num=args.maarif_num,
                 dry_run=args.maarif_dry_run,
                 force=args.maarif_force,
+                location_query=None if args.no_location else args.location_query,
+                location_id=None if args.no_location else args.location_id,
                 use_github_cdn=True,
             )
         elif args.short_video:

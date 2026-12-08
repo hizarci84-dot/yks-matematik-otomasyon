@@ -707,10 +707,19 @@ class MaarifCarouselGenerator:
         et = post["example_or_trap"]
         q = post["question"]
         pt = MaarifCarouselGenerator.prettify_caption_text
+        summary_lines = "\n".join(
+            f"🔹 {pt(sp['title'])}: {pt(sp['body'])}"
+            for sp in post.get("summary_points", [])[:3]
+        )
+        tags = post.get("hashtags", "").strip()
+        if "#antalya" not in tags.lower():
+            tags = f"{tags} #antalya".strip()
         return (
             f"📌 {post['grade_label']} MATEMATİK | {pt(post['topic'])}\n"
-            f"({post['theme']} • {post['outcome_code']})\n\n"
+            f"📚 {post['theme']} • Kazanım: {post['outcome_code']}\n\n"
             f"💡 {pt(post['hook'])}\n\n"
+            f"📝 Kısa Konu Özeti:\n"
+            f"{summary_lines}\n\n"
             f"🎯 Günün Püf Noktası ({pt(et['title'])}):\n"
             f"{pt(et['takeaway'])}\n\n"
             f"👇 4. slayttaki 'Sıra Sende' sorusunu önce kendi başına çöz ve cevabını yoruma yaz!\n"
@@ -718,8 +727,8 @@ class MaarifCarouselGenerator:
             f"— — —\n"
             f"✅ Çözüm Anahtarı (Kendini dene, sonra bak):\n"
             f"{pt(q['answer_key'])}\n\n"
-            f"📲 {BRAND_HANDLE}\n"
-            f"{post['hashtags']}"
+            f"📍 Antalya  •  📲 {BRAND_HANDLE}\n"
+            f"{tags}"
         )
 
 
