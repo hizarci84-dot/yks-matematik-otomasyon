@@ -662,7 +662,7 @@ if __name__ == "__main__":
     parser.add_argument("--github-cdn", action="store_true", help="Commit & push --short-video asset to GitHub CDN before publishing")
     parser.add_argument("--maarif-post", action="store_true", help="Generate & publish daily 9-12 Maarif Matematik 4-slide Feed Carousel")
     parser.add_argument("--maarif-dry-run", action="store_true", help="Render Maarif Carousel slides & caption locally without publishing")
-    parser.add_argument("--maarif-num", type=int, default=None, help="Override Maarif post_num (1-80)")
+    parser.add_argument("--maarif-num", type=int, default=None, help="Override Maarif post_num (1-84)")
     parser.add_argument("--maarif-force", action="store_true", help="Allow publishing even if already published today")
     parser.add_argument("--location-query", default="Antalya", help="Instagram geo-tag place name (default: Antalya)")
     parser.add_argument("--location-id", default=None, help="Explicit Meta Facebook Place Page ID for Instagram location")

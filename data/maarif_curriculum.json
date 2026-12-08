@@ -157,13 +157,13 @@
     "grade": 12,
     "grade_label": "12. SINIF",
     "theme": "1. TEMA: NİCELİKLER VE DEĞİŞİMLER",
-    "outcome_code": "MAT.12.1.1",
+    "outcome_code": "MAT.12.1.1, MAT.12.1.2",
     "topic": "Gerçek Sayı Dizileri ve Monotonluk",
     "hook": "Dizi, yalnızca 1, 2, 3... pozitif tam sayılarını girdi olarak kabul eden kesikli adımlı özel bir fonksiyondur!",
     "summary_points": [
       {
         "title": "Tanım Kümesi Sayma Sayıları (Z+)",
-        "body": "f: Z⁺ → R tanımlı her fonksiyon bir gerçek sayı dizisidir. Tüm terimlerinin tanımlı olması şarttır (paydayı 0 yapan pozitif tam sayı olamaz!)."
+        "body": "f: Z+ → R tanımlı her fonksiyon bir gerçek sayı dizisidir. Tüm terimlerinin tanımlı olması şarttır (paydayı 0 yapan pozitif tam sayı olamaz!)."
       },
       {
         "title": "Monoton Artan / Azalan Dizi",
@@ -190,7 +190,7 @@
       "title": "Paydayı Sıfırlayan Değer Sayma Sayısıysa...",
       "prompt": "a_n = (3n + 1) / (n - 4) genel terimli ifadesi bir gerçek sayı dizisi oluşturur mu?",
       "prompt_latex": "$n = 4 \\in \\mathbb{Z}^+ \\Rightarrow a_4 = \\frac{13}{0}\\ (\\text{Tanımsız!})$",
-      "solution": "Hayır! n = 4 pozitif bir tam sayıdır (4. terim!) ancak paydayı sıfır yaptığı için a_4 tanımsız kalır. Dizinin her Z⁺ değeri için tanımlı olması şarttır.",
+      "solution": "Hayır! n = 4 pozitif bir tam sayıdır (4. terim!) ancak paydayı sıfır yaptığı için a_4 tanımsız kalır. Dizinin her Z+ değeri için tanımlı olması şarttır.",
       "solution_latex": "$\\text{Payda } n - 4 = 0 \\Rightarrow n = 4 \\in \\mathbb{Z}^+ \\ (\\text{Dizi değildir!})$",
       "takeaway": "Bir ifadenin dizi belirtebilmesi için hiçbir POZİTİF TAM SAYI paydayı sıfır veya çift kökü negatif yapmamalıdır!"
     },
@@ -450,7 +450,7 @@
       "takeaway": "Fark ve tümleme alırken dahil olan uç açık kalır, açık olan uç dahil olur!"
     },
     "question": {
-      "prompt": "A = (-3, 4] ve B = [1, 8) olduğuna göre (A ∩ B) kümesinde kaç TAMSAYI vardır?  A) 3   B) 4   C) 5   D) 6",
+      "prompt": "A = (-3, 4] ve B = [1, 8) olduğuna göre (A kesişim B) kümesinde kaç TAMSAYI vardır?  A) 3   B) 4   C) 5   D) 6",
       "prompt_latex": "$A \\cap B = (-3, 4] \\cap [1, 8)$",
       "hint": "Kesişimde alt sınırların büyüğünü, üst sınırların küçüğünü al.",
       "answer_key": "B) 4  ->  A ∩ B = [1, 4]. Tam sayılar: 1, 2, 3, 4 (4 adet)."
@@ -769,7 +769,7 @@
     "grade": 12,
     "grade_label": "12. SINIF",
     "theme": "1. TEMA: NİCELİKLER VE DEĞİŞİMLER",
-    "outcome_code": "MAT.12.1.4",
+    "outcome_code": "MAT.12.1.3, MAT.12.1.4",
     "topic": "Polinom Fonksiyonların Nitel Özellikleri",
     "hook": "Doğrusal ve karesel fonksiyonlar polinom ailesinin ilk iki basamağıdır; tüm üsler DOĞAL SAYI olunca aile tamamlanır!",
     "summary_points": [
@@ -1191,7 +1191,7 @@
       },
       {
         "title": "Üstel veya Daima Pozitif Çarpan",
-        "body": "3ˣ gibi üstel ifadeler ve Δ < 0, a > 0 kuadratikler daima pozitif olduğundan tablonun işaretini etkilemez (kök getirmez)."
+        "body": "3^x gibi üstel ifadeler ve Δ < 0, a > 0 kuadratikler daima pozitif olduğundan tablonun işaretini etkilemez (kök getirmez)."
       }
     ],
     "formulas": [
@@ -1344,7 +1344,7 @@
       },
       {
         "title": "Pozitif Değerli ve Asimptot",
-        "body": "f(x) = aˣ fonksiyonu R -> (0, ∞) üzerine daima POZİTİF, bire bir ve örtendir; y = 0 (x-ekseni) yatay asimptotudur."
+        "body": "f(x) = a^x fonksiyonu R -> (0, ∞) üzerine daima POZİTİF, bire bir ve örtendir; y = 0 (x-ekseni) yatay asimptotudur."
       }
     ],
     "formulas": [
@@ -1387,7 +1387,7 @@
     "summary_points": [
       {
         "title": "Limitin Var Olma Şartı",
-        "body": "Bir noktada limitin var olması için sağdan yaklaşım (x -> a⁺) ile soldan yaklaşımın (x -> a⁻) aynı sonlu L sayısına eşit olması gerekir."
+        "body": "Bir noktada limitin var olması için sağdan yaklaşım (x -> a+) ile soldan yaklaşımın (x -> a-) aynı sonlu L sayısına eşit olması gerekir."
       },
       {
         "title": "Tanımlılık Şart Değildir!",
@@ -1395,7 +1395,7 @@
       },
       {
         "title": "Bileşke Fonksiyonda Limit Yönü",
-        "body": "f(g(x)) limitinde içteki g(x) hedefe üstten yaklaşıyorsa sağdan (L⁺), alttan yaklaşıyorsa soldan (L⁻) limit alınır."
+        "body": "f(g(x)) limitinde içteki g(x) hedefe üstten yaklaşıyorsa sağdan (L+), alttan yaklaşıyorsa soldan (L-) limit alınır."
       }
     ],
     "formulas": [
@@ -1540,7 +1540,7 @@
     "summary_points": [
       {
         "title": "Ters Fonksiyon Bağıntısı",
-        "body": "y = aˣ üstel fonksiyonu R -> R⁺ bire bir ve örten olduğundan tersi f⁻¹(x) = log_a(x) fonksiyonudur."
+        "body": "y = a^x üstel fonksiyonu R -> R+ bire bir ve örten olduğundan tersi f^(-1)(x) = log_a(x) fonksiyonudur."
       },
       {
         "title": "Onluk ve Doğal Logaritma (log & ln)",
@@ -1548,7 +1548,7 @@
       },
       {
         "title": "y = x Simetrisi",
-        "body": "aˣ ile log_a(x) grafikleri y = x doğrusuna göre tamamen simetriktir: (0, 1) noktası (1, 0) noktasına yansır."
+        "body": "a^x ile log_a(x) grafikleri y = x doğrusuna göre tamamen simetriktir: (0, 1) noktası (1, 0) noktasına yansır."
       }
     ],
     "formulas": [
@@ -1565,7 +1565,7 @@
       "mode": "example",
       "badge": "ÖRNEK ÇÖZÜM",
       "title": "Türetilmiş Üstel Fonksiyonun Tersini Bulma",
-      "prompt": "f(x) = 3^(x - 2) + 5 fonksiyonunun tersi f⁻¹(x) kuralı nedir?",
+      "prompt": "f(x) = 3^(x - 2) + 5 fonksiyonunun tersi f^(-1)(x) kuralı nedir?",
       "prompt_latex": "$y = 3^{x - 2} + 5 \\Rightarrow y - 5 = 3^{x - 2}$",
       "solution": "Üsteli yalnız bırak: y - 5 = 3^(x - 2). Logaritmaya çevir: x - 2 = log_3(y - 5) => x = log_3(y - 5) + 2.",
       "solution_latex": "$f^{-1}(x) = \\log_3(x - 5) + 2 \\quad (x > 5)$",
@@ -1697,7 +1697,7 @@
       },
       {
         "title": "Grafiksel Anlam: y = x Aynası",
-        "body": "f ile f⁻¹ grafikleri y = x birinci açıortay doğrusuna göre tamamen simetriktir; (a, b) noktası f üzerindeyse (b, a) noktası f⁻¹ üzerindedir."
+        "body": "f ile f^(-1) grafikleri y = x birinci açıortay doğrusuna göre tamamen simetriktir; (a, b) noktası f üzerindeyse (b, a) noktası f^(-1) üzerindedir."
       },
       {
         "title": "Cebirsel Ters Bulma",
@@ -1718,14 +1718,14 @@
       "mode": "trap",
       "badge": "KAVRAM TUZAĞI",
       "title": "f(x) = x^2 Parabolünün Tersi Var mı?",
-      "prompt": "R -> R tanımlı f(x) = x^2 fonksiyonunun tersi f⁻¹(x) = √x olarak yazılabilir mi?",
+      "prompt": "R -> R tanımlı f(x) = x^2 fonksiyonunun tersi f^(-1)(x) = √x olarak yazılabilir mi?",
       "prompt_latex": "$f: \\mathbb{R} \\to \\mathbb{R},\\ f(x) = x^2 \\Rightarrow f(-2) = f(2) = 4$",
       "solution": "Hayır! f(-2) = f(2) = 4 olduğundan tüm R'de bire bir değildir, eksi sayıları da örtmez. Ancak tanım [0, ∞) olarak kısıtlanırsa tersi √x olur!",
       "solution_latex": "$f: [0,\\infty) \\to [0,\\infty) \\Rightarrow f^{-1}(x) = \\sqrt{x}$",
       "takeaway": "Karesel ve mutlak değer fonksiyonlarının ancak tek bir kolunda (bire bir aralıkta) tersi vardır!"
     },
     "question": {
-      "prompt": "f: [3, ∞) -> [2, ∞), f(x) = √(x - 3) + 2 ise f⁻¹(x) aşağıdakilerden hangisidir?  A) (x-2)^2 + 3   B) (x+2)^2 - 3   C) (x-3)^2 + 2",
+      "prompt": "f: [3, ∞) -> [2, ∞), f(x) = √(x - 3) + 2 ise f^(-1)(x) aşağıdakilerden hangisidir?  A) (x-2)^2 + 3   B) (x+2)^2 - 3   C) (x-3)^2 + 2",
       "prompt_latex": "$y = \\sqrt{x - 3} + 2 \\Rightarrow x = ?$",
       "hint": "2'yi karşıya at (y - 2 = √(x - 3)), kare al ve x'i çek!",
       "answer_key": "A) f⁻¹(x) = (x - 2)^2 + 3  (tanım kümesi x >= 2)."
@@ -2003,7 +2003,7 @@
       },
       {
         "title": "2. Şart: Sağdan ve Soldan Limit Eşit",
-        "body": "lim(x->a⁻) f(x) = lim(x->a⁺) f(x) olmalıdır; yani grafikte sıçrama/basamak olmamalıdır."
+        "body": "Soldan limit (x -> a-) ile sağdan limit (x -> a+) birbirine eşit olmalıdır; grafikte sıçrama veya kopuk basamak bulunmamalıdır."
       },
       {
         "title": "3. Şart: Limit = Fonksiyon Değeri",
@@ -2160,7 +2160,7 @@
       },
       {
         "title": "3. Strateji: Değişken Değiştirme",
-        "body": "2^(2x) - 5·2ˣ + 4 = 0 gibi denklemlerde 2ˣ = t (t > 0!) deyip ikinci dereceden denklem çözeriz."
+        "body": "2^(2x) - 5·2^x + 4 = 0 gibi denklemlerde 2^x = t (t > 0!) deyip ikinci dereceden denklem çözeriz."
       }
     ],
     "formulas": [
@@ -2281,14 +2281,14 @@
       "title": "Bileşik Niceleyici İfadenin Değili",
       "prompt": "'Her x gerçek sayısı için x^2 > 0' önermesinin doğruluk değeri nedir ve değili nasıl yazılır?",
       "prompt_latex": "$p:\\ \\forall x \\in \\mathbb{R},\\ x^2 > 0$",
-      "solution": "x = 0 gerçek sayıdır ve 0^2 = 0 > 0 yanlış olduğundan p ≡ 0'dır. Değili alınınca Her -> En az bir ve > -> <= dönüşümü yapılır.",
+      "solution": "x = 0 gerçek sayıdır ve 0^2 = 0 > 0 yanlış olduğundan p = 0'dır. Değili alınınca Her -> En az bir ve > -> <= dönüşümü yapılır.",
       "solution_latex": "$p':\\ \\exists x \\in \\mathbb{R},\\ x^2 \\leq 0 \\quad (\\text{Doğru, çünkü } x=0\\text{ sağlar!})$",
       "takeaway": "Büyüktür (>) işaretinin değili küçüktür (<) değil, KÜÇÜK EŞİTTİR (<=)!"
     },
     "question": {
       "prompt": "Yukarıdaki bileşik niceleyici önermesinin DEĞİLİNİ yazıp yoruma bırak!",
       "prompt_latex": "$[(\\forall x \\in \\mathbb{Z},\\ x+2 > 0) \\wedge (\\exists y \\in \\mathbb{N},\\ y^2 = 9)]'$",
-      "hint": "De Morgan: (p ve q)' ≡ p' veya q' kuralını ve niceleyicilerin zıddını uygula.",
+      "hint": "De Morgan: (p ve q)' = p' veya q' kuralını ve niceleyicilerin zıddını uygula.",
       "answer_key": "(∃x ∈ Z, x + 2 <= 0) ∨ (∀y ∈ N, y^2 != 9)."
     },
     "hashtags": "#mufithocailematematik #maarifmodeli #9sinifmatematik #niceleyiciler #mantik #matematik",
@@ -2534,9 +2534,9 @@
       "mode": "example",
       "badge": "ÖRNEK ÇÖZÜM",
       "title": "Bir Oran Verilince Diğerlerini Bulma",
-      "prompt": "Dar açılı bir α için sin(α) = 5/13 veriliyor. cos(α) · tan(α) çarpımının sonucu kaçtır?",
+      "prompt": "Dar açılı bir x için sin(x) = 5/13 veriliyor. cos(x) · tan(x) çarpımının sonucu kaçtır?",
       "prompt_latex": "$\\sin\\alpha = \\frac{5}{13} \\Rightarrow 5\\text{-}12\\text{-}13\\text{ dik üçgeni}$",
-      "solution": "Karşı 5, hipotenüs 13 ise Pisagor'dan komşu 12 gelir. cos(α) = 12/13, tan(α) = 5/12 -> Çarpım (12/13)·(5/12) = 5/13 (= sin α).",
+      "solution": "Karşı 5, hipotenüs 13 ise Pisagor'dan komşu 12 gelir. cos(x) = 12/13, tan(x) = 5/12 -> Çarpım (12/13)·(5/12) = 5/13 (= sin x).",
       "solution_latex": "$\\cos\\alpha \\cdot \\tan\\alpha = \\frac{12}{13} \\cdot \\frac{5}{12} = \\frac{5}{13}$",
       "takeaway": "Bir trigonometrik oran belliyse hemen dik üçgen çiz ve eksik kenarı Pisagor'la doldur!"
     },
@@ -2568,7 +2568,7 @@
       },
       {
         "title": "Terslerle Bileşke (Çorap-Ayakkabı Kuralı)",
-        "body": "(f o g)⁻¹ = g⁻¹ o f⁻¹ (sıra ters döner!). Ayrıca f o f⁻¹ = I (birim fonksiyon) yok edici kuraldır."
+        "body": "(f o g)-¹ = g^(-1) o f^(-1) (sıra ters döner!). Ayrıca f o f^(-1) = I (birim fonksiyon) yok edici kuraldır."
       }
     ],
     "formulas": [
@@ -2585,9 +2585,9 @@
       "mode": "example",
       "badge": "ÖRNEK ÇÖZÜM",
       "title": "Bileşkede Sadece Bir Terimi Yalnız Bırakma",
-      "prompt": "f(x) = 2x + 1 ve (g o f⁻¹)(x) = 6x - 5 olduğuna göre g(3) kaçtır?",
+      "prompt": "f(x) = 2x + 1 ve (g o f^(-1))(x) = 6x - 5 olduğuna göre g(3) kaçtır?",
       "prompt_latex": "$g(f^{-1}(x)) = 6x - 5 \\Rightarrow f^{-1}(x) = 3 \\Leftrightarrow x = f(3)$",
-      "solution": "Tersi bulmaya gerek bile yok! f⁻¹(x) = 3 olsun diye x = f(3) = 2(3)+1 = 7 yaz. Sağ tarafta g(3) = 6(7) - 5 = 37 çıkar!",
+      "solution": "Tersi bulmaya gerek bile yok! f^(-1)(x) = 3 olsun diye x = f(3) = 2(3)+1 = 7 yaz. Sağ tarafta g(3) = 6(7) - 5 = 37 çıkar!",
       "solution_latex": "$x = f(3) = 7 \\Rightarrow g(f^{-1}(7)) = g(3) = 42 - 5 = 37$",
       "takeaway": "Bileşkede nokta değeri soruluyorsa tüm kuralı bulmaya çalışma; içindeki parçayı doğrudan istenen sayıya eşitle!"
     },
@@ -2709,7 +2709,7 @@
     "theme": "4. TEMA: GEOMETRİK ŞEKİLLER",
     "outcome_code": "MAT.10.4.1",
     "topic": "Temel Trigonometrik Özdeşlikler",
-    "hook": "sin^2(α) + cos^2(α) = 1 özdeşliği aslında birim çemberin içindeki gizli Pisagor teoremidir!",
+    "hook": "sin^2(x) + cos^2(x) = 1 özdeşliği aslında birim çemberin içindeki gizli Pisagor teoremidir!",
     "summary_points": [
       {
         "title": "Pisagor Özdeşliği",
@@ -2764,11 +2764,11 @@
     "summary_points": [
       {
         "title": "Ortak Tanım Kümesi Şartı",
-        "body": "(f ± g) ve (f · g) işlemleri yalnızca iki fonksiyonun tanım kümelerinin KESİŞİMİNDE (A ∩ B) tanımlıdır."
+        "body": "(f ± g) ve (f · g) işlemleri yalnızca iki fonksiyonun tanım kümelerinin KESİŞİMİNDE (A kesişim B) tanımlıdır."
       },
       {
         "title": "Bölmede Ek Kısıtlama",
-        "body": "(f / g)(x) = f(x) / g(x) işleminde kesim kümesi A ∩ B yetmez; paydayı sıfır yapan {x : g(x) = 0} kökleri de çıkarılır."
+        "body": "(f / g)(x) = f(x) / g(x) işleminde kesim kümesi A kesişim B yetmez; paydayı sıfır yapan {x : g(x) = 0} kökleri de çıkarılır."
       },
       {
         "title": "Nokta Bazında İşlem",
@@ -2793,7 +2793,7 @@
       "prompt_latex": "$D_f = \\{1, 2, 3\\},\\quad D_g = \\{2, 3, 4\\} \\Rightarrow D_{f+g} = ?$",
       "solution": "1 için g tanımlı değil, 4 için f tanımlı değil! Sadece ikisinde de bulunan x=2 ve x=3 toplanabilir: (f+g) = {(2, 8), (3, 14)}.",
       "solution_latex": "$D_f \\cap D_g = \\{2, 3\\} \\Rightarrow f+g = \\{(2, 8), (3, 14)\\}$",
-      "takeaway": "Fonksiyonlarda dört işlem tanım kümesi daima KESİŞİM (A ∩ B)'dir; bölmede g(x)=0 olanları da at!"
+      "takeaway": "Fonksiyonlarda dört işlem tanım kümesi daima KESİŞİM (A kesişim B)'dir; bölmede g(x)=0 olanları da at!"
     },
     "question": {
       "prompt": "f: [-2, 5] -> R ve g: [1, 8) -> R veriliyor. (f · g) fonksiyonunun en geniş tanım kümesi nedir?  A) [-2, 8)   B) [1, 5]   C) (1, 5)",
@@ -3115,7 +3115,7 @@
     "grade": 10,
     "grade_label": "10. SINIF",
     "theme": "4. TEMA: GEOMETRİK ŞEKİLLER",
-    "outcome_code": "MAT.10.4.3",
+    "outcome_code": "MAT.10.4.3, MAT.10.4.4",
     "topic": "Sinüs, Kosinüs Teoremleri ve Trigonometrik Alan",
     "hook": "Üçgen dik olmasa bile korkma: Sinüs ve Kosinüs teoremleri tüm üçgenlerde kenarları ve açıları birbirine bağlar!",
     "summary_points": [
@@ -3421,7 +3421,7 @@
     "grade": 12,
     "grade_label": "12. SINIF",
     "theme": "3. TEMA: GEOMETRİK ŞEKİLLER",
-    "outcome_code": "MAT.12.3.1",
+    "outcome_code": "MAT.12.3.1, MAT.12.3.2",
     "topic": "Çemberde Açı Özellikleri ve Çapı Gören Açı",
     "hook": "Çemberde bir açıyı ölçmek kolaydır; sadece kollarının çember üzerinde yakaladığı YAYIN uzunluğuna bak!",
     "summary_points": [
@@ -3529,7 +3529,7 @@
     "summary_points": [
       {
         "title": "İki Noktadan Eğim Bulma",
-        "body": "Dikey değişimin yatay değişime oranıdır: (y2 - y1) / (x2 - x1). Eğim açısı x-ekseniyle pozitif yönde yapılan açıdır (m = tan α)."
+        "body": "Dikey değişimin yatay değişime oranıdır: (y2 - y1) / (x2 - x1). Eğim açısı x-ekseniyle pozitif yönde yapılan açıdır (m = tan A)."
       },
       {
         "title": "ax + by + c = 0 Doğrusunun Eğimi",
@@ -3625,7 +3625,7 @@
     "grade": 12,
     "grade_label": "12. SINIF",
     "theme": "3. TEMA: GEOMETRİK ŞEKİLLER",
-    "outcome_code": "MAT.12.3.3",
+    "outcome_code": "MAT.12.3.2, MAT.12.3.3",
     "topic": "Çemberde Kiriş, Teğet ve Daire Dilimi Alanı",
     "hook": "Merkezden kirişe bir dikme indirdiğin an kiriş ikiye bölünür; merkezden teğete çizdiğin yarıçap ise 90° kilitlenir!",
     "summary_points": [
@@ -3676,7 +3676,7 @@
     "grade": 9,
     "grade_label": "9. SINIF",
     "theme": "6. TEMA: İSTATİSTİKSEL ARAŞTIRMA SÜRECİ",
-    "outcome_code": "MAT.9.6.1",
+    "outcome_code": "MAT.9.6.1, MAT.9.6.2",
     "topic": "Veri Dağılımları: Merkez ve Yayılım Ölçüleri",
     "hook": "Sadece ortalamaya bakmak yanıltıcıdır; iki sınıfın ortalaması aynı ama dağılım genişliği bambaşka olabilir!",
     "summary_points": [
@@ -3727,7 +3727,7 @@
     "grade": 10,
     "grade_label": "10. SINIF",
     "theme": "6. TEMA: İSTATİSTİKSEL ARAŞTIRMA SÜRECİ",
-    "outcome_code": "MAT.10.6.1",
+    "outcome_code": "MAT.10.6.1, MAT.10.6.2",
     "topic": "İki Kategorik Değişken: İlişkililik vs. Neden-Sonuç",
     "hook": "Dondurma satışları arttıkça boğulma vakaları da artar; ama dondurma boğulmaya sebep olmaz — gizli üçüncü etken yaz sıcağıdır!",
     "summary_points": [
@@ -3778,7 +3778,7 @@
     "grade": 11,
     "grade_label": "11. SINIF",
     "theme": "2. TEMA: GEOMETRİK ŞEKİLLER",
-    "outcome_code": "MAT.11.2.4",
+    "outcome_code": "MAT.11.2.3, MAT.11.2.4",
     "topic": "Dışbükey ve Düzgün Çokgen Özellikleri",
     "hook": "Kaç kenarlı olursa olsun dışbükey bir çokgenin dış açıları etrafında bir tam tur attığında toplamı hep aynı kalır: 360°!",
     "summary_points": [
@@ -3829,7 +3829,7 @@
     "grade": 12,
     "grade_label": "12. SINIF",
     "theme": "4. TEMA: GEOMETRİK CİSİMLER",
-    "outcome_code": "MAT.12.4.2",
+    "outcome_code": "MAT.12.4.2, MAT.12.4.3",
     "topic": "Prizma, Silindir, Piramit, Koni ve Küre Hacimleri",
     "hook": "Tepesi sivri olan her cismin (piramit ve koni) hacmi, aynı taban ve yükseklikteki prizma/silindirin TAM ÜÇTE BİRİDİR!",
     "summary_points": [
@@ -3880,7 +3880,7 @@
     "grade": 9,
     "grade_label": "9. SINIF",
     "theme": "7. TEMA: VERİDEN OLASILIĞA",
-    "outcome_code": "MAT.9.7.1",
+    "outcome_code": "MAT.9.7.1, MAT.9.7.2",
     "topic": "Deneysel ve Teorik Olasılık İlişkisi",
     "hook": "Bir parayı 4 kez atarsan 4'ü de tura gelebilir; ama 10.000 kez atarsan oran neredeyse kesinlikle %50'ye kilitlenir!",
     "summary_points": [
@@ -3894,7 +3894,7 @@
       },
       {
         "title": "Ayrık ve Tümleyen Olaylar",
-        "body": "Aynı anda gerçekleşemeyen olaylar ayrıktır (A ∩ B = boş küme). Tümleyen olayla toplamı daima 1 eder."
+        "body": "Aynı anda gerçekleşemeyen olaylar ayrıktır (A kesişim B = boş küme). Tümleyen olayla toplamı daima 1 eder."
       }
     ],
     "formulas": [
@@ -3920,7 +3920,7 @@
     "question": {
       "prompt": "Bir denemede A ve B ayrık olaylardır. P(A) = 2/5 ve P(A birleşim B) = 3/4 ise P(B') kaçtır?  A) 7/20   B) 13/20   C) 3/20",
       "prompt_latex": "$P(A \\cup B) = P(A) + P(B) \\Rightarrow P(B') = 1 - P(B)$",
-      "hint": "Ayrık olayda P(A ∩ B) = 0 olduğundan önce P(B)'yi bul, sonra 1'den çıkar!",
+      "hint": "Ayrık olayda P(A kesişim B) = 0 olduğundan önce P(B)'yi bul, sonra 1'den çıkar!",
       "answer_key": "B) 13/20  ->  P(B) = 3/4 - 2/5 = 7/20. P(B') = 1 - 7/20 = 13/20."
     },
     "hashtags": "#mufithocailematematik #maarifmodeli #9sinifmatematik #olasilik #veridenolasiliga #matematik",
@@ -3931,17 +3931,17 @@
     "grade": 10,
     "grade_label": "10. SINIF",
     "theme": "7. TEMA: VERİDEN OLASILIĞA",
-    "outcome_code": "MAT.10.7.1",
+    "outcome_code": "MAT.10.7.1, MAT.10.7.2",
     "topic": "Koşullu Olasılık ve Bayes Yaklaşımı",
     "hook": "Yeni bir ipucu eline geçtiği an tüm örnek uzay daralır; olasılık bildiğin eski sayı olmaktan çıkar!",
     "summary_points": [
       {
         "title": "Koşullu Olasılık P(A | B)",
-        "body": "B olayının gerçekleştiği KESİN bilindiğinde örnek uzay B kümesine daralır; istenen ise A ∩ B kesitidir."
+        "body": "B olayının gerçekleştiği KESİN bilindiğinde örnek uzay B kümesine daralır; istenen ise A kesişim B kesitidir."
       },
       {
         "title": "Bağımlı vs. Bağımsız Olaylar",
-        "body": "A ve B bağımsızsa P(A | B) = P(A) ve P(A ∩ B) = P(A)·P(B) olur. Bağımlılıkta torbadan iadesiz çekim gibi oran değişir."
+        "body": "A ve B bağımsızsa P(A | B) = P(A) ve P(A kesişim B) = P(A)·P(B) olur. Bağımlılıkta torbadan iadesiz çekim gibi oran değişir."
       },
       {
         "title": "Bayes Mantığı",
@@ -3982,7 +3982,7 @@
     "grade": 11,
     "grade_label": "11. SINIF",
     "theme": "3. TEMA: İSTATİSTİKSEL ARAŞTIRMA SÜRECİ",
-    "outcome_code": "MAT.11.3.1",
+    "outcome_code": "MAT.11.3.1, MAT.11.3.2",
     "topic": "Serpme Diyagramı ve Korelasyon Katsayısı (r)",
     "hook": "İki sayısal veri arasında ilişki var mı? Noktaların oluşturduğu bulut yukarı veya aşağı yöneliyorsa korelasyon bize yönünü ve gücünü söyler!",
     "summary_points": [
@@ -4078,5 +4078,209 @@
     },
     "hashtags": "#mufithocailematematik #maarifmodeli #12sinifmatematik #verianalizi #istatistik #tytmatematik",
     "post_num": 80
+  },
+  {
+    "id": "M9-21",
+    "grade": 9,
+    "grade_label": "9. SINIF",
+    "theme": "5. TEMA: EŞLİK VE BENZERLİK",
+    "outcome_code": "MAT.9.5.5",
+    "topic": "Eşlik ve Benzerlikle Gerçek Yaşam Problemleri",
+    "hook": "Güneş gölgenin boyunu ölçerek hiç tırmanmadan dev bir ağacın veya piramidin yüksekliğini hesaplayabilirsin!",
+    "summary_points": [
+      {
+        "title": "Gölge ve Ayna Modellemesi",
+        "body": "Aynı anda güneş ışınları paralel geldiğinden cisim boyu ile gölge boyu eş açılı benzer dik üçgenler kurar."
+      },
+      {
+        "title": "Doğrusal Perspektif & Kelebek",
+        "body": "Nehir genişliği veya engel arkası ölçümlerde ters açılardan yararlanılarak kum saati (kelebek) benzerliği kurulur."
+      },
+      {
+        "title": "Orantı Yönünü Koruma",
+        "body": "Eşit açıların karşısındaki kenarları hep 'küçük üçgenden büyük üçgene' doğru sırayla oranlamak hatayı önler."
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Gölge Benzerliği Oranı",
+        "latex": "$\\frac{h_{\\text{ağaç}}}{h_{\\text{çubuk}}} = \\frac{g_{\\text{ağaç}}}{g_{\\text{çubuk}}}$"
+      },
+      {
+        "title": "Kelebek (Kum Saati) Benzerliği",
+        "latex": "$DE \\parallel BC \\Rightarrow \\frac{|AE|}{|EC|} = \\frac{|AD|}{|DB|} = \\frac{|DE|}{|BC|}$"
+      }
+    ],
+    "example_or_trap": {
+      "mode": "example",
+      "badge": "ÖRNEK ÇÖZÜM",
+      "title": "Gölge Boyu ile Bina Yüksekliği Hesabı",
+      "prompt": "1.6 m boyundaki bir öğrencinin gölgesi 2 m iken, aynı andaki binanın gölgesi 15 m ölçülüyor. Bina kaç m'dir?",
+      "prompt_latex": "$\\frac{1.6}{2} = \\frac{h}{15}$",
+      "solution": "Işın açısı aynı olduğu için iki dik üçgen benzerdir: h / 15 = 1.6 / 2 => 2h = 24 => h = 12 metre bulunur.",
+      "solution_latex": "$h = \\frac{1.6 \\cdot 15}{2} = 12\\text{ m}$",
+      "takeaway": "Fiziksel uzaklık veya yükseklik sorularında önce paralel kenarları işaretle ve eşit açıları belirle!"
+    },
+    "question": {
+      "prompt": "1.5 m boyundaki direğin gölgesi 3 m iken, yanındaki ağacın gölgesi 14 m oluyor. Ağacın boyu kaç m'dir?  A) 6   B) 7   C) 8",
+      "prompt_latex": "$\\frac{1.5}{3} = \\frac{H}{14}$",
+      "hint": "Direk boyu gölgesinin yarısıysa, ağacın boyu da kendi gölgesinin yarısıdır!",
+      "answer_key": "B) 7  ->  H / 14 = 1.5 / 3 = 1/2 => H = 7 m."
+    },
+    "hashtags": "#mufithocailematematik #maarifmodeli #9sinifmatematik #benzerlik #problemler #matematik",
+    "post_num": 81
+  },
+  {
+    "id": "M10-21",
+    "grade": 10,
+    "grade_label": "10. SINIF",
+    "theme": "3. TEMA: SAYMA, ALGORİTMA VE BİLİŞİM",
+    "outcome_code": "MAT.10.3.2",
+    "topic": "Fonksiyonel İşlemleri Algoritmik Dille Kurma",
+    "hook": "Parçalı bir fonksiyonu veya bir denklemin kök arayışını akış şemasına döktüğünde, matematiği bilgisayarın anlayacağı dile çevirirsin!",
+    "summary_points": [
+      {
+        "title": "Eğer-Değilse ile Parçalı Fonksiyon",
+        "body": "Koşul düğümleri (if-else) girdi x değerini aralıklarına ayırarak doğru cebirsel kuralı seçtirir."
+      },
+      {
+        "title": "Değişken Takibi (Atama Mantığı)",
+        "body": "Matematikteki '=' eşitlik iken, algoritmadaki '<-' yeni değer atama işlemidir (x <- f(x) gibi ardışık uygulama)."
+      },
+      {
+        "title": "Döngü ile Bileşke / Toplam",
+        "body": "Tekrarlı bir kuralı k adım uygulamak, fonksiyonda ardışık bileşke (f o f o ... o f) almaya karşılık gelir."
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Koşullu Fonksiyon Algoritması",
+        "latex": "$x < 0 \\Rightarrow y = 2x+1; \\qquad x \\geq 0 \\Rightarrow y = x^2$"
+      },
+      {
+        "title": "İteratif Fonksiyon Adımı",
+        "latex": "$x_{n+1} \\leftarrow f(x_n) \\quad (n = 0, 1, 2, \\dots)$"
+      }
+    ],
+    "example_or_trap": {
+      "mode": "example",
+      "badge": "ÖRNEK ÇÖZÜM",
+      "title": "Algoritmik Kural ile Fonksiyon Çıktısı",
+      "prompt": "Girdi x <= 4 ise y <- 3x + 2; değilse y <- x^2 - 5 uygula. Sonucu 1 kez daha aynı kurala sok. Girdi x = 2 ise son çıktı?",
+      "prompt_latex": "$x = 2 \\longrightarrow_f y_1 \\longrightarrow_f y_2$",
+      "solution": "1. Tur: 2 <= 4 doğru -> y1 = 3(2)+2 = 8. 2. Tur: 8 <= 4 yanlış -> değilse dalı: y2 = 8^2 - 5 = 59 bulunur!",
+      "solution_latex": "$f(2) = 8 \\Rightarrow f(8) = 8^2 - 5 = 59$",
+      "takeaway": "Algoritmik fonksiyonlarda her turda 'eğer' koşulunu güncellenen yeni girdi değeriyle tekrar sına!"
+    },
+    "question": {
+      "prompt": "Kural: x çiftse x/2, tekse 3x + 1 hesapla. x = 5 girdisine bu algoritma ARKA ARKAYA 2 KEZ uygulanırsa sonuç kaç olur?  A) 8   B) 16   C) 4",
+      "prompt_latex": "$x_0 = 5 \\to x_1 \\to x_2 = ?$",
+      "hint": "5 tek olduğu için ilk adımda 3(5) + 1 = 16 olur; 16 çift olduğu için ikinci adımda 2'ye bölünür!",
+      "answer_key": "A) 8  ->  x1 = 16 (tek kuralı), x2 = 16/2 = 8 (çift kuralı)."
+    },
+    "hashtags": "#mufithocailematematik #maarifmodeli #10sinifmatematik #algoritma #fonksiyonlar #matematik",
+    "post_num": 82
+  },
+  {
+    "id": "M11-21",
+    "grade": 11,
+    "grade_label": "11. SINIF",
+    "theme": "2. TEMA: GEOMETRİK ŞEKİLLER",
+    "outcome_code": "MAT.11.2.5",
+    "topic": "Düzgün Çokgenlerde Alan ve Parçalama Problemleri",
+    "hook": "Düzgün altıgen aslında kenarları birer eşkenar üçgen olan 6 eş dilimlik bir pizzadır; her çokgeni üçgenlere bölerek çözersin!",
+    "summary_points": [
+      {
+        "title": "Düzgün Altıgenin Altın Sırrı",
+        "body": "Merkezi köşelere birleştirdiğinde 6 adet EŞKENAR ÜÇGEN doğar; uzun köşegen 2a, kısa köşegen a√3 uzunluğundadır."
+      },
+      {
+        "title": "Alan Parçalama Stratejisi",
+        "body": "Köşegenlerle simetrik alanlara ayırarak eşkenar veya ikizkenar üçgenin sinüslü/yükseklikli alanını kullan."
+      },
+      {
+        "title": "Simetri Eksenleri",
+        "body": "Kenar sayısı çift (6, 8) olan düzgün çokgende karşılıklı kenarlar paralel ve en uzun köşegenler simetri eksenidir."
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Düzgün Altıgen Alanı (Kenar a)",
+        "latex": "$\\mathrm{Alan}_{\\text{altıgen}} = 6 \\cdot \\frac{a^2\\sqrt{3}}{4} = \\frac{3a^2\\sqrt{3}}{2}$"
+      },
+      {
+        "title": "Kısa ve Uzun Köşegen",
+        "latex": "$d_{\\text{kısa}} = a\\sqrt{3}, \\qquad d_{\\text{uzun}} = 2a$"
+      }
+    ],
+    "example_or_trap": {
+      "mode": "example",
+      "badge": "ÖRNEK ÇÖZÜM",
+      "title": "Düzgün Altıgende Kısa Köşegen ve Alan",
+      "prompt": "Bir kenarı 4 cm olan ABCDEF düzgün altıgeninde ABC üçgeninin alanı ile tüm altıgenin alanı kaçtır?",
+      "prompt_latex": "$\\mathrm{Alan}(ABC) = \\frac{1}{2} \\cdot 4 \\cdot 4 \\cdot \\sin 120^\\circ$",
+      "solution": "İç açı 120° olduğu için ABC üçgeninin alanı (1/2)·16·(√3/2) = 4√3 cm^2 (altıgenin tam 1/6'sı!). Tüm alan 6·4√3 = 24√3 cm^2.",
+      "solution_latex": "$\\mathrm{Alan}_{\\text{tüm}} = 6 \\cdot 4\\sqrt{3} = 24\\sqrt{3}\\text{ cm}^2$",
+      "takeaway": "Düzgün altıgenin iki komşu kenarından kurulan üçgen tüm alanın tam 1/6'sıdır!"
+    },
+    "question": {
+      "prompt": "Bir kenar uzunluğu 6 cm olan düzgün altıgenin EN KISA köşegen uzunluğu kaç cm'dir?  A) 6√2   B) 6√3   C) 12",
+      "prompt_latex": "$120^\\circ\\text{ ikizkenar üçgen } (a,\\ a,\\ a\\sqrt{3})$",
+      "hint": "İki komşu kenar arası 120° olduğundan 30-30-120 özel üçgeni oluşur!",
+      "answer_key": "B) 6√3  ->  a=6 iken 120° karşısı a√3 = 6√3 cm (uzun köşegen ise 2a = 12)."
+    },
+    "hashtags": "#mufithocailematematik #maarifmodeli #11sinifmatematik #duzgunaltigen #cokgenler #geometri",
+    "post_num": 83
+  },
+  {
+    "id": "M12-21",
+    "grade": 12,
+    "grade_label": "12. SINIF",
+    "theme": "4. TEMA: GEOMETRİK CİSİMLER",
+    "outcome_code": "MAT.12.4.1, MAT.12.4.3",
+    "topic": "Dik Prizma ve Silindir: Yüzey Alanı & Köşegenler",
+    "hook": "Katı cismin üzerinde yürüyen karıncanın en kısa yolunu mu arıyorsun? Tek hamle: cismi açıp düz dikdörtgen üzerine ser!",
+    "summary_points": [
+      {
+        "title": "Cisim ve Yüzey Köşegeni",
+        "body": "Boyutları a, b, c olan dikdörtgenler prizmasında cisim köşegeni 3 boyutlu Pisagor'dur: e = √(a^2 + b^2 + c^2)."
+      },
+      {
+        "title": "Yanal Alan = Taban Çevresi · Yükseklik",
+        "body": "Dik prizma veya dik silindiri açtığında yan yüz her zaman genişliği taban çevresine eşit bir dikdörtgen olur."
+      },
+      {
+        "title": "Yüzeyde En Kısa Yol (Açınım)",
+        "body": "Prizma veya silindir yüzeyindeki en kısa rota ancak yüzeyler düzleme açılarak doğrusal hipotenüs kurulduğunda bulunur."
+      }
+    ],
+    "formulas": [
+      {
+        "title": "Prizma Cisim Köşegeni & Tüm Alan",
+        "latex": "$e = \\sqrt{a^2 + b^2 + c^2}, \\qquad A_{\\text{tüm}} = 2(ab + bc + ac)$"
+      },
+      {
+        "title": "Dik Silindir Tüm Alanı",
+        "latex": "$A_{\\text{silindir}} = 2\\pi r h + 2\\pi r^2 = 2\\pi r(h + r)$"
+      }
+    ],
+    "example_or_trap": {
+      "mode": "example",
+      "badge": "ÖRNEK ÇÖZÜM",
+      "title": "Silindir Yüzeyinde Karıncanın En Kısa Yolu",
+      "prompt": "Taban yarıçapı 3 cm (pi=3 al!) ve yüksekliği 24 cm olan silindirin alt ucundan 1 tam tur dönerek üst noktaya çıkan karınca en az kaç cm yürür?",
+      "prompt_latex": "$\\text{Taban çevresi } = 2\\pi r = 2 \\cdot 3 \\cdot 3 = 18\\text{ cm}$",
+      "solution": "Silindir açılınca yatay kenar çevre = 18 cm, dikey kenar yükseklik = 24 cm olan dikdörtgen çıkar! 18-24-30 (3-4-5'in 6 katı) => 30 cm!",
+      "solution_latex": "$d = \\sqrt{18^2 + 24^2} = 30\\text{ cm}$",
+      "takeaway": "Silindir veya prizmada karınca sorularını asla 3D üzerinde çözmeye çalışma; açınım yapıp Pisagor kur!"
+    },
+    "question": {
+      "prompt": "Ayrıt uzunlukları 3 cm, 4 cm ve 12 cm olan bir dikdörtgenler prizmasının CİSİM KÖŞEGENİ kaç cm'dir?  A) 13   B) 14   C) 15",
+      "prompt_latex": "$e = \\sqrt{3^2 + 4^2 + 12^2}$",
+      "hint": "Önce 3 ve 4'ten taban yüzey köşegeni 5'i bul, sonra 5-12-? dik üçgenini tamamla!",
+      "answer_key": "A) 13  ->  √(9 + 16 + 144) = √169 = 13 cm."
+    },
+    "hashtags": "#mufithocailematematik #maarifmodeli #12sinifmatematik #prizma #silindir #geometrikcisimler",
+    "post_num": 84
   }
 ]
