@@ -25,11 +25,13 @@ TEXT_MAIN = "#F8FAFC"       # Crisp slate-50 headline/math ink
 TEXT_BODY = "#CBD5E1"       # High-legibility slate-300 body ink
 TEXT_MUTED = "#94A3B8"      # Slate-400 metadata
 
+NEON_GOLD = {"accent": "#FACC15", "soft": "#FEF08A", "pill_bg": "#422006", "glow": (250, 204, 21)}
+
 GRADE_THEMES = {
-    9:  {"accent": "#10B981", "soft": "#6EE7B7", "pill_bg": "#064E3B", "glow": (16, 185, 129)},
-    10: {"accent": "#38BDF8", "soft": "#7DD3FC", "pill_bg": "#0C4A6E", "glow": (56, 189, 248)},
-    11: {"accent": "#A78BFA", "soft": "#DDD6FE", "pill_bg": "#3B0764", "glow": (167, 139, 250)},
-    12: {"accent": "#FB7185", "soft": "#FECDD3", "pill_bg": "#4C0519", "glow": (251, 113, 133)},
+    9:  NEON_GOLD,
+    10: NEON_GOLD,
+    11: NEON_GOLD,
+    12: NEON_GOLD,
 }
 
 
@@ -216,6 +218,25 @@ class MaarifCarouselGenerator:
         draw.rectangle([0, H - 8, W, H], fill=grade_theme["accent"])
         return img, draw
 
+    def _apply_neon_halos(self, img, halo_specs, glow_radius=15, glow_width=13):
+        """Composites multi-pass LED neon outer and inner glow halos around Bento cards."""
+        if not halo_specs:
+            return img
+        rgba = img.convert("RGBA")
+        outer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        inner = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        od = ImageDraw.Draw(outer)
+        idraw = ImageDraw.Draw(inner)
+        for box, radius, rgb_col, alpha in halo_specs:
+            x0, y0, x1, y1 = box
+            od.rounded_rectangle([x0, y0, x1, y1], radius=radius, outline=(*rgb_col, min(255, int(alpha * 1.15))), width=glow_width)
+            idraw.rounded_rectangle([x0, y0, x1, y1], radius=radius, outline=(*rgb_col, min(255, int(alpha * 1.35))), width=5)
+        outer = outer.filter(ImageFilter.GaussianBlur(radius=glow_radius))
+        inner = inner.filter(ImageFilter.GaussianBlur(radius=4))
+        out = Image.alpha_composite(rgba, outer)
+        out = Image.alpha_composite(out, inner)
+        return out.convert("RGB")
+
     def _draw_bento_card(self, draw, box, radius=20, fill=CARD_BG, outline=BORDER_DIM, width=2):
         x0, y0, x1, y1 = box
         draw.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=fill, outline=outline, width=width)
@@ -283,9 +304,28 @@ class MaarifCarouselGenerator:
     # SLIDE 1: DARK MODE BENTO COVER
     # =========================================================================
     def render_slide_1_cover(self, post):
-        theme = GRADE_THEMES.get(post["grade"], GRADE_THEMES[10])
-        accent, soft, pill_bg = theme["accent"], theme["soft"], theme["pill_bg"]
-        img, draw = self._create_bento_canvas(theme)
+        theme = GRADE_THEMES.get(post["grade"], NEON_GOLD)
+        accent, soft, pill_bg, glow_rgb = theme["accent"], theme["soft"], theme["pill_bg"], theme["glow"]
+        img, _ = self._create_bento_canvas(theme)
+
+        hx, hw, hy, hh = 56, self.W - 112, 166, 336
+        bx, bw, by, bh = 56, self.W - 112, 524, 194
+        fx, fw, fy, fh = 56, self.W - 112, 740, 252
+        m_gap = 18
+        m_w = (self.W - 112 - m_gap * 2) // 3
+        mod_y, mod_h = 1014, 134
+
+        halos = [
+            ((hx, hy, hx + hw, hy + hh), 24, glow_rgb, 170),
+            ((bx, by, bx + bw, by + bh), 22, glow_rgb, 120),
+            ((fx, fy, fx + fw, fy + fh), 22, glow_rgb, 155),
+            ((fx + 24, fy + 64, fx + fw - 24, fy + fh - 22), 16, glow_rgb, 130),
+        ]
+        for idx in range(3):
+            mod_x = 56 + idx * (m_w + m_gap)
+            halos.append(((mod_x, mod_y, mod_x + m_w, mod_y + mod_h), 18, glow_rgb, 105))
+        img = self._apply_neon_halos(img, halos)
+        draw = ImageDraw.Draw(img)
 
         # Top Bento Identity Bar
         logo = self._get_circular_logo(86, ring_color=accent)
@@ -295,9 +335,8 @@ class MaarifCarouselGenerator:
         draw.text((158, 90), f"{BRAND_HANDLE}  •  ANTALYA", fill=soft, font=self._font("ui_semi", 20))
         self._draw_progress_widget(draw, self.W - 56, 66, 1, 4, accent)
 
-        # BENTO CELL 1: Hero Title Container (y = 166 .. 508)
-        hx, hw, hy, hh = 56, self.W - 112, 166, 336
-        self._draw_bento_card(draw, (hx, hy, hx + hw, hy + hh), radius=24, fill=CARD_BG, outline=accent, width=2)
+        # BENTO CELL 1: Hero Title Container (y = 166 .. 502)
+        self._draw_bento_card(draw, (hx, hy, hx + hw, hy + hh), radius=24, fill=CARD_BG, outline=accent, width=3)
 
         # Grade & Outcome Badge inside Hero Card
         tag1 = f"● {post['grade_label']}  •  MAARİF MODELİ"
@@ -324,8 +363,7 @@ class MaarifCarouselGenerator:
             ty += lh_t
 
         # BENTO CELL 2: Hook / Neden Önemli Bento Box (y = 524 .. 718)
-        bx, bw, by, bh = 56, self.W - 112, 524, 194
-        self._draw_bento_card(draw, (bx, by, bx + bw, by + bh), radius=22, fill=CARD_ALT, outline=BORDER_DIM, width=2)
+        self._draw_bento_card(draw, (bx, by, bx + bw, by + bh), radius=22, fill=CARD_ALT, outline=soft, width=2)
         draw.rounded_rectangle([bx + 18, by + 22, bx + 26, by + bh - 22], radius=4, fill=accent)
         self._draw_pill(draw, bx + 44, by + 22, "NEDEN ÖNEMLİ?", self._font("mono_bold", 18), pill_bg, fg_color=soft, pad_x=14, pad_y=6, radius=10)
 
@@ -338,34 +376,30 @@ class MaarifCarouselGenerator:
             ky += lh_hk
 
         # BENTO CELL 3: Glowing Math Formula Showcase (y = 740 .. 992)
-        fx, fw, fy, fh = 56, self.W - 112, 740, 252
-        self._draw_bento_card(draw, (fx, fy, fx + fw, fy + fh), radius=22, fill=CARD_BG, outline=BORDER_DIM, width=2)
+        self._draw_bento_card(draw, (fx, fy, fx + fw, fy + fh), radius=22, fill=CARD_BG, outline=accent, width=2)
         form0 = post["formulas"][0]
         ftag = f"GÜNÜN KRİTİK FORMÜLÜ  //  {form0['title'].upper()}"
         draw.text((fx + 32, fy + 22), ftag, fill=soft, font=self._font("mono_bold", 19))
 
-        draw.rounded_rectangle([fx + 24, fy + 64, fx + fw - 24, fy + fh - 22], radius=16, fill=WELL_BG, outline=accent, width=2)
+        draw.rounded_rectangle([fx + 24, fy + 64, fx + fw - 24, fy + fh - 22], radius=16, fill=WELL_BG, outline=soft, width=2)
         m_img = self._render_mathtext(form0["latex"], max_w=fw - 96, max_h=136, color=TEXT_MAIN, fontsize=22)
         if m_img:
-            mx = fx + (fw - m_img.width) // 2
-            my = fy + 64 + ((fh - 86) - m_img.height) // 2
-            self._paste_rgba(img, m_img, mx, my)
+            math_x = fx + (fw - m_img.width) // 2
+            math_y = fy + 64 + ((fh - 86) - m_img.height) // 2
+            self._paste_rgba(img, m_img, math_x, math_y)
 
-        # BENTO ROW 4: Three Modular Preview Cards (y = 1014 .. 1152)
+        # BENTO ROW 4: Three Modular Preview Cards (y = 1014 .. 1148)
         modules = [
             ("02", "ÖZET & FORMÜL", "3 Adımda Kavra"),
             ("03", "TUZAK / ÖRNEK", "Altın Kuralı Gör"),
             ("04", "SIRA SENDE", "Çöz & Yorumla"),
         ]
-        m_gap = 18
-        m_w = (self.W - 112 - m_gap * 2) // 3
-        my, m_h = 1014, 134
         for idx, (num, m_tit, m_sub) in enumerate(modules):
-            mx = 56 + idx * (m_w + m_gap)
-            self._draw_bento_card(draw, (mx, my, mx + m_w, my + m_h), radius=18, fill=CARD_BG, outline=BORDER_DIM, width=2)
-            self._draw_pill(draw, mx + 18, my + 16, num, self._font("mono_bold", 17), pill_bg, fg_color=soft, pad_x=12, pad_y=4, radius=8)
-            draw.text((mx + 18, my + 58), m_tit, fill=TEXT_MAIN, font=self._font("display_bold", 20))
-            draw.text((mx + 18, my + 90), m_sub, fill=TEXT_MUTED, font=self._font("ui_med", 18))
+            mod_x = 56 + idx * (m_w + m_gap)
+            self._draw_bento_card(draw, (mod_x, mod_y, mod_x + m_w, mod_y + mod_h), radius=18, fill=CARD_BG, outline=accent, width=2)
+            self._draw_pill(draw, mod_x + 18, mod_y + 16, num, self._font("mono_bold", 17), pill_bg, fg_color=soft, pad_x=12, pad_y=4, radius=8)
+            draw.text((mod_x + 18, mod_y + 58), m_tit, fill=TEXT_MAIN, font=self._font("display_bold", 20))
+            draw.text((mod_x + 18, mod_y + 90), m_sub, fill=TEXT_MUTED, font=self._font("ui_med", 18))
 
         # Subtle Save Tip
         f_sv = self._font("ui_semi", 20)
@@ -382,32 +416,49 @@ class MaarifCarouselGenerator:
     # SLIDE 2: BENTO SUMMARY & FORMULA WELLS
     # =========================================================================
     def render_slide_2_summary(self, post):
-        theme = GRADE_THEMES.get(post["grade"], GRADE_THEMES[10])
-        accent, soft, pill_bg = theme["accent"], theme["soft"], theme["pill_bg"]
+        theme = GRADE_THEMES.get(post["grade"], NEON_GOLD)
+        accent, soft, pill_bg, glow_rgb = theme["accent"], theme["soft"], theme["pill_bg"], theme["glow"]
         img, draw = self._create_bento_canvas(theme)
-        curr_y = self._draw_bento_header(img, draw, post, slide_num=2)
 
-        draw.text((56, curr_y), f"KONU ÖZETİ & KRİTİK FORMÜLLER  //  {post['outcome_code']}", fill=soft, font=self._font("mono_bold", 19))
-        curr_y += 32
-
+        # Measure header + topic height first so neon halos match exact card bounds
+        curr_y = 148 + 32
         f_sub, sub_lines, lh_sub, _ = self._fit_wrapped(
             draw, self._prettify_prose(post["topic"]), "display_bold", start_size=32, min_size=24, max_w=self.W - 112, max_h=82, line_gap=4
         )
-        for line in sub_lines:
-            draw.text((56, curr_y), line, fill=TEXT_MAIN, font=f_sub)
-            curr_y += lh_sub
-        curr_y += 14
+        curr_y_cards = curr_y + len(sub_lines) * lh_sub + 14
 
-        # 3 Bento Summary Cards stacked inside curr_y .. 790
         cx, cw = 56, self.W - 112
         summary_bottom = 796
         card_gap = 14
-        slot_h = (summary_bottom - curr_y - card_gap * 2) // 3
+        slot_h = (summary_bottom - curr_y_cards - card_gap * 2) // 3
+
+        fy_top = 814
+        f_list = post["formulas"][:2]
+        f_top = fy_top + 48
+        f_bottom = 1220
+        f_gap = 16
+        f_slot_h = (f_bottom - f_top - f_gap * (len(f_list) - 1)) // max(1, len(f_list))
+
+        halos = []
+        for idx in range(1, 4):
+            cy = curr_y_cards + (idx - 1) * (slot_h + card_gap)
+            halos.append(((cx, cy, cx + cw, cy + slot_h), 18, glow_rgb, 110))
+        for i in range(len(f_list)):
+            y0 = f_top + i * (f_slot_h + f_gap)
+            halos.append(((cx, y0, cx + cw, y0 + f_slot_h), 18, glow_rgb, 155))
+        img = self._apply_neon_halos(img, halos)
+        draw = ImageDraw.Draw(img)
+
+        top_y = self._draw_bento_header(img, draw, post, slide_num=2)
+        draw.text((56, top_y), f"KONU ÖZETİ & KRİTİK FORMÜLLER  //  {post['outcome_code']}", fill=soft, font=self._font("mono_bold", 19))
+        ty_sub = top_y + 32
+        for line in sub_lines:
+            draw.text((56, ty_sub), line, fill=TEXT_MAIN, font=f_sub)
+            ty_sub += lh_sub
 
         for idx, pt in enumerate(post["summary_points"][:3], start=1):
-            cy = curr_y + (idx - 1) * (slot_h + card_gap)
-            self._draw_bento_card(draw, (cx, cy, cx + cw, cy + slot_h), radius=18, fill=CARD_BG, outline=BORDER_DIM, width=2)
-            # Monospace chip badge 01 / 02 / 03
+            cy = curr_y_cards + (idx - 1) * (slot_h + card_gap)
+            self._draw_bento_card(draw, (cx, cy, cx + cw, cy + slot_h), radius=18, fill=CARD_BG, outline=accent, width=2)
             chip_txt = f"0{idx}"
             cw_pill, _ = self._draw_pill(draw, cx + 20, cy + 18, chip_txt, self._font("mono_bold", 20), pill_bg, fg_color=soft, pad_x=14, pad_y=8, radius=10, outline=accent)
 
@@ -426,20 +477,12 @@ class MaarifCarouselGenerator:
                 draw.text((cx + 22, by_txt), line, fill=TEXT_BODY, font=f_b)
                 by_txt += lh_b
 
-        # Formulas Bento Section (y = 814 .. 1220)
-        fy_top = 814
         self._draw_pill(draw, 56, fy_top, "KRİTİK FORMÜLLER  //  KAYDET", self._font("mono_bold", 18), pill_bg, fg_color=soft, pad_x=18, pad_y=7, radius=10, outline=accent)
-
-        f_list = post["formulas"][:2]
-        f_top = fy_top + 48
-        f_bottom = 1220
-        f_gap = 16
-        f_slot_h = (f_bottom - f_top - f_gap * (len(f_list) - 1)) // max(1, len(f_list))
 
         for i, fm in enumerate(f_list):
             y0 = f_top + i * (f_slot_h + f_gap)
-            self._draw_bento_card(draw, (cx, y0, cx + cw, y0 + f_slot_h), radius=18, fill=CARD_ALT, outline=BORDER_DIM, width=2)
-            draw.rounded_rectangle([cx + 14, y0 + 12, cx + cw - 14, y0 + f_slot_h - 12], radius=14, fill=WELL_BG, outline=accent, width=1)
+            self._draw_bento_card(draw, (cx, y0, cx + cw, y0 + f_slot_h), radius=18, fill=CARD_ALT, outline=accent, width=2)
+            draw.rounded_rectangle([cx + 14, y0 + 12, cx + cw - 14, y0 + f_slot_h - 12], radius=14, fill=WELL_BG, outline=soft, width=1)
             draw.text((cx + 30, y0 + 18), fm["title"], fill=soft, font=self._font("ui_semi", 19))
 
             m_img = self._render_mathtext(fm["latex"], max_w=cw - 84, max_h=f_slot_h - 68, color=TEXT_MAIN, fontsize=21)
@@ -457,30 +500,44 @@ class MaarifCarouselGenerator:
     # SLIDE 3: BENTO DIAGNOSTIC (TRAP OR WORKED EXAMPLE)
     # =========================================================================
     def render_slide_3_example_or_trap(self, post):
-        theme = GRADE_THEMES.get(post["grade"], GRADE_THEMES[10])
-        accent, soft = theme["accent"], theme["soft"]
+        theme = GRADE_THEMES.get(post["grade"], NEON_GOLD)
+        accent, soft, glow_rgb = theme["accent"], theme["soft"], theme["glow"]
         img, draw = self._create_bento_canvas(theme)
-        curr_y = self._draw_bento_header(img, draw, post, slide_num=3)
 
         et = post["example_or_trap"]
         is_trap = et.get("mode", "example") == "trap"
         mode_color = "#F43F5E" if is_trap else accent
+        mode_glow = (244, 63, 94) if is_trap else glow_rgb
         mode_pill_bg = "#4C0519" if is_trap else theme["pill_bg"]
         mode_fg = "#FECDD3" if is_trap else soft
         mode_badge = "● SINAV / KAVRAM TUZAĞI" if is_trap else "● ADIM ADIM ÖRNEK ÇÖZÜM"
 
-        self._draw_pill(draw, 56, curr_y, mode_badge, self._font("mono_bold", 19), mode_pill_bg, fg_color=mode_fg, pad_x=18, pad_y=8, radius=12, outline=mode_color)
-        curr_y += 52
-
         f_et, et_lines, lh_et, _ = self._fit_wrapped(
             draw, self._prettify_prose(et["title"]), "display_bold", start_size=33, min_size=24, max_w=self.W - 112, max_h=86, line_gap=4
         )
+        cx, cw = 56, self.W - 112
+        c1_y = 148 + 52 + len(et_lines) * lh_et + 14
+        c1_h = 336
+        c2_y = c1_y + c1_h + 18
+        c2_h = 394
+        c3_y = c2_y + c2_h + 18
+        tk_h = max(116, 1220 - c3_y)
+
+        halos = [
+            ((cx, c1_y, cx + cw, c1_y + c1_h), 20, mode_glow, 145),
+            ((cx, c2_y, cx + cw, c2_y + c2_h), 20, (16, 185, 129), 150),
+            ((cx, c3_y, cx + cw, c3_y + tk_h), 18, glow_rgb, 165),
+        ]
+        img = self._apply_neon_halos(img, halos)
+        draw = ImageDraw.Draw(img)
+
+        curr_y = self._draw_bento_header(img, draw, post, slide_num=3)
+        self._draw_pill(draw, 56, curr_y, mode_badge, self._font("mono_bold", 19), mode_pill_bg, fg_color=mode_fg, pad_x=18, pad_y=8, radius=12, outline=mode_color)
+        curr_y += 52
         for line in et_lines:
             draw.text((56, curr_y), line, fill=TEXT_MAIN, font=f_et)
             curr_y += lh_et
         curr_y += 14
-
-        cx, cw = 56, self.W - 112
 
         # BENTO CARD 1: Alert / Prompt Container
         c1_h = 336
@@ -567,9 +624,25 @@ class MaarifCarouselGenerator:
         return stem, choices
 
     def render_slide_4_question(self, post):
-        theme = GRADE_THEMES.get(post["grade"], GRADE_THEMES[10])
-        accent, soft, pill_bg = theme["accent"], theme["soft"], theme["pill_bg"]
-        img, draw = self._create_bento_canvas(theme)
+        theme = GRADE_THEMES.get(post["grade"], NEON_GOLD)
+        accent, soft, pill_bg, glow_rgb = theme["accent"], theme["soft"], theme["pill_bg"], theme["glow"]
+        img, _ = self._create_bento_canvas(theme)
+
+        cx, cw = 56, self.W - 112
+        q_y = 148 + 108
+        q_card_h = 490
+        hint_y = q_y + q_card_h + 20
+        hint_h = 132
+        cta_y = hint_y + hint_h + 18
+        cta_box_h = 136
+
+        halos = [
+            ((cx, q_y, cx + cw, q_y + q_card_h), 22, glow_rgb, 170),
+            ((cx, hint_y, cx + cw, hint_y + hint_h), 18, glow_rgb, 115),
+            ((cx, cta_y, cx + cw, cta_y + cta_box_h), 18, glow_rgb, 130),
+        ]
+        img = self._apply_neon_halos(img, halos)
+        draw = ImageDraw.Draw(img)
         curr_y = self._draw_bento_header(img, draw, post, slide_num=4)
 
         q = post["question"]
@@ -648,7 +721,7 @@ class MaarifCarouselGenerator:
 
         # Hint Bento Widget
         hint_h = 132
-        self._draw_bento_card(draw, (cx, curr_y, cx + cw, curr_y + hint_h), radius=18, fill=CARD_ALT, outline=BORDER_DIM, width=2)
+        self._draw_bento_card(draw, (cx, curr_y, cx + cw, curr_y + hint_h), radius=18, fill=CARD_ALT, outline=soft, width=2)
         draw.text((cx + 26, curr_y + 18), "İPUCU //", fill=soft, font=self._font("mono_bold", 18))
         f_hi, hi_lines, lh_hi, _ = self._fit_wrapped(
             draw, self._prettify_prose(q["hint"]), "ui_med", start_size=21, min_size=17, max_w=cw - 52, max_h=hint_h - 54, line_gap=4
@@ -661,7 +734,7 @@ class MaarifCarouselGenerator:
 
         # Action Dock Bento Card
         cta_box_h = 136
-        self._draw_bento_card(draw, (cx, curr_y, cx + cw, curr_y + cta_box_h), radius=18, fill=CARD_BG, outline=BORDER_DIM, width=2)
+        self._draw_bento_card(draw, (cx, curr_y, cx + cw, curr_y + cta_box_h), radius=18, fill=CARD_BG, outline=accent, width=2)
         n_txt = "Doğru cevabı yorumlarda tartış, tam çözüm anahtarını gönderi açıklamasında gör!"
         f_n, n_lines, lh_n, _ = self._fit_wrapped(draw, n_txt, "ui_semi", start_size=20, min_size=17, max_w=cw - 56, max_h=64, line_gap=4)
         ny = curr_y + 16
