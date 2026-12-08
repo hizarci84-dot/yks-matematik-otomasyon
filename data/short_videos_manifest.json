@@ -375,6 +375,21 @@
     "title": "Yeni Nesil Sorularda Neden Takılıyorsun"
   },
   {
+    "input_path": "hikaye videolari/YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
+    "output_path": "dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
+    "original_duration": 70.87,
+    "output_duration": 58.48,
+    "speed": 1.2114529914529915,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5721863,
+    "skipped_existing": false,
+    "slug": "yks_matematigini_cozmenin_asil_mantigi",
+    "source_file": "YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
+    "sha256": "797bc7e5d5192dd3e93feb281943351f38d665d507ea6aaaf05de9a5e233e178",
+    "title": "YKS Matematiğini Çözmenin Asıl Mantığı"
+  },
+  {
     "input_path": "hikaye videolari/Çember_Denklemi_Aslında_Nedir_.mp4",
     "output_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
     "original_duration": 71.35,
@@ -383,7 +398,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 7421898,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "cember_denklemi_aslinda_nedir",
     "source_file": "Çember_Denklemi_Aslında_Nedir_.mp4",
     "sha256": "9268cd4465b05e7c1d7c352e49c22280c85d73022359e04f7618560146005cdf",

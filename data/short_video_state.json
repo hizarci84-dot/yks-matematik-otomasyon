@@ -390,6 +390,15 @@
       "video_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
       "duration": 58.5,
       "speed": 1.22
+    },
+    {
+      "slug": "yks_matematigini_cozmenin_asil_mantigi",
+      "title": "YKS Matematiğini Çözmenin Asıl Mantığı",
+      "source_file": "YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
+      "sha256": "797bc7e5d5192dd3e93feb281943351f38d665d507ea6aaaf05de9a5e233e178",
+      "video_path": "dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
+      "duration": 58.48,
+      "speed": 1.21
     }
   ]
 }

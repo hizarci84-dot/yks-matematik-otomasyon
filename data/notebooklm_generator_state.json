@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-07",
+  "last_generated_date": "2026-12-08",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
@@ -7,12 +7,12 @@
     "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 2,
     "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 1,
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
-    "7e87d29b-41a5-42c2-882f-5e02f49833c0": 1,
+    "7e87d29b-41a5-42c2-882f-5e02f49833c0": 2,
     "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 2,
     "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 1,
     "883cce4b-aec6-4275-8df7-e50343e62505": 1,
     "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 1,
-    "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 1,
+    "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 2,
     "05944ea3-532e-4f47-91a0-5fcd1f42a725": 1,
     "5c31171e-6069-412b-a460-9ec1a7b88998": 1,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 1,
@@ -30,7 +30,7 @@
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 1,
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 1,
-    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 1,
+    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 2,
     "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 1,
     "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 1
   },
@@ -351,6 +351,27 @@
       "processed_video_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
       "duration": 58.5,
       "speed": 1.22
+    },
+    {
+      "date": "2026-12-08",
+      "generated_at": "2026-12-08 17:18:03",
+      "topic_title": "YKS Matematiğini Çözmenin Asıl Mantığı",
+      "planned_title": "Matematikte Derin Bakis: Matematik Alan Becerileri (MAB) - Türkiye",
+      "artifact_id": "8805434e-11a8-47ad-8948-c08603ca62e6",
+      "source_ids": [
+        "7e87d29b-41a5-42c2-882f-5e02f49833c0",
+        "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5",
+        "0a0aafb3-109e-43b2-90e2-545c821e3aeb"
+      ],
+      "source_titles": [
+        "Matematik Alan Becerileri (MAB) - Türkiye Yüzyılı Maarif Modeli",
+        "matematik ve hayat.pdf",
+        "Math Education Timeline | A Dash of Research"
+      ],
+      "raw_video_path": "hikaye videolari/YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
+      "processed_video_path": "dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
+      "duration": 58.48,
+      "speed": 1.21
     }
   ]
 }
