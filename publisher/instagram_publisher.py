@@ -296,9 +296,80 @@ class InstagramPublisher:
         )
         return caption
 
-    def run_next_short_video(self, use_github_cdn=False):
-        """Publish the next queued <60s short video story and advance the queue."""
+    TR_TZ = timezone(timedelta(hours=3))
+
+    @classmethod
+    def _extract_short_publish_date_tr(cls, sv_state):
+        """Resolve last short video publish calendar date in Turkey time (UTC+3)."""
+        explicit = sv_state.get("last_published_date_tr")
+        if explicit:
+            return str(explicit).strip()[:10]
+
+        raw = str(sv_state.get("last_published_date") or "").strip()
+        if not raw:
+            return None
+        if "TSİ" in raw:
+            return raw[:10]
+
+        try:
+            dt_utc = datetime.strptime(raw[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+            return dt_utc.astimezone(cls.TR_TZ).strftime("%Y-%m-%d")
+        except ValueError:
+            return raw[:10]
+
+    @classmethod
+    def merge_short_video_states(cls, remote_state, local_state):
+        """Conflict-free merge of remote queue additions with locally published Story state."""
+        remote_hist = list(remote_state.get("published_history") or [])
+        local_hist = list(local_state.get("published_history") or [])
+
+        merged_hist = []
+        seen_keys = set()
+        for entry in remote_hist + local_hist:
+            key = entry.get("sha256") or entry.get("slug")
+            if key and key in seen_keys:
+                continue
+            if key:
+                seen_keys.add(key)
+            merged_hist.append(entry)
+
+        merged_queue = []
+        queued_keys = set()
+        for item in list(remote_state.get("queue") or []) + list(local_state.get("queue") or []):
+            key = item.get("sha256") or item.get("slug")
+            if key and (key in seen_keys or key in queued_keys):
+                continue
+            if key:
+                queued_keys.add(key)
+            merged_queue.append(item)
+
+        remote_date = cls._extract_short_publish_date_tr(remote_state) or ""
+        local_date = cls._extract_short_publish_date_tr(local_state) or ""
+        if local_date >= remote_date:
+            latest_date_tr = local_date or None
+            latest_ts = local_state.get("last_published_date") or remote_state.get("last_published_date")
+        else:
+            latest_date_tr = remote_date or None
+            latest_ts = remote_state.get("last_published_date") or local_state.get("last_published_date")
+
+        return {
+            "last_published_date": latest_ts,
+            "last_published_date_tr": latest_date_tr,
+            "published_history": merged_hist,
+            "queue": merged_queue,
+        }
+
+    def run_next_short_video(self, use_github_cdn=False, force=False):
+        """Publish the next queued <60s short video story (at most once per TSİ day unless forced)."""
         sv_state = self.load_short_video_state()
+        now_tr = datetime.now(self.TR_TZ)
+        today_tr = now_tr.strftime("%Y-%m-%d")
+        last_date_tr = self._extract_short_publish_date_tr(sv_state)
+
+        if not force and last_date_tr == today_tr:
+            print(f"ℹ️ Short video story already published today ({today_tr} TSİ). Skipping duplicate run.")
+            return False
+
         queue = sv_state.get("queue", [])
         if not queue:
             print("Short video queue completed! No remaining videos in queue.")
@@ -310,37 +381,39 @@ class InstagramPublisher:
         print(f"==================================================")
         print(f"STARTING SHORT VIDEO STORY QUEUE: {title}")
         print(f"Remaining in queue (including this): {len(queue)}")
-        print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Time (TSİ): {now_tr.strftime('%Y-%m-%d %H:%M:%S TSİ')}")
         print(f"==================================================")
 
         publish_result = self.publish_video_story(video_path, use_github_cdn=use_github_cdn)
 
-        now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        now_tr_str = now_tr.strftime("%Y-%m-%d %H:%M:%S TSİ")
         history_entry = {
             "slug": next_item.get("slug"),
             "title": title,
             "source_file": next_item.get("source_file"),
             "sha256": next_item.get("sha256"),
             "video_path": video_path,
-            "published_at": now_str,
+            "published_at": now_tr_str,
+            "published_date_tr": today_tr,
             "result": publish_result,
         }
         sv_state.setdefault("published_history", []).append(history_entry)
         sv_state["queue"] = queue[1:]
-        sv_state["last_published_date"] = now_str
+        sv_state["last_published_date"] = now_tr_str
+        sv_state["last_published_date_tr"] = today_tr
         self.save_short_video_state(sv_state)
 
         print(f"\n✨ SUCCESS: '{title}' published to Stories! Remaining in queue: {len(sv_state['queue'])}.")
         return True
 
-    def run_daily_publish(self, publish_video=False):
+    def run_daily_publish(self, publish_video=False, force_short=False):
         state = self.load_state()
         curr_day = state.get("current_day", 1)
         total_days = state.get("total_days", 97)
         
         if curr_day > total_days:
             print(f"97-day slide campaign completed (day {curr_day} > {total_days}). Checking short video queue...")
-            self.run_next_short_video(use_github_cdn=False)
+            self.run_next_short_video(use_github_cdn=False, force=force_short)
             return
 
         print(f"==================================================")
@@ -659,6 +732,8 @@ if __name__ == "__main__":
     parser.add_argument("--day", type=int, default=None, help="Force specific day number")
     parser.add_argument("--short-video", default=None, help="Publish a standalone <60s 9:16 MP4 video directly to Instagram Stories")
     parser.add_argument("--next-short", action="store_true", help="Publish the next queued short video from data/short_video_state.json")
+    parser.add_argument("--force-short", action="store_true", help="Allow publishing short video story even if already published today")
+    parser.add_argument("--reconcile-short-state", default=None, help="Merge a saved local short_video_state.json onto current short_video_state.json")
     parser.add_argument("--github-cdn", action="store_true", help="Commit & push --short-video asset to GitHub CDN before publishing")
     parser.add_argument("--maarif-post", action="store_true", help="Generate & publish daily 9-12 Maarif Matematik 4-slide Feed Carousel")
     parser.add_argument("--maarif-dry-run", action="store_true", help="Render Maarif Carousel slides & caption locally without publishing")
@@ -672,7 +747,16 @@ if __name__ == "__main__":
     publisher = InstagramPublisher()
 
     try:
-        if args.maarif_post or args.maarif_dry_run:
+        if args.reconcile_short_state:
+            remote_state = publisher.load_short_video_state()
+            local_state = publisher._load_json_file(args.reconcile_short_state, {})
+            merged = publisher.merge_short_video_states(remote_state, local_state)
+            publisher.save_short_video_state(merged)
+            print(
+                f"Merged short_video_state.json (published={len(merged['published_history'])}, "
+                f"queued={len(merged['queue'])}, last_date_tr={merged['last_published_date_tr']})"
+            )
+        elif args.maarif_post or args.maarif_dry_run:
             publisher.run_daily_maarif_post(
                 post_num=args.maarif_num,
                 dry_run=args.maarif_dry_run,
@@ -684,13 +768,13 @@ if __name__ == "__main__":
         elif args.short_video:
             publisher.publish_video_story(args.short_video, use_github_cdn=args.github_cdn)
         elif args.next_short:
-            publisher.run_next_short_video(use_github_cdn=args.github_cdn)
+            publisher.run_next_short_video(use_github_cdn=args.github_cdn, force=args.force_short)
         else:
             if args.day is not None:
                 state = publisher.load_state()
                 state["current_day"] = args.day
                 publisher.save_state(state)
-            publisher.run_daily_publish(publish_video=args.video)
+            publisher.run_daily_publish(publish_video=args.video, force_short=args.force_short)
     except Exception as e:
         print("\n" + "="*50)
         print(f"FATAL ERROR IN PUBLISHER: {e}")

@@ -2,8 +2,9 @@ name: Daily Maarif 9-12 Feed Carousel Publish
 
 on:
   schedule:
-    # Her gün 20:12 TSİ (17:12 UTC) — 9->10->11->12. sınıf Maarif Modeli Feed Carousel
+    # Her gün 20:12 TSİ (17:12 UTC) + 21:47 TSİ (18:47 UTC) yedek — aynı gün TSİ koruması sayesinde çift paylaşım yapmaz
     - cron: '12 17 * * *'
+    - cron: '47 18 * * *'
   workflow_dispatch:
     inputs:
       post_num:

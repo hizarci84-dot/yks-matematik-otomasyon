@@ -2,8 +2,11 @@
 
 on:
   schedule:
-    # Runs every day at 06:00 UTC (09:00 Turkey Time UTC+3)
-    - cron: '0 6 * * *'
+    # Off-minute staggered crons avoid :00 GitHub queue spikes; run_next_short_video is idempotent per TSİ day
+    - cron: '19 6 * * *'   # 09:19 TSİ (Ana sabah saati)
+    - cron: '37 10 * * *'  # 13:37 TSİ (1. yedek kontrol)
+    - cron: '23 14 * * *'  # 17:23 TSİ (2. yedek kontrol)
+    - cron: '41 17 * * *'  # 20:41 TSİ (3. yedek akşam emniyeti)
   workflow_dispatch:
     inputs:
       day_override:
@@ -20,9 +23,18 @@ on:
         type: boolean
         required: false
         default: false
+      force_short:
+        description: 'Bugün zaten hikaye paylaşıldıysa bile zorla paylaş (true/false)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-story-publish
+  cancel-in-progress: false
 
 jobs:
   publish_daily_story:
@@ -38,6 +50,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: 📦 Gereksinimleri Yükle
         run: |
@@ -78,6 +91,9 @@ jobs:
               ARGS="$ARGS --day ${{ inputs.day_override }}"
             fi
           fi
+          if [ "${{ inputs.force_short }}" = "true" ]; then
+            ARGS="$ARGS --force-short"
+          fi
           python publisher/instagram_publisher.py $ARGS
 
       - name: 💾 Durumu ve Üretilen Görselleri Kaydet (Git Commit & Push)
@@ -87,7 +103,33 @@ jobs:
           git add data/ dist/
           if git diff --staged --quiet; then
             echo "Değişiklik yok, commit atlanıyor."
-          else
-            git commit -m "chore(auto-publish): Günlük hikaye paylaşıldı ve state güncellendi [skip ci]"
-            git push
+            exit 0
           fi
+          if [ -f data/short_video_state.json ]; then
+            cp data/short_video_state.json /tmp/local_short_video_state.json
+          fi
+          git commit -m "chore(auto-publish): Günlük hikaye paylaşıldı ve state güncellendi [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin ${{ github.ref_name }}; then
+              if git push origin ${{ github.ref_name }}; then
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+              git fetch origin ${{ github.ref_name }}
+              git reset --hard origin/${{ github.ref_name }}
+              if [ -f /tmp/local_short_video_state.json ]; then
+                python publisher/instagram_publisher.py --reconcile-short-state /tmp/local_short_video_state.json
+              fi
+              git add data/ dist/
+              if ! git diff --staged --quiet; then
+                git commit -m "chore(auto-publish): Günlük hikaye paylaşıldı ve state güncellendi [skip ci]"
+              fi
+              if git push origin ${{ github.ref_name }}; then
+                exit 0
+              fi
+            fi
+            sleep 3
+          done
+          echo "❌ Git push 3 denemede de başarısız oldu."
+          exit 1

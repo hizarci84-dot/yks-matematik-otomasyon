@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-07 18:12:55",
+  "last_published_date": "2026-12-08 19:07:01 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -271,18 +271,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematik_ogrenmenin_alti_asamasi.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "yeni_nesil_sorularda_neden_takiliyorsun",
       "title": "Yeni Nesil Sorularda Neden Takılıyorsun",
       "source_file": "Yeni_Nesil_Sorularda_Neden_Takılıyorsun_.mp4",
       "sha256": "35304fcd636643375aa0a9d12a0e5e9ac57eef340144b31d0a0fa31e2ceb7b51",
       "video_path": "dist/stories/short_videos/yeni_nesil_sorularda_neden_takiliyorsun.mp4",
-      "duration": 58.48,
-      "speed": 1.14
-    },
+      "published_at": "2026-12-08 19:07:01 TSİ",
+      "published_date_tr": "2026-12-08",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18173527543520582"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yeni_nesil_sorularda_neden_takiliyorsun.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "sorular_degisince_neden_donup_kaliyorsun",
       "title": "Sorular Değişince Neden Donup Kalıyorsun",
@@ -400,5 +409,6 @@
       "duration": 58.48,
       "speed": 1.21
     }
-  ]
+  ],
+  "last_published_date_tr": "2026-12-08"
 }
