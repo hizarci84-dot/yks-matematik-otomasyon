@@ -6,7 +6,7 @@ import random
 import requests
 import subprocess
 import traceback
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 # Configure UTF-8 for console output on Windows
 try:
@@ -26,6 +26,7 @@ except Exception:
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from engine.multi_slide_generator import MultiSlideStoryGenerator
+from engine.maarif_carousel_generator import MaarifCarouselGenerator
 from engine.video_generator import ReelsVideoGenerator
 
 class InstagramPublisher:
@@ -34,10 +35,14 @@ class InstagramPublisher:
         state_file="data/state.json",
         campaign_file="data/campaign_97_days.json",
         short_video_state_file="data/short_video_state.json",
+        maarif_state_file="data/maarif_state.json",
+        maarif_curriculum_file="data/maarif_curriculum.json",
     ):
         self.state_file = state_file
         self.campaign_file = campaign_file
         self.short_video_state_file = short_video_state_file
+        self.maarif_state_file = maarif_state_file
+        self.maarif_curriculum_file = maarif_curriculum_file
         
         # Meta Graph API (Official - Safe, permanent, 0% ban risk)
         self.account_id = os.environ.get("INSTAGRAM_ACCOUNT_ID", "").strip()
@@ -47,6 +52,7 @@ class InstagramPublisher:
         self.github_ref = os.environ.get("GITHUB_REF_NAME", "main")
         
         self.multi_slide_gen = MultiSlideStoryGenerator()
+        self.maarif_carousel_gen = MaarifCarouselGenerator()
         self.video_gen = ReelsVideoGenerator()
 
     def load_state(self):
@@ -381,6 +387,194 @@ class InstagramPublisher:
 
         print(f"\n✨ SUCCESS: Day {curr_day} finished cleanly. Next run will be Day {curr_day + 1}.")
 
+    # =========================================================================
+    # MAARİF MODELİ 9-12. SINIF GÜNLÜK FEED CAROUSEL PIPELINE
+    # =========================================================================
+    def _load_json_file(self, path, default):
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        return default
+
+    def _save_json_file(self, path, data):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    def _push_maarif_assets(self, slide_paths):
+        """Commits and pushes Maarif carousel images so GitHub Raw CDN serves HTTPS 200 to Meta."""
+        try:
+            print("🚀 Staging & pushing Maarif carousel slides to GitHub CDN...")
+            subprocess.run(["git", "add", "--"] + list(slide_paths), check=False)
+            diff_check = subprocess.run(["git", "diff", "--cached", "--quiet"], check=False)
+            if diff_check.returncode == 0:
+                print("  -> Assets already up to date in git index.")
+            else:
+                subprocess.run(
+                    [
+                        "git",
+                        "-c",
+                        "user.name=Müfit Hoca Bot",
+                        "-c",
+                        "user.email=bot@mufithocailematematik.com",
+                        "commit",
+                        "-m",
+                        "chore: publish daily maarif carousel assets [skip ci]",
+                    ],
+                    check=False,
+                )
+            push_res = subprocess.run(
+                ["git", "push", "origin", self.github_ref],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            if push_res.returncode != 0:
+                print(f"  -> Initial push deferred ({push_res.stderr.strip()}); rebasing...")
+                subprocess.run(
+                    ["git", "pull", "--rebase", "--autostash", "origin", self.github_ref],
+                    check=False,
+                )
+                push_res = subprocess.run(
+                    ["git", "push", "origin", self.github_ref],
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                )
+            print(f"  -> Git push exit={push_res.returncode} {push_res.stdout.strip()} {push_res.stderr.strip()}")
+            time.sleep(3)
+        except Exception as exc:
+            print(f"  -> Git push note: {exc}")
+
+    def publish_carousel_post(self, image_paths, caption, use_github_cdn=True):
+        """Publishes a multi-slide image carousel to Instagram Feed via Meta Graph API."""
+        self._require_credentials()
+        if len(image_paths) < 2 or len(image_paths) > 10:
+            raise ValueError(f"Carousel requires 2..10 images, got {len(image_paths)}")
+        for path in image_paths:
+            if not os.path.exists(path):
+                raise FileNotFoundError(f"Carousel slide image not found: {path}")
+
+        print("\n==================================================")
+        print("🎠 PUBLISHING FEED CAROUSEL VIA META GRAPH API")
+        print(f"Target Account ID: {self.account_id}")
+        print(f"Slides: {len(image_paths)}")
+        print("==================================================")
+
+        if use_github_cdn:
+            self._push_maarif_assets(image_paths)
+
+        child_ids = []
+        image_urls = []
+        for idx, img_path in enumerate(image_paths, start=1):
+            print(f"\n[Carousel Child {idx}/{len(image_paths)}] Resolving public URL for {img_path}...")
+            public_url = self.upload_to_public_url(img_path)
+            image_urls.append(public_url)
+            child_id = self._create_media_container(
+                {"image_url": public_url, "is_carousel_item": "true"},
+                timeout=30,
+            )
+            print(f"  -> Child container created: {child_id}")
+            self._wait_for_container_ready(child_id, label=f"Carousel Item {idx}", max_polls=12, poll_interval=2)
+            child_ids.append(child_id)
+
+        print(f"\n[Carousel Parent] Assembling {len(child_ids)} children...")
+        carousel_container_id = self._create_media_container(
+            {
+                "media_type": "CAROUSEL",
+                "children": ",".join(child_ids),
+                "caption": caption,
+            },
+            timeout=30,
+        )
+        print(f"  -> Parent carousel container created: {carousel_container_id}. Waiting for Meta...")
+        self._wait_for_container_ready(carousel_container_id, label="Feed Carousel", max_polls=20, poll_interval=3)
+
+        published_id = self._publish_media_container(carousel_container_id, timeout=30)
+        print(f"  ✅ SUCCESS: Feed Carousel is live on Instagram! (Media ID: {published_id})")
+
+        return {
+            "status": "success",
+            "method": "official_meta_graph_api_carousel",
+            "post_id": published_id,
+            "carousel_container_id": carousel_container_id,
+            "child_ids": child_ids,
+            "image_urls": image_urls,
+        }
+
+    def run_daily_maarif_post(self, post_num=None, dry_run=False, force=False, use_github_cdn=True):
+        """Generates & publishes next 9-12 Maarif Modeli Mathematics 4-slide Carousel post."""
+        curriculum = self._load_json_file(self.maarif_curriculum_file, [])
+        if not curriculum:
+            raise Exception(f"Maarif curriculum catalog not found or empty: {self.maarif_curriculum_file}")
+
+        state = self._load_json_file(
+            self.maarif_state_file,
+            {"current_index": 0, "total_posts": len(curriculum), "last_published_date": None, "published_posts": []},
+        )
+
+        tr_tz = timezone(timedelta(hours=3))
+        now_tr = datetime.now(tr_tz)
+        today_tr = now_tr.strftime("%Y-%m-%d")
+
+        if not dry_run and not force and state.get("last_published_date") == today_tr:
+            print(f"ℹ️ Maarif Feed post already published today ({today_tr} TSİ). Skipping duplicate run.")
+            return None
+
+        total = len(curriculum)
+        curr_idx = state.get("current_index", 0)
+        if post_num is not None:
+            post = next((p for p in curriculum if p["post_num"] == post_num), None)
+            if not post:
+                raise ValueError(f"Post #{post_num} not found in {self.maarif_curriculum_file}")
+            slot_idx = curriculum.index(post)
+        else:
+            slot_idx = curr_idx % total
+            post = curriculum[slot_idx]
+
+        print("==================================================")
+        print(f"MAARİF GÜNLÜK CAROUSEL: POST #{post['post_num']} ({post['grade_label']} - {post['topic']})")
+        print(f"Theme: {post['theme']} | Outcome: {post['outcome_code']}")
+        print(f"Time (TSİ): {now_tr.strftime('%Y-%m-%d %H:%M:%S')}")
+        print("==================================================")
+
+        slide_paths = self.maarif_carousel_gen.generate_carousel(post)
+        caption = MaarifCarouselGenerator.build_caption(post)
+
+        # Hard safety guard against accidental unwanted brand strings
+        if "riyazihane" in caption.lower():
+            raise ValueError("Forbidden brand term detected in Maarif caption!")
+
+        if dry_run:
+            print("\n🧪 DRY-RUN MODE: Skipping Meta Graph API publish & state mutation.")
+            print("Generated Slides:")
+            for sp in slide_paths:
+                print(f"  -> {sp}")
+            print("\nCaption Preview:\n" + caption)
+            return {"status": "dry_run", "post_num": post["post_num"], "slide_paths": slide_paths, "caption": caption}
+
+        result = self.publish_carousel_post(slide_paths, caption=caption, use_github_cdn=use_github_cdn)
+
+        state.setdefault("published_posts", []).append(
+            {
+                "post_num": post["post_num"],
+                "id": post["id"],
+                "grade": post["grade"],
+                "topic": post["topic"],
+                "published_at": now_tr.strftime("%Y-%m-%d %H:%M:%S TSİ"),
+                "post_id": result["post_id"],
+            }
+        )
+        state["last_published_date"] = today_tr
+        state["total_posts"] = total
+        if post_num is None:
+            state["current_index"] = curr_idx + 1
+        self._save_json_file(self.maarif_state_file, state)
+
+        next_post = curriculum[state["current_index"] % total]
+        print(f"\n✨ SUCCESS: Published Post #{post['post_num']} ({post['grade_label']}). Next scheduled: Post #{next_post['post_num']} ({next_post['grade_label']} - {next_post['topic']}).")
+        return result
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Instagram Daily Campaign Publisher")
@@ -389,12 +583,23 @@ if __name__ == "__main__":
     parser.add_argument("--short-video", default=None, help="Publish a standalone <60s 9:16 MP4 video directly to Instagram Stories")
     parser.add_argument("--next-short", action="store_true", help="Publish the next queued short video from data/short_video_state.json")
     parser.add_argument("--github-cdn", action="store_true", help="Commit & push --short-video asset to GitHub CDN before publishing")
+    parser.add_argument("--maarif-post", action="store_true", help="Generate & publish daily 9-12 Maarif Matematik 4-slide Feed Carousel")
+    parser.add_argument("--maarif-dry-run", action="store_true", help="Render Maarif Carousel slides & caption locally without publishing")
+    parser.add_argument("--maarif-num", type=int, default=None, help="Override Maarif post_num (1-80)")
+    parser.add_argument("--maarif-force", action="store_true", help="Allow publishing even if already published today")
     args = parser.parse_args()
 
     publisher = InstagramPublisher()
 
     try:
-        if args.short_video:
+        if args.maarif_post or args.maarif_dry_run:
+            publisher.run_daily_maarif_post(
+                post_num=args.maarif_num,
+                dry_run=args.maarif_dry_run,
+                force=args.maarif_force,
+                use_github_cdn=True,
+            )
+        elif args.short_video:
             publisher.publish_video_story(args.short_video, use_github_cdn=args.github_cdn)
         elif args.next_short:
             publisher.run_next_short_video(use_github_cdn=args.github_cdn)

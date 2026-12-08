@@ -1,0 +1,87 @@
+name: Daily Maarif 9-12 Feed Carousel Publish
+
+on:
+  schedule:
+    # Her gün 20:12 TSİ (17:12 UTC) — 9->10->11->12. sınıf Maarif Modeli Feed Carousel
+    - cron: '12 17 * * *'
+  workflow_dispatch:
+    inputs:
+      post_num:
+        description: 'Opsiyonel: Belirli bir gönderi numarasını (1-80) çalıştır'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Yalnızca görselleri oluşturup yayınlamadan test et (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maarif-daily-post
+  cancel-in-progress: false
+
+jobs:
+  publish-maarif-carousel:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Meta API secrets
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$INSTAGRAM_ACCOUNT_ID" ] || [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo "::error::INSTAGRAM_ACCOUNT_ID veya INSTAGRAM_ACCESS_TOKEN secret eksik!"
+            exit 1
+          fi
+
+      - name: Generate and publish daily Maarif Carousel
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="--maarif-dry-run"
+          else
+            ARGS="--maarif-post"
+          fi
+          if [ -n "${{ github.event.inputs.post_num }}" ]; then
+            ARGS="$ARGS --maarif-num ${{ github.event.inputs.post_num }}"
+          fi
+          python publisher/instagram_publisher.py $ARGS
+
+      - name: Commit and push updated state and assets
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config --local user.name "Müfit Hoca Bot"
+          git config --local user.email "bot@mufithocailematematik.com"
+          git add data/maarif_state.json dist/posts/maarif/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update maarif post state [skip ci]"
+            git pull --rebase --autostash origin ${{ github.ref_name }} || true
+            git push origin ${{ github.ref_name }}
+          else
+            echo "No new state or asset changes to push."
+          fi
