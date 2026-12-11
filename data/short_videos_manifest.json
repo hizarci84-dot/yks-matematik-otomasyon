@@ -360,6 +360,21 @@
     "title": "Verilerle Nasıl Doğru Karar Alırız"
   },
   {
+    "input_path": "hikaye videolari/Yeni_Nesil_Sorular_ve_Kavramsal_Mantık.mp4",
+    "output_path": "dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
+    "original_duration": 85.22,
+    "output_duration": 58.5,
+    "speed": 1.4567521367521368,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5387253,
+    "skipped_existing": false,
+    "slug": "yeni_nesil_sorular_ve_kavramsal_mantik",
+    "source_file": "Yeni_Nesil_Sorular_ve_Kavramsal_Mantık.mp4",
+    "sha256": "e45ca335c3c76d18e9e1a821d4d72189ae14844dfff88ef8ebbfd17655ea1f49",
+    "title": "Yeni Nesil Sorular ve Kavramsal Mantık"
+  },
+  {
     "input_path": "hikaye videolari/Yeni_Nesil_Sorularda_Neden_Takılıyorsun_.mp4",
     "output_path": "dist/stories/short_videos/yeni_nesil_sorularda_neden_takiliyorsun.mp4",
     "original_duration": 66.46,
@@ -383,7 +398,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5721863,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "yks_matematigini_cozmenin_asil_mantigi",
     "source_file": "YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
     "sha256": "797bc7e5d5192dd3e93feb281943351f38d665d507ea6aaaf05de9a5e233e178",

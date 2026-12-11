@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-08",
+  "last_generated_date": "2026-12-11",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
@@ -9,12 +9,12 @@
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
     "7e87d29b-41a5-42c2-882f-5e02f49833c0": 2,
     "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 2,
-    "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 1,
+    "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 2,
     "883cce4b-aec6-4275-8df7-e50343e62505": 1,
     "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 1,
     "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 2,
-    "05944ea3-532e-4f47-91a0-5fcd1f42a725": 1,
-    "5c31171e-6069-412b-a460-9ec1a7b88998": 1,
+    "05944ea3-532e-4f47-91a0-5fcd1f42a725": 2,
+    "5c31171e-6069-412b-a460-9ec1a7b88998": 2,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 1,
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 1,
     "8f663bd5-5038-4723-bb16-1144540b8405": 2,
@@ -372,6 +372,27 @@
       "processed_video_path": "dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
       "duration": 58.48,
       "speed": 1.21
+    },
+    {
+      "date": "2026-12-11",
+      "generated_at": "2026-12-11 16:54:34",
+      "topic_title": "Yeni Nesil Sorular ve Kavramsal Mantık",
+      "planned_title": "Matematikte Derin Bakis: Mathematics education timeline text versio",
+      "artifact_id": "3df09f4f-f2d2-489a-bf76-0ef7372ab5d0",
+      "source_ids": [
+        "05944ea3-532e-4f47-91a0-5fcd1f42a725",
+        "5c31171e-6069-412b-a460-9ec1a7b88998",
+        "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c"
+      ],
+      "source_titles": [
+        "Mathematics education timeline text version - Cambridge Assessment",
+        "NCTM 100 Timeline - National Council of Teachers of Mathematics",
+        "Okuryazarlık Becerileri - Türkiye Yüzyılı Maarif Modeli"
+      ],
+      "raw_video_path": "hikaye videolari/Yeni_Nesil_Sorular_ve_Kavramsal_Mantık.mp4",
+      "processed_video_path": "dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
+      "duration": 58.5,
+      "speed": 1.46
     }
   ]
 }

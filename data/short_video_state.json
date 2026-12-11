@@ -435,6 +435,15 @@
       "video_path": "dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
       "duration": 58.48,
       "speed": 1.21
+    },
+    {
+      "slug": "yeni_nesil_sorular_ve_kavramsal_mantik",
+      "title": "Yeni Nesil Sorular ve Kavramsal Mantık",
+      "source_file": "Yeni_Nesil_Sorular_ve_Kavramsal_Mantık.mp4",
+      "sha256": "e45ca335c3c76d18e9e1a821d4d72189ae14844dfff88ef8ebbfd17655ea1f49",
+      "video_path": "dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
+      "duration": 58.5,
+      "speed": 1.46
     }
   ],
   "last_published_date_tr": "2026-12-11"
