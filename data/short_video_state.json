@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-10 08:06:58 TSİ",
+  "last_published_date": "2026-12-11 10:11:50 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -325,18 +325,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/sputnik_soku_matematik_egitimini_nasil_altust_etti.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "universite_matematiginde_neden_duvara_tosluyoruz",
       "title": "Üniversite Matematiğinde Neden Duvara Tosluyoruz",
       "source_file": "Üniversite_Matematiğinde_Neden_Duvara_Tosluyoruz_.mp4",
       "sha256": "37ba90cb7355c96e64be56ef69304d367c3460d7d1bf0965a1567c000aa75abe",
       "video_path": "dist/stories/short_videos/universite_matematiginde_neden_duvara_tosluyoruz.mp4",
-      "duration": 58.5,
-      "speed": 1.21
-    },
+      "published_at": "2026-12-11 10:11:50 TSİ",
+      "published_date_tr": "2026-12-11",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18175424098466658"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/universite_matematiginde_neden_duvara_tosluyoruz.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "bir_milyon_dolari_reddeden_deha",
       "title": "Bir Milyon Doları Reddeden Deha",
@@ -428,5 +437,5 @@
       "speed": 1.21
     }
   ],
-  "last_published_date_tr": "2026-12-10"
+  "last_published_date_tr": "2026-12-11"
 }
