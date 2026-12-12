@@ -368,7 +368,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5387253,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "yeni_nesil_sorular_ve_kavramsal_mantik",
     "source_file": "Yeni_Nesil_Sorular_ve_Kavramsal_Mantık.mp4",
     "sha256": "e45ca335c3c76d18e9e1a821d4d72189ae14844dfff88ef8ebbfd17655ea1f49",
@@ -388,6 +388,21 @@
     "source_file": "Yeni_Nesil_Sorularda_Neden_Takılıyorsun_.mp4",
     "sha256": "35304fcd636643375aa0a9d12a0e5e9ac57eef340144b31d0a0fa31e2ceb7b51",
     "title": "Yeni Nesil Sorularda Neden Takılıyorsun"
+  },
+  {
+    "input_path": "hikaye videolari/YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
+    "output_path": "dist/stories/short_videos/yks_de_neden_tikaniyorsun_iliskisel_matematik.mp4",
+    "original_duration": 73.26,
+    "output_duration": 58.48,
+    "speed": 1.2523076923076923,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 6324516,
+    "skipped_existing": false,
+    "slug": "yks_de_neden_tikaniyorsun_iliskisel_matematik",
+    "source_file": "YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
+    "sha256": "166355f9dcee2fd1a122fa4e396f6ca792aa54a32cb62c8b9396b4177e68fb82",
+    "title": "YKS'de Neden Tıkanıyorsun (İlişkisel Matematik)"
   },
   {
     "input_path": "hikaye videolari/YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",

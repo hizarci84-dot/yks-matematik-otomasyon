@@ -444,6 +444,15 @@
       "video_path": "dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
       "duration": 58.5,
       "speed": 1.46
+    },
+    {
+      "slug": "yks_de_neden_tikaniyorsun_iliskisel_matematik",
+      "title": "YKS'de Neden Tıkanıyorsun (İlişkisel Matematik)",
+      "source_file": "YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
+      "sha256": "166355f9dcee2fd1a122fa4e396f6ca792aa54a32cb62c8b9396b4177e68fb82",
+      "video_path": "dist/stories/short_videos/yks_de_neden_tikaniyorsun_iliskisel_matematik.mp4",
+      "duration": 58.48,
+      "speed": 1.25
     }
   ],
   "last_published_date_tr": "2026-12-11"

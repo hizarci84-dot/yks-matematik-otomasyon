@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-11",
+  "last_generated_date": "2026-12-12",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
@@ -16,7 +16,7 @@
     "05944ea3-532e-4f47-91a0-5fcd1f42a725": 2,
     "5c31171e-6069-412b-a460-9ec1a7b88998": 2,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 1,
-    "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 1,
+    "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 2,
     "8f663bd5-5038-4723-bb16-1144540b8405": 2,
     "67f10212-d7ef-4040-9e60-68f5af007d0b": 2,
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
@@ -26,10 +26,10 @@
     "b59839a4-9436-4762-8d16-ab721047be1d": 2,
     "bc6031cf-b586-44aa-aed8-5c21be773817": 1,
     "f80e9467-eb78-47e4-8ffb-5aae41be5aa8": 1,
-    "01eb77a5-2eff-4445-9367-0c36bfcbf828": 1,
+    "01eb77a5-2eff-4445-9367-0c36bfcbf828": 2,
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 1,
-    "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 1,
+    "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 2,
     "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 2,
     "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 1,
     "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 1
@@ -393,6 +393,27 @@
       "processed_video_path": "dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
       "duration": 58.5,
       "speed": 1.46
+    },
+    {
+      "date": "2026-12-12",
+      "generated_at": "2026-12-12 09:41:43",
+      "topic_title": "YKS'de Neden Tıkanıyorsun (İlişkisel Matematik)",
+      "planned_title": "Matematikte Derin Bakis: Reimagining High School Mathematics: A Bol",
+      "artifact_id": "c48235ca-60b0-4619-900c-62026167e8ed",
+      "source_ids": [
+        "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2",
+        "bf26dd30-6e18-4ea6-879b-71a96a5d539a",
+        "01eb77a5-2eff-4445-9367-0c36bfcbf828"
+      ],
+      "source_titles": [
+        "Reimagining High School Mathematics: A Bold New Vision for 21st Century Education",
+        "RELATIONAL MATHEMATICS",
+        "Science, Technology, Engineering and Mathematics (STEM) Education Specification For Primary and Special Schools - Curriculum Online"
+      ],
+      "raw_video_path": "hikaye videolari/YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
+      "processed_video_path": "dist/stories/short_videos/yks_de_neden_tikaniyorsun_iliskisel_matematik.mp4",
+      "duration": 58.48,
+      "speed": 1.25
     }
   ]
 }
