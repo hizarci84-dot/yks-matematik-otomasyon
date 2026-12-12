@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-11 10:11:50 TSİ",
+  "last_published_date": "2026-12-12 10:08:14 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -343,18 +343,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/universite_matematiginde_neden_duvara_tosluyoruz.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "bir_milyon_dolari_reddeden_deha",
       "title": "Bir Milyon Doları Reddeden Deha",
       "source_file": "Bir_Milyon_Doları_Reddeden_Deha.mp4",
       "sha256": "bf8047e3c0876adcfc2ac781127c009d500fea71f7e80bf698f2ef289096067c",
       "video_path": "dist/stories/short_videos/bir_milyon_dolari_reddeden_deha.mp4",
-      "duration": 58.48,
-      "speed": 1.28
-    },
+      "published_at": "2026-12-12 10:08:14 TSİ",
+      "published_date_tr": "2026-12-12",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18112126064189304"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/bir_milyon_dolari_reddeden_deha.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "matematik_sinavlarinda_beynimiz_neden_kilitlenir",
       "title": "Matematik Sınavlarında Beynimiz Neden Kilitlenir",
@@ -455,5 +464,5 @@
       "speed": 1.25
     }
   ],
-  "last_published_date_tr": "2026-12-11"
+  "last_published_date_tr": "2026-12-12"
 }
