@@ -390,6 +390,21 @@
     "title": "Yeni Nesil Sorularda Neden Takılıyorsun"
   },
   {
+    "input_path": "hikaye videolari/YKS'de_Formül_Ezberlemek_Neden_İşe_Yaramaz_.mp4",
+    "output_path": "dist/stories/short_videos/yks_de_formul_ezberlemek_neden_ise_yaramaz.mp4",
+    "original_duration": 69.22,
+    "output_duration": 58.48,
+    "speed": 1.1832478632478631,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5739048,
+    "skipped_existing": false,
+    "slug": "yks_de_formul_ezberlemek_neden_ise_yaramaz",
+    "source_file": "YKS'de_Formül_Ezberlemek_Neden_İşe_Yaramaz_.mp4",
+    "sha256": "cf28261735bb7083bf84deb6406c05f59a0cad1b31858b211c0854112f1bdb75",
+    "title": "YKS'de Formül Ezberlemek Neden İşe Yaramaz"
+  },
+  {
     "input_path": "hikaye videolari/YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
     "output_path": "dist/stories/short_videos/yks_de_neden_tikaniyorsun_iliskisel_matematik.mp4",
     "original_duration": 73.26,
@@ -398,7 +413,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 6324516,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "yks_de_neden_tikaniyorsun_iliskisel_matematik",
     "source_file": "YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
     "sha256": "166355f9dcee2fd1a122fa4e396f6ca792aa54a32cb62c8b9396b4177e68fb82",

@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-12",
+  "last_generated_date": "2026-12-13",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
@@ -22,16 +22,16 @@
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
     "2b15b622-b580-4dec-a15c-1373e617a10a": 3,
     "7c1d8e15-d6e2-4979-8add-318459fb00af": 2,
-    "955950f7-0eaf-4582-99f8-cb603f8abdfb": 1,
+    "955950f7-0eaf-4582-99f8-cb603f8abdfb": 2,
     "b59839a4-9436-4762-8d16-ab721047be1d": 2,
-    "bc6031cf-b586-44aa-aed8-5c21be773817": 1,
+    "bc6031cf-b586-44aa-aed8-5c21be773817": 2,
     "f80e9467-eb78-47e4-8ffb-5aae41be5aa8": 1,
     "01eb77a5-2eff-4445-9367-0c36bfcbf828": 2,
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 1,
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 2,
     "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 2,
-    "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 1,
+    "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 2,
     "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 1
   },
   "generated_history": [
@@ -414,6 +414,27 @@
       "processed_video_path": "dist/stories/short_videos/yks_de_neden_tikaniyorsun_iliskisel_matematik.mp4",
       "duration": 58.48,
       "speed": 1.25
+    },
+    {
+      "date": "2026-12-13",
+      "generated_at": "2026-12-13 11:32:09",
+      "topic_title": "YKS'de Formül Ezberlemek Neden İşe Yaramaz?",
+      "planned_title": "Matematikte Derin Bakis: Skemp's Theory in Mathematical Learning Ab",
+      "artifact_id": "36d955a7-dd35-4059-ad86-f88f48b36ea7",
+      "source_ids": [
+        "955950f7-0eaf-4582-99f8-cb603f8abdfb",
+        "57cbeb3c-28ea-4396-82be-70f7fe8594b0",
+        "bc6031cf-b586-44aa-aed8-5c21be773817"
+      ],
+      "source_titles": [
+        "Skemp's Theory in Mathematical Learning Ability Using Relational and Instrumental Understanding | Zenodo",
+        "Stagecoach: The Influential Zoltán Diénès - Mathematical Association",
+        "STEM Education Across the Learning Continuum Early Childhood to Senior Secondary - ResearchGate"
+      ],
+      "raw_video_path": "hikaye videolari/YKS'de_Formül_Ezberlemek_Neden_İşe_Yaramaz_.mp4",
+      "processed_video_path": "dist/stories/short_videos/yks_de_formul_ezberlemek_neden_ise_yaramaz.mp4",
+      "duration": 58.48,
+      "speed": 1.18
     }
   ]
 }
