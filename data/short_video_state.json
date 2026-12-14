@@ -480,6 +480,15 @@
       "video_path": "dist/stories/short_videos/yks_de_formul_ezberlemek_neden_ise_yaramaz.mp4",
       "duration": 58.48,
       "speed": 1.18
+    },
+    {
+      "slug": "denklemlerde_karsiya_atma_ezberinin_icyuzu",
+      "title": "Denklemlerde Karşıya Atma Ezberinin İçyüzü",
+      "source_file": "Denklemlerde_Karşıya_Atma_Ezberinin_İçyüzü.mp4",
+      "sha256": "5d8f6f3429fc866cf08351a7549722223c9bedf64795f7bf6b2a68578f7c146a",
+      "video_path": "dist/stories/short_videos/denklemlerde_karsiya_atma_ezberinin_icyuzu.mp4",
+      "duration": 58.5,
+      "speed": 1.39
     }
   ],
   "last_published_date_tr": "2026-12-13"

@@ -75,6 +75,21 @@
     "title": "Dahilerin Bile Aşamadığı Zihinsel Eşikler"
   },
   {
+    "input_path": "hikaye videolari/Denklemlerde_Karşıya_Atma_Ezberinin_İçyüzü.mp4",
+    "output_path": "dist/stories/short_videos/denklemlerde_karsiya_atma_ezberinin_icyuzu.mp4",
+    "original_duration": 81.36,
+    "output_duration": 58.5,
+    "speed": 1.3907692307692308,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5769616,
+    "skipped_existing": false,
+    "slug": "denklemlerde_karsiya_atma_ezberinin_icyuzu",
+    "source_file": "Denklemlerde_Karşıya_Atma_Ezberinin_İçyüzü.mp4",
+    "sha256": "5d8f6f3429fc866cf08351a7549722223c9bedf64795f7bf6b2a68578f7c146a",
+    "title": "Denklemlerde Karşıya Atma Ezberinin İçyüzü"
+  },
+  {
     "input_path": "hikaye videolari/Denklemlerin_Ardındaki_Asıl_Mantık.mp4",
     "output_path": "dist/stories/short_videos/denklemlerin_ardindaki_asil_mantik.mp4",
     "original_duration": 72.52,
@@ -398,7 +413,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5739048,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "yks_de_formul_ezberlemek_neden_ise_yaramaz",
     "source_file": "YKS'de_Formül_Ezberlemek_Neden_İşe_Yaramaz_.mp4",
     "sha256": "cf28261735bb7083bf84deb6406c05f59a0cad1b31858b211c0854112f1bdb75",
