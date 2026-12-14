@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-13 08:40:09 TSİ",
+  "last_published_date": "2026-12-14 10:11:56 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -379,18 +379,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematik_sinavlarinda_beynimiz_neden_kilitlenir.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar",
       "title": "Bütünleşik STEM  Matematik Dünyayı Nasıl Birbirine Bağlar",
       "source_file": "Bütünleşik_STEM__Matematik_Dünyayı_Nasıl_Birbirine_Bağlar_.mp4",
       "sha256": "846e8c65bee6304cb41baa5dfcbe9a827780620ff26307adf2a646199faea1e3",
       "video_path": "dist/stories/short_videos/butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar.mp4",
-      "duration": 58.5,
-      "speed": 1.3
-    },
+      "published_at": "2026-12-14 10:11:56 TSİ",
+      "published_date_tr": "2026-12-14",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18066165272534066"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "gercekci_matematik_formuller_nasil_insa_edilir",
       "title": "Gerçekçi Matematik  Formüller Nasıl İnşa Edilir",
@@ -491,5 +500,5 @@
       "speed": 1.39
     }
   ],
-  "last_published_date_tr": "2026-12-13"
+  "last_published_date_tr": "2026-12-14"
 }
