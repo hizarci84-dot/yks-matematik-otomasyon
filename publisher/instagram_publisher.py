@@ -103,12 +103,60 @@ class InstagramPublisher:
                 "INSTAGRAM_ACCOUNT_ID ve INSTAGRAM_ACCESS_TOKEN anahtarlarını ekleyin."
             )
 
+    @staticmethod
+    def _is_transient_meta_error(err_obj):
+        return isinstance(err_obj, dict) and (
+            bool(err_obj.get("is_transient")) or err_obj.get("code") in (1, 2)
+        )
+
+    def _post_meta_with_retry(self, url, data, action_label, timeout=30, max_attempts=3, retry_delay=6):
+        last_err = None
+        for attempt in range(1, max_attempts + 1):
+            try:
+                res = requests.post(url, data={**data, "access_token": self.access_token}, timeout=timeout)
+                try:
+                    res_data = res.json()
+                except ValueError:
+                    res_data = {}
+
+                if "error" in res_data:
+                    err_obj = res_data["error"]
+                    last_err = Exception(f"{action_label}: {err_obj}")
+                    if attempt < max_attempts and self._is_transient_meta_error(err_obj):
+                        wait_s = retry_delay * attempt
+                        print(f"  ⚠️ Geçici Meta API hatası ({err_obj.get('code')}): {wait_s}s sonra yeniden denenecek ({attempt}/{max_attempts})...")
+                        time.sleep(wait_s)
+                        continue
+                    raise last_err
+
+                if res.status_code >= 500:
+                    last_err = Exception(f"{action_label}: HTTP {res.status_code} {res.text[:200]}")
+                    if attempt < max_attempts:
+                        wait_s = retry_delay * attempt
+                        print(f"  ⚠️ Meta HTTP {res.status_code}; {wait_s}s sonra yeniden denenecek ({attempt}/{max_attempts})...")
+                        time.sleep(wait_s)
+                        continue
+                    raise last_err
+
+                return res_data
+            except requests.RequestException as exc:
+                last_err = exc
+                if attempt < max_attempts:
+                    wait_s = retry_delay * attempt
+                    print(f"  ⚠️ Ağ hatası ({exc}); {wait_s}s sonra yeniden denenecek ({attempt}/{max_attempts})...")
+                    time.sleep(wait_s)
+                    continue
+                raise
+        raise last_err
+
     def _create_media_container(self, payload, timeout=30):
         create_url = f"https://graph.facebook.com/v20.0/{self.account_id}/media"
-        res = requests.post(create_url, data={**payload, "access_token": self.access_token}, timeout=timeout)
-        res_data = res.json()
-        if "error" in res_data:
-            raise Exception(f"Meta Graph API Create Container Error: {res_data['error']}")
+        res_data = self._post_meta_with_retry(
+            create_url,
+            payload,
+            action_label="Meta Graph API Create Container Error",
+            timeout=timeout,
+        )
         return res_data["id"]
 
     def _wait_for_container_ready(self, creation_id, label="Media", max_polls=24, poll_interval=5):
@@ -131,15 +179,31 @@ class InstagramPublisher:
 
     def _publish_media_container(self, creation_id, timeout=30):
         pub_url = f"https://graph.facebook.com/v20.0/{self.account_id}/media_publish"
-        pub_res = requests.post(
+        pub_data = self._post_meta_with_retry(
             pub_url,
-            data={"creation_id": creation_id, "access_token": self.access_token},
+            {"creation_id": creation_id},
+            action_label="Meta Graph API Publish Error",
             timeout=timeout,
         )
-        pub_data = pub_res.json()
-        if "error" in pub_data:
-            raise Exception(f"Meta Graph API Publish Error: {pub_data['error']}")
         return pub_data["id"]
+
+    def _upload_to_catbox(self, file_path):
+        """Upload local media file to Catbox and return direct HTTPS URL (or None)."""
+        try:
+            with open(file_path, "rb") as f:
+                res = requests.post(
+                    "https://catbox.moe/user/api.php",
+                    data={"reqtype": "fileupload"},
+                    files={"fileToUpload": f},
+                    timeout=90,
+                )
+            if res.status_code == 200 and res.text.startswith("https://"):
+                url = res.text.strip()
+                print(f"  -> Fallback Catbox URL: {url}")
+                return url
+        except Exception as e:
+            print(f"  -> Catbox fallback note: {e}")
+        return None
 
     def upload_to_public_url(self, file_path):
         """Returns direct GitHub Raw URL or fallback uploader."""
@@ -155,23 +219,21 @@ class InstagramPublisher:
         except Exception:
             pass
 
-        # Fallback to Catbox
-        try:
-            with open(file_path, "rb") as f:
-                res = requests.post(
-                    "https://catbox.moe/user/api.php",
-                    data={"reqtype": "fileupload"},
-                    files={"fileToUpload": f},
-                    timeout=90,
-                )
-                if res.status_code == 200 and res.text.startswith("https://"):
-                    url = res.text.strip()
-                    print(f"  -> Fallback Catbox URL: {url}")
-                    return url
-        except Exception as e:
-            print(f"  -> Catbox fallback note: {e}")
+        catbox_url = self._upload_to_catbox(file_path)
+        if catbox_url:
+            return catbox_url
 
         return github_raw
+
+    def _publish_video_story_from_url(self, video_url):
+        creation_id = self._create_media_container(
+            {"video_url": video_url, "media_type": "STORIES"},
+            timeout=30,
+        )
+        print(f"  -> Story video container created: {creation_id}. Waiting for Meta processing...")
+        self._wait_for_container_ready(creation_id, label="Story Video", max_polls=24, poll_interval=5)
+        story_media_id = self._publish_media_container(creation_id, timeout=30)
+        return story_media_id
 
     def publish_video_story(self, video_path, use_github_cdn=False):
         """Publish a single 9:16 (<60s) MP4 video to Instagram Stories via Meta Graph API."""
@@ -189,13 +251,19 @@ class InstagramPublisher:
             self.push_assets_to_github()
 
         video_url = self.upload_to_public_url(video_path)
-        creation_id = self._create_media_container(
-            {"video_url": video_url, "media_type": "STORIES"},
-            timeout=30,
-        )
-        print(f"  -> Story video container created: {creation_id}. Waiting for Meta processing...")
-        self._wait_for_container_ready(creation_id, label="Story Video", max_polls=24, poll_interval=5)
-        story_media_id = self._publish_media_container(creation_id, timeout=30)
+        try:
+            story_media_id = self._publish_video_story_from_url(video_url)
+        except Exception as first_err:
+            # If Meta failed to ingest the GitHub Raw URL, mirror the file to Catbox and retry.
+            if "catbox.moe" in video_url:
+                raise
+            print(f"  ⚠️ İlk URL ile Story yayınlanamadı ({first_err}); Catbox aynası ile yeniden deneniyor...")
+            catbox_url = self._upload_to_catbox(video_path)
+            if not catbox_url:
+                raise
+            video_url = catbox_url
+            story_media_id = self._publish_video_story_from_url(video_url)
+
         print(f"  ✅ SUCCESS: Video Story is live! (Media ID: {story_media_id})")
 
         return {
