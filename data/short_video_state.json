@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-14 10:11:56 TSİ",
+  "last_published_date": "2026-12-15 10:55:16 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -397,18 +397,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/butunlesik_stem_matematik_dunyayi_nasil_birbirine_baglar.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "gercekci_matematik_formuller_nasil_insa_edilir",
       "title": "Gerçekçi Matematik  Formüller Nasıl İnşa Edilir",
       "source_file": "Gerçekçi_Matematik__Formüller_Nasıl_İnşa_Edilir_.mp4",
       "sha256": "c3bf58eb3c245d8e47dce179a9a7dd23a1701b951fb247d34d0eb52f48ab00c6",
       "video_path": "dist/stories/short_videos/gercekci_matematik_formuller_nasil_insa_edilir.mp4",
-      "duration": 58.5,
-      "speed": 1.34
-    },
+      "published_at": "2026-12-15 10:55:16 TSİ",
+      "published_date_tr": "2026-12-15",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18028296860712668"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/gercekci_matematik_formuller_nasil_insa_edilir.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "dogru_cevap_anlamak_demek_midir",
       "title": "Doğru Cevap Anlamak Demek Midir",
@@ -500,5 +509,5 @@
       "speed": 1.39
     }
   ],
-  "last_published_date_tr": "2026-12-14"
+  "last_published_date_tr": "2026-12-15"
 }
