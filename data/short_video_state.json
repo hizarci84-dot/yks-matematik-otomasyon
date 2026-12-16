@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-15 10:55:16 TSİ",
+  "last_published_date": "2026-12-16 10:02:31 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -415,18 +415,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/gercekci_matematik_formuller_nasil_insa_edilir.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "dogru_cevap_anlamak_demek_midir",
       "title": "Doğru Cevap Anlamak Demek Midir",
       "source_file": "Doğru_Cevap_Anlamak_Demek_Midir_.mp4",
       "sha256": "7880097939453b6518412dc661a1b6fe42b97eae9dcd6df1c71f2b585ff8f909",
       "video_path": "dist/stories/short_videos/dogru_cevap_anlamak_demek_midir.mp4",
-      "duration": 58.48,
-      "speed": 1.29
-    },
+      "published_at": "2026-12-16 10:02:31 TSİ",
+      "published_date_tr": "2026-12-16",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18106293833645955"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/dogru_cevap_anlamak_demek_midir.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "matematigin_sessiz_muzigi_iliskisel_anlama",
       "title": "Matematiğin Sessiz Müziği  İlişkisel Anlama",
@@ -509,5 +518,5 @@
       "speed": 1.39
     }
   ],
-  "last_published_date_tr": "2026-12-15"
+  "last_published_date_tr": "2026-12-16"
 }
