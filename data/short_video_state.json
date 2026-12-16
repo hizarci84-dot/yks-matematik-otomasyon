@@ -516,6 +516,15 @@
       "video_path": "dist/stories/short_videos/denklemlerde_karsiya_atma_ezberinin_icyuzu.mp4",
       "duration": 58.5,
       "speed": 1.39
+    },
+    {
+      "slug": "matematik_formullerinin_arkasindaki_gizli_mantik",
+      "title": "Matematik Formüllerinin Arkasındaki Gizli Mantık",
+      "source_file": "Matematik_Formüllerinin_Arkasındaki_Gizli_Mantık.mp4",
+      "sha256": "5d78f7b46300e7dd74b2029a421f8c9a0b6f0d084777de21a70709d97b4dd8a1",
+      "video_path": "dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
+      "duration": 58.48,
+      "speed": 1.19
     }
   ],
   "last_published_date_tr": "2026-12-16"

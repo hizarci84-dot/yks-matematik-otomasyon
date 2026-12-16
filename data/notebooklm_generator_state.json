@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-14",
+  "last_generated_date": "2026-12-16",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
@@ -11,7 +11,7 @@
     "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 2,
     "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 2,
     "883cce4b-aec6-4275-8df7-e50343e62505": 2,
-    "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 1,
+    "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 2,
     "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 2,
     "05944ea3-532e-4f47-91a0-5fcd1f42a725": 2,
     "5c31171e-6069-412b-a460-9ec1a7b88998": 2,
@@ -28,11 +28,11 @@
     "f80e9467-eb78-47e4-8ffb-5aae41be5aa8": 2,
     "01eb77a5-2eff-4445-9367-0c36bfcbf828": 2,
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
-    "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 1,
+    "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 2,
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 2,
     "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 2,
     "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 2,
-    "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 1
+    "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 2
   },
   "generated_history": [
     {
@@ -456,6 +456,27 @@
       "processed_video_path": "dist/stories/short_videos/denklemlerde_karsiya_atma_ezberinin_icyuzu.mp4",
       "duration": 58.5,
       "speed": 1.39
+    },
+    {
+      "date": "2026-12-16",
+      "generated_at": "2026-12-16 20:42:03",
+      "topic_title": "Matematik Formüllerinin Arkasındaki Gizli Mantık",
+      "planned_title": "Matematikte Derin Bakis: Türkiye Yüzyılı Maarif Modeli",
+      "artifact_id": "e641e443-c5f4-4125-a97c-4125e5cd6cf9",
+      "source_ids": [
+        "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4",
+        "47d0b56f-100f-4c77-90a4-3e5d350a77d4",
+        "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c"
+      ],
+      "source_titles": [
+        "Türkiye Yüzyılı Maarif Modeli",
+        "Zoltan Dienes books - MacTutor History of Mathematics - University of St Andrews",
+        "Zoltan paul dienes | PPTX - Slideshare"
+      ],
+      "raw_video_path": "hikaye videolari/Matematik_Formüllerinin_Arkasındaki_Gizli_Mantık.mp4",
+      "processed_video_path": "dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
+      "duration": 58.48,
+      "speed": 1.19
     }
   ]
 }

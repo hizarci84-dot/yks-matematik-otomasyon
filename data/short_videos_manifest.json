@@ -83,7 +83,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5769616,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "denklemlerde_karsiya_atma_ezberinin_icyuzu",
     "source_file": "Denklemlerde_Karşıya_Atma_Ezberinin_İçyüzü.mp4",
     "sha256": "5d8f6f3429fc866cf08351a7549722223c9bedf64795f7bf6b2a68578f7c146a",
@@ -163,6 +163,21 @@
     "source_file": "İlişkisel_Anlama__Matematik_Neden_Ezber_Değildir_.mp4",
     "sha256": "22eb3926eecbc928cdf64318276f0d2b13bb64f2fbb9f00b437a503e5acbb142",
     "title": "İlişkisel Anlama  Matematik Neden Ezber Değildir"
+  },
+  {
+    "input_path": "hikaye videolari/Matematik_Formüllerinin_Arkasındaki_Gizli_Mantık.mp4",
+    "output_path": "dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
+    "original_duration": 69.73,
+    "output_duration": 58.48,
+    "speed": 1.191965811965812,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5414184,
+    "skipped_existing": false,
+    "slug": "matematik_formullerinin_arkasindaki_gizli_mantik",
+    "source_file": "Matematik_Formüllerinin_Arkasındaki_Gizli_Mantık.mp4",
+    "sha256": "5d78f7b46300e7dd74b2029a421f8c9a0b6f0d084777de21a70709d97b4dd8a1",
+    "title": "Matematik Formüllerinin Arkasındaki Gizli Mantık"
   },
   {
     "input_path": "hikaye videolari/Matematik_Neden_Sadece_Sayılar_Değildir_.mp4",
