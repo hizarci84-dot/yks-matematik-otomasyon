@@ -1,7 +1,7 @@
 {
-  "current_index": 7,
+  "current_index": 8,
   "total_posts": 84,
-  "last_published_date": "2026-12-14",
+  "last_published_date": "2026-12-16",
   "published_posts": [
     {
       "post_num": 1,
@@ -72,6 +72,16 @@
       "location_id": "114957048520360",
       "published_at": "2026-12-14 22:29:32 TSİ",
       "post_id": "18122732978279464"
+    },
+    {
+      "post_num": 8,
+      "id": "M12-02",
+      "grade": 12,
+      "topic": "Aritmetik Dizi: Genel Terim ve Toplam Formülü",
+      "location": "Antalya",
+      "location_id": "114957048520360",
+      "published_at": "2026-12-16 21:20:20 TSİ",
+      "post_id": "18113124583943833"
     }
   ]
 }
