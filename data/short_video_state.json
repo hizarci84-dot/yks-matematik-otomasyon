@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-16 10:02:31 TSİ",
+  "last_published_date": "2026-12-17 10:44:18 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -433,18 +433,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/dogru_cevap_anlamak_demek_midir.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "matematigin_sessiz_muzigi_iliskisel_anlama",
       "title": "Matematiğin Sessiz Müziği  İlişkisel Anlama",
       "source_file": "Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
       "sha256": "ebef892ade93794c5731be70c0952695d0e27392beabbf0ef15d7a609bf285f3",
       "video_path": "dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
-      "duration": 58.5,
-      "speed": 1.47
-    },
+      "published_at": "2026-12-17 10:44:18 TSİ",
+      "published_date_tr": "2026-12-17",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18480556267190225"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar",
       "title": "Çözüm Meclisi  Fikrini Savunmak Matematiği Nasıl Kalıcı Kılar",
@@ -527,5 +536,5 @@
       "speed": 1.19
     }
   ],
-  "last_published_date_tr": "2026-12-16"
+  "last_published_date_tr": "2026-12-17"
 }
