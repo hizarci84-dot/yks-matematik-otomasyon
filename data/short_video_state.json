@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-17 10:44:18 TSİ",
+  "last_published_date": "2026-12-18 10:09:09 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -451,18 +451,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematigin_sessiz_muzigi_iliskisel_anlama.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar",
       "title": "Çözüm Meclisi  Fikrini Savunmak Matematiği Nasıl Kalıcı Kılar",
       "source_file": "Çözüm_Meclisi__Fikrini_Savunmak_Matematiği_Nasıl_Kalıcı_Kılar_.mp4",
       "sha256": "851f69d38f03ea9c1688ee1aa0995038fef311796f000f07edc327029eb7b980",
       "video_path": "dist/stories/short_videos/cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar.mp4",
-      "duration": 58.5,
-      "speed": 1.31
-    },
+      "published_at": "2026-12-18 10:09:09 TSİ",
+      "published_date_tr": "2026-12-18",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17919783921559212"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/cozum_meclisi_fikrini_savunmak_matematigi_nasil_kalici_kilar.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "algisal_cesitlilik_yks_matematikte_ezber_neden_coker",
       "title": "Algısal Çeşitlilik  YKS Matematikte Ezber Neden Çöker",
@@ -536,5 +545,5 @@
       "speed": 1.19
     }
   ],
-  "last_published_date_tr": "2026-12-17"
+  "last_published_date_tr": "2026-12-18"
 }
