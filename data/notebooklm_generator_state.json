@@ -1,11 +1,11 @@
 {
-  "last_generated_date": "2026-12-16",
+  "last_generated_date": "2026-12-18",
   "source_usage_counts": {
-    "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 2,
+    "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
     "eaee5f38-e370-410a-8fbd-9957a00ce486": 2,
-    "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 2,
-    "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 1,
+    "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 3,
+    "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 2,
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
     "7e87d29b-41a5-42c2-882f-5e02f49833c0": 2,
     "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 2,
@@ -477,6 +477,27 @@
       "processed_video_path": "dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
       "duration": 58.48,
       "speed": 1.19
+    },
+    {
+      "date": "2026-12-18",
+      "generated_at": "2026-12-18 19:36:42",
+      "topic_title": "Kübik Denklemlerin Sırrı: Tarihsel-Genetik Yaklaşım",
+      "planned_title": "Matematikte Derin Bakis: Zoltan Paul Dienes: A legacy of educationa",
+      "artifact_id": "fc238eaa-f05b-41e5-9748-d9d37dd04a06",
+      "source_ids": [
+        "702dff5a-8028-4eed-8fbd-0aa4c28fd80e",
+        "2a0a3af1-e318-4a1d-b62d-ee63b5085599",
+        "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a"
+      ],
+      "source_titles": [
+        "Zoltan Paul Dienes: A legacy of educational philosophy and playful learning - PTE Journals",
+        "(PDF) History of Mathematics in Mathematics Education: Recent developments",
+        "Dienes' Principles and Six Stages of Maths Learning | CTET - ExamAtlas"
+      ],
+      "raw_video_path": "hikaye videolari/Kübik_Denklemlerin_Sırrı__Tarihsel-Genetik_Yaklaşım.mp4",
+      "processed_video_path": "dist/stories/short_videos/kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim.mp4",
+      "duration": 58.49,
+      "speed": 1.42
     }
   ]
 }

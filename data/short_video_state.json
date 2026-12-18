@@ -543,6 +543,15 @@
       "video_path": "dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
       "duration": 58.48,
       "speed": 1.19
+    },
+    {
+      "slug": "kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim",
+      "title": "Kübik Denklemlerin Sırrı  Tarihsel-Genetik Yaklaşım",
+      "source_file": "Kübik_Denklemlerin_Sırrı__Tarihsel-Genetik_Yaklaşım.mp4",
+      "sha256": "984ee94e998ffd19f267efb4c73714137d7171ae8dc16626ac04ea89c6155f94",
+      "video_path": "dist/stories/short_videos/kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim.mp4",
+      "duration": 58.49,
+      "speed": 1.42
     }
   ],
   "last_published_date_tr": "2026-12-18"

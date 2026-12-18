@@ -165,6 +165,21 @@
     "title": "İlişkisel Anlama  Matematik Neden Ezber Değildir"
   },
   {
+    "input_path": "hikaye videolari/Kübik_Denklemlerin_Sırrı__Tarihsel-Genetik_Yaklaşım.mp4",
+    "output_path": "dist/stories/short_videos/kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim.mp4",
+    "original_duration": 83.27,
+    "output_duration": 58.49,
+    "speed": 1.4234188034188033,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 8191251,
+    "skipped_existing": false,
+    "slug": "kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim",
+    "source_file": "Kübik_Denklemlerin_Sırrı__Tarihsel-Genetik_Yaklaşım.mp4",
+    "sha256": "984ee94e998ffd19f267efb4c73714137d7171ae8dc16626ac04ea89c6155f94",
+    "title": "Kübik Denklemlerin Sırrı  Tarihsel-Genetik Yaklaşım"
+  },
+  {
     "input_path": "hikaye videolari/Matematik_Formüllerinin_Arkasındaki_Gizli_Mantık.mp4",
     "output_path": "dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
     "original_duration": 69.73,
@@ -173,7 +188,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5414184,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematik_formullerinin_arkasindaki_gizli_mantik",
     "source_file": "Matematik_Formüllerinin_Arkasındaki_Gizli_Mantık.mp4",
     "sha256": "5d78f7b46300e7dd74b2029a421f8c9a0b6f0d084777de21a70709d97b4dd8a1",
