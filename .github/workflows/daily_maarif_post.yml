@@ -82,6 +82,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install Playwright Chromium
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          playwright install chromium
+          playwright install-deps chromium
+
       - name: Check Meta API secrets
         if: ${{ steps.gate.outputs.should_run == 'true' && github.event.inputs.dry_run != 'true' }}
         env:
