@@ -120,6 +120,21 @@
     "title": "Doğru Cevap Anlamak Demek Midir"
   },
   {
+    "input_path": "hikaye videolari/Geometride_Benzerliğin_Gizli_Mantığı.mp4",
+    "output_path": "dist/stories/short_videos/geometride_benzerligin_gizli_mantigi.mp4",
+    "original_duration": 64.16,
+    "output_duration": 58.48,
+    "speed": 1.0967521367521367,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5439613,
+    "skipped_existing": false,
+    "slug": "geometride_benzerligin_gizli_mantigi",
+    "source_file": "Geometride_Benzerliğin_Gizli_Mantığı.mp4",
+    "sha256": "d1b1c1d9ae07ac8793553a7ef7f7e3070b3f68ef9c8471e456325b6ee0260ed8",
+    "title": "Geometride Benzerliğin Gizli Mantığı"
+  },
+  {
     "input_path": "hikaye videolari/Geometrik_Benzerlik__Öklid_Bize_Ne_Öğretmedi_.mp4",
     "output_path": "dist/stories/short_videos/geometrik_benzerlik_oklid_bize_ne_ogretmedi.mp4",
     "original_duration": 77.37,
@@ -173,7 +188,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 8191251,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim",
     "source_file": "Kübik_Denklemlerin_Sırrı__Tarihsel-Genetik_Yaklaşım.mp4",
     "sha256": "984ee94e998ffd19f267efb4c73714137d7171ae8dc16626ac04ea89c6155f94",

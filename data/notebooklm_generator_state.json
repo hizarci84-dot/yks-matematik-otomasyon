@@ -1,9 +1,9 @@
 {
-  "last_generated_date": "2026-12-18",
+  "last_generated_date": "2026-12-19",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
-    "306e11b8-7766-47ed-85b1-e695ee08e18d": 2,
-    "eaee5f38-e370-410a-8fbd-9957a00ce486": 2,
+    "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
+    "eaee5f38-e370-410a-8fbd-9957a00ce486": 3,
     "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 3,
     "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 2,
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
@@ -17,7 +17,7 @@
     "5c31171e-6069-412b-a460-9ec1a7b88998": 2,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 2,
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 2,
-    "8f663bd5-5038-4723-bb16-1144540b8405": 2,
+    "8f663bd5-5038-4723-bb16-1144540b8405": 3,
     "67f10212-d7ef-4040-9e60-68f5af007d0b": 2,
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
     "2b15b622-b580-4dec-a15c-1373e617a10a": 3,
@@ -498,6 +498,27 @@
       "processed_video_path": "dist/stories/short_videos/kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim.mp4",
       "duration": 58.49,
       "speed": 1.42
+    },
+    {
+      "date": "2026-12-19",
+      "generated_at": "2026-12-19 10:43:33",
+      "topic_title": "Geometride Benzerliğin Gizli Mantığı",
+      "planned_title": "Matematikte Derin Bakis: Framework for Equitable Opportunities to L",
+      "artifact_id": "ce3576c1-0596-4385-ac4e-a081acf62f6a",
+      "source_ids": [
+        "8f663bd5-5038-4723-bb16-1144540b8405",
+        "eaee5f38-e370-410a-8fbd-9957a00ce486",
+        "306e11b8-7766-47ed-85b1-e695ee08e18d"
+      ],
+      "source_titles": [
+        "Framework for Equitable Opportunities to Learn in STEM - Institute of Education Sciences",
+        "History of Mathematics Education - Eolss.net",
+        "HISTORY OF MATHEMATICS IN MATHEMATICS EDUCATION: - Publimath"
+      ],
+      "raw_video_path": "hikaye videolari/Geometride_Benzerliğin_Gizli_Mantığı.mp4",
+      "processed_video_path": "dist/stories/short_videos/geometride_benzerligin_gizli_mantigi.mp4",
+      "duration": 58.48,
+      "speed": 1.1
     }
   ]
 }
