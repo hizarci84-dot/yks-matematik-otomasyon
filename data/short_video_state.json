@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-19 09:54:55 TSİ",
+  "last_published_date": "2026-12-20 10:02:37 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -487,18 +487,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/algisal_cesitlilik_yks_matematikte_ezber_neden_coker.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "cember_denklemi_aslinda_nedir",
       "title": "Çember Denklemi Aslında Nedir",
       "source_file": "Çember_Denklemi_Aslında_Nedir_.mp4",
       "sha256": "9268cd4465b05e7c1d7c352e49c22280c85d73022359e04f7618560146005cdf",
       "video_path": "dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
-      "duration": 58.5,
-      "speed": 1.22
-    },
+      "published_at": "2026-12-20 10:02:37 TSİ",
+      "published_date_tr": "2026-12-20",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17933961012183132"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "yks_matematigini_cozmenin_asil_mantigi",
       "title": "YKS Matematiğini Çözmenin Asıl Mantığı",
@@ -572,5 +581,5 @@
       "speed": 1.1
     }
   ],
-  "last_published_date_tr": "2026-12-19"
+  "last_published_date_tr": "2026-12-20"
 }
