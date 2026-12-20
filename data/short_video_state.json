@@ -579,6 +579,15 @@
       "video_path": "dist/stories/short_videos/geometride_benzerligin_gizli_mantigi.mp4",
       "duration": 58.48,
       "speed": 1.1
+    },
+    {
+      "slug": "formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor",
+      "title": "Formül Ezberlemek Yeni Nesil Sorularda Neden İşe Yaramıyor",
+      "source_file": "Formül_Ezberlemek_Yeni_Nesil_Sorularda_Neden_İşe_Yaramıyor.mp4",
+      "sha256": "1d96e099244faf2851c5e93ac028028163cc1743a5702ee5f88d70a8b4762f3d",
+      "video_path": "dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
+      "duration": 58.5,
+      "speed": 1.27
     }
   ],
   "last_published_date_tr": "2026-12-20"

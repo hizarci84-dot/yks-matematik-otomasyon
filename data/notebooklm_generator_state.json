@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-19",
+  "last_generated_date": "2026-12-20",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
@@ -7,8 +7,8 @@
     "2d2d556a-2a0a-4d22-bd1f-ea634d36bc3a": 3,
     "702dff5a-8028-4eed-8fbd-0aa4c28fd80e": 2,
     "26207921-bae1-4164-a449-c00c4a0b431b": 2,
-    "7e87d29b-41a5-42c2-882f-5e02f49833c0": 2,
-    "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 2,
+    "7e87d29b-41a5-42c2-882f-5e02f49833c0": 3,
+    "12e84435-0a8d-4ba0-a5d2-9b71b0e39926": 3,
     "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 2,
     "883cce4b-aec6-4275-8df7-e50343e62505": 2,
     "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 2,
@@ -27,7 +27,7 @@
     "bc6031cf-b586-44aa-aed8-5c21be773817": 2,
     "f80e9467-eb78-47e4-8ffb-5aae41be5aa8": 2,
     "01eb77a5-2eff-4445-9367-0c36bfcbf828": 2,
-    "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 2,
+    "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 3,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 2,
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 2,
     "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 2,
@@ -519,6 +519,27 @@
       "processed_video_path": "dist/stories/short_videos/geometride_benzerligin_gizli_mantigi.mp4",
       "duration": 58.48,
       "speed": 1.1
+    },
+    {
+      "date": "2026-12-20",
+      "generated_at": "2026-12-20 11:39:15",
+      "topic_title": "Formül Ezberlemek Yeni Nesil Sorularda Neden İşe Yaramıyor",
+      "planned_title": "Matematikte Derin Bakis: MAARİF MODELİ - Öğretim Programları",
+      "artifact_id": "375cafc8-7a4f-4063-ad4a-aa91e84b1292",
+      "source_ids": [
+        "12e84435-0a8d-4ba0-a5d2-9b71b0e39926",
+        "7e87d29b-41a5-42c2-882f-5e02f49833c0",
+        "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5"
+      ],
+      "source_titles": [
+        "MAARİF MODELİ - Öğretim Programları",
+        "Matematik Alan Becerileri (MAB) - Türkiye Yüzyılı Maarif Modeli",
+        "Matematik ve Eğitim Yolculuğu: Tarihsel Gelişim, Bilişsel Kuramlar ve Çağdaş Müfredat Reformları"
+      ],
+      "raw_video_path": "hikaye videolari/Formül_Ezberlemek_Yeni_Nesil_Sorularda_Neden_İşe_Yaramıyor.mp4",
+      "processed_video_path": "dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
+      "duration": 58.5,
+      "speed": 1.27
     }
   ]
 }
