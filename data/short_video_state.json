@@ -597,6 +597,15 @@
       "video_path": "dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
       "duration": 58.5,
       "speed": 1.27
+    },
+    {
+      "slug": "yks_matematikte_netler_neden_artmaz",
+      "title": "YKS Matematikte Netler Neden Artmaz",
+      "source_file": "YKS_Matematikte_Netler_Neden_Artmaz_.mp4",
+      "sha256": "3776a917c73989be6b140e67b8aedd7b8095e244ce33adda4ea64bdbbb43aceb",
+      "video_path": "dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
+      "duration": 58.48,
+      "speed": 1.26
     }
   ],
   "last_published_date_tr": "2026-12-21"

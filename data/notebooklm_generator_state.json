@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-20",
+  "last_generated_date": "2026-12-21",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
@@ -12,13 +12,13 @@
     "4bc8b3ed-ab41-4779-aaa1-246fe6865d1c": 2,
     "883cce4b-aec6-4275-8df7-e50343e62505": 2,
     "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 2,
-    "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 2,
+    "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 3,
     "05944ea3-532e-4f47-91a0-5fcd1f42a725": 2,
     "5c31171e-6069-412b-a460-9ec1a7b88998": 2,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 2,
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 2,
     "8f663bd5-5038-4723-bb16-1144540b8405": 3,
-    "67f10212-d7ef-4040-9e60-68f5af007d0b": 2,
+    "67f10212-d7ef-4040-9e60-68f5af007d0b": 3,
     "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
     "2b15b622-b580-4dec-a15c-1373e617a10a": 3,
     "7c1d8e15-d6e2-4979-8add-318459fb00af": 2,
@@ -30,7 +30,7 @@
     "9f8e5ce4-6a9a-4616-af62-636bb89fa4f5": 3,
     "bcc0a21b-743b-4ea1-ac80-478a1c3f45b4": 2,
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 2,
-    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 2,
+    "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 3,
     "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 2,
     "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 2
   },
@@ -540,6 +540,27 @@
       "processed_video_path": "dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
       "duration": 58.5,
       "speed": 1.27
+    },
+    {
+      "date": "2026-12-21",
+      "generated_at": "2026-12-21 20:26:56",
+      "topic_title": "YKS Matematikte Netler Neden Artmaz?",
+      "planned_title": "Matematikte Derin Bakis: matematik ve eğitim.pdf",
+      "artifact_id": "67e88865-3454-44d8-90dd-aa47884fc8ed",
+      "source_ids": [
+        "67f10212-d7ef-4040-9e60-68f5af007d0b",
+        "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5",
+        "0a0aafb3-109e-43b2-90e2-545c821e3aeb"
+      ],
+      "source_titles": [
+        "matematik ve eğitim.pdf",
+        "matematik ve hayat.pdf",
+        "Math Education Timeline | A Dash of Research"
+      ],
+      "raw_video_path": "hikaye videolari/YKS_Matematikte_Netler_Neden_Artmaz_.mp4",
+      "processed_video_path": "dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
+      "duration": 58.48,
+      "speed": 1.26
     }
   ]
 }

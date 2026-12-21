@@ -128,7 +128,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 7784819,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor",
     "source_file": "Formül_Ezberlemek_Yeni_Nesil_Sorularda_Neden_İşe_Yaramıyor.mp4",
     "sha256": "1d96e099244faf2851c5e93ac028028163cc1743a5702ee5f88d70a8b4762f3d",
@@ -493,6 +493,21 @@
     "source_file": "YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
     "sha256": "166355f9dcee2fd1a122fa4e396f6ca792aa54a32cb62c8b9396b4177e68fb82",
     "title": "YKS'de Neden Tıkanıyorsun (İlişkisel Matematik)"
+  },
+  {
+    "input_path": "hikaye videolari/YKS_Matematikte_Netler_Neden_Artmaz_.mp4",
+    "output_path": "dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
+    "original_duration": 73.96000000000001,
+    "output_duration": 58.48,
+    "speed": 1.2642735042735045,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 7507868,
+    "skipped_existing": false,
+    "slug": "yks_matematikte_netler_neden_artmaz",
+    "source_file": "YKS_Matematikte_Netler_Neden_Artmaz_.mp4",
+    "sha256": "3776a917c73989be6b140e67b8aedd7b8095e244ce33adda4ea64bdbbb43aceb",
+    "title": "YKS Matematikte Netler Neden Artmaz"
   },
   {
     "input_path": "hikaye videolari/YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
