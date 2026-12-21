@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-20 10:02:37 TSİ",
+  "last_published_date": "2026-12-21 10:50:04 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -505,18 +505,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/cember_denklemi_aslinda_nedir.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "yks_matematigini_cozmenin_asil_mantigi",
       "title": "YKS Matematiğini Çözmenin Asıl Mantığı",
       "source_file": "YKS_Matematiğini_Çözmenin_Asıl_Mantığı.mp4",
       "sha256": "797bc7e5d5192dd3e93feb281943351f38d665d507ea6aaaf05de9a5e233e178",
       "video_path": "dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
-      "duration": 58.48,
-      "speed": 1.21
-    },
+      "published_at": "2026-12-21 10:50:04 TSİ",
+      "published_date_tr": "2026-12-21",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18080307323773282"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "yeni_nesil_sorular_ve_kavramsal_mantik",
       "title": "Yeni Nesil Sorular ve Kavramsal Mantık",
@@ -590,5 +599,5 @@
       "speed": 1.27
     }
   ],
-  "last_published_date_tr": "2026-12-20"
+  "last_published_date_tr": "2026-12-21"
 }
