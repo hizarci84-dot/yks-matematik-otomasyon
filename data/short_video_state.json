@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-21 10:50:04 TSİ",
+  "last_published_date": "2026-12-22 10:55:33 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -523,18 +523,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yks_matematigini_cozmenin_asil_mantigi.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "yeni_nesil_sorular_ve_kavramsal_mantik",
       "title": "Yeni Nesil Sorular ve Kavramsal Mantık",
       "source_file": "Yeni_Nesil_Sorular_ve_Kavramsal_Mantık.mp4",
       "sha256": "e45ca335c3c76d18e9e1a821d4d72189ae14844dfff88ef8ebbfd17655ea1f49",
       "video_path": "dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
-      "duration": 58.5,
-      "speed": 1.46
-    },
+      "published_at": "2026-12-22 10:55:33 TSİ",
+      "published_date_tr": "2026-12-22",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18002774649022552"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yeni_nesil_sorular_ve_kavramsal_mantik.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "yks_de_neden_tikaniyorsun_iliskisel_matematik",
       "title": "YKS'de Neden Tıkanıyorsun (İlişkisel Matematik)",
@@ -608,5 +617,5 @@
       "speed": 1.26
     }
   ],
-  "last_published_date_tr": "2026-12-21"
+  "last_published_date_tr": "2026-12-22"
 }
