@@ -624,6 +624,15 @@
       "video_path": "dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
       "duration": 58.48,
       "speed": 1.26
+    },
+    {
+      "slug": "matematikte_ezber_mi_mantik_mi",
+      "title": "Matematikte Ezber mi Mantık mı",
+      "source_file": "Matematikte_Ezber_mi_Mantık_mı_.mp4",
+      "sha256": "6a8bcf29d360273d22306d334f4e78f738357fa84b45aa4499b238b68cdc506f",
+      "video_path": "dist/stories/short_videos/matematikte_ezber_mi_mantik_mi.mp4",
+      "duration": 58.5,
+      "speed": 1.23
     }
   ],
   "last_published_date_tr": "2026-12-23"

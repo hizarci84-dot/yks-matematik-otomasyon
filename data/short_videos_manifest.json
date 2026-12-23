@@ -285,6 +285,21 @@
     "title": "Matematikte Başarının Yüzde 70 i"
   },
   {
+    "input_path": "hikaye videolari/Matematikte_Ezber_mi_Mantık_mı_.mp4",
+    "output_path": "dist/stories/short_videos/matematikte_ezber_mi_mantik_mi.mp4",
+    "original_duration": 71.75,
+    "output_duration": 58.5,
+    "speed": 1.2264957264957266,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 6309526,
+    "skipped_existing": false,
+    "slug": "matematikte_ezber_mi_mantik_mi",
+    "source_file": "Matematikte_Ezber_mi_Mantık_mı_.mp4",
+    "sha256": "6a8bcf29d360273d22306d334f4e78f738357fa84b45aa4499b238b68cdc506f",
+    "title": "Matematikte Ezber mi Mantık mı"
+  },
+  {
     "input_path": "hikaye videolari/Matematikte_Ezber_Neden_İşe_Yaramaz_.mp4",
     "output_path": "dist/stories/short_videos/matematikte_ezber_neden_ise_yaramaz.mp4",
     "original_duration": 66.92,
@@ -503,7 +518,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 7507868,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "yks_matematikte_netler_neden_artmaz",
     "source_file": "YKS_Matematikte_Netler_Neden_Artmaz_.mp4",
     "sha256": "3776a917c73989be6b140e67b8aedd7b8095e244ce33adda4ea64bdbbb43aceb",

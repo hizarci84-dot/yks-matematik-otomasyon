@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-21",
+  "last_generated_date": "2026-12-23",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
@@ -13,13 +13,13 @@
     "883cce4b-aec6-4275-8df7-e50343e62505": 2,
     "17eb8a57-1764-486b-bc37-0e0a4b4a4b4c": 2,
     "0a0aafb3-109e-43b2-90e2-545c821e3aeb": 3,
-    "05944ea3-532e-4f47-91a0-5fcd1f42a725": 2,
-    "5c31171e-6069-412b-a460-9ec1a7b88998": 2,
+    "05944ea3-532e-4f47-91a0-5fcd1f42a725": 3,
+    "5c31171e-6069-412b-a460-9ec1a7b88998": 3,
     "efbdd5ce-7215-415f-a6b3-101e16432e3c": 2,
     "1d1b3b3a-7aa3-4c60-bfa2-551290f4f0c2": 2,
     "8f663bd5-5038-4723-bb16-1144540b8405": 3,
     "67f10212-d7ef-4040-9e60-68f5af007d0b": 3,
-    "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 2,
+    "a278d2fd-c188-4565-aa9e-17a4a27b7c51": 3,
     "2b15b622-b580-4dec-a15c-1373e617a10a": 3,
     "7c1d8e15-d6e2-4979-8add-318459fb00af": 2,
     "955950f7-0eaf-4582-99f8-cb603f8abdfb": 2,
@@ -561,6 +561,27 @@
       "processed_video_path": "dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
       "duration": 58.48,
       "speed": 1.26
+    },
+    {
+      "date": "2026-12-23",
+      "generated_at": "2026-12-23 14:42:32",
+      "topic_title": "Matematikte Ezber mi Mantık mı?",
+      "planned_title": "Matematikte Derin Bakis: Mathematics education timeline text versio",
+      "artifact_id": "39da876f-b174-416c-b269-bc3833684276",
+      "source_ids": [
+        "05944ea3-532e-4f47-91a0-5fcd1f42a725",
+        "5c31171e-6069-412b-a460-9ec1a7b88998",
+        "a278d2fd-c188-4565-aa9e-17a4a27b7c51"
+      ],
+      "source_titles": [
+        "Mathematics education timeline text version - Cambridge Assessment",
+        "NCTM 100 Timeline - National Council of Teachers of Mathematics",
+        "okumalık.pdf"
+      ],
+      "raw_video_path": "hikaye videolari/Matematikte_Ezber_mi_Mantık_mı_.mp4",
+      "processed_video_path": "dist/stories/short_videos/matematikte_ezber_mi_mantik_mi.mp4",
+      "duration": 58.5,
+      "speed": 1.23
     }
   ]
 }
