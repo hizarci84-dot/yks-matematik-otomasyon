@@ -642,6 +642,15 @@
       "video_path": "dist/stories/short_videos/matematikte_ezber_mi_mantik_mi.mp4",
       "duration": 58.5,
       "speed": 1.23
+    },
+    {
+      "slug": "matematigi_anlamanin_iliskisel_yolu",
+      "title": "Matematiği Anlamanın İlişkisel Yolu",
+      "source_file": "Matematiği_Anlamanın_İlişkisel_Yolu.mp4",
+      "sha256": "4883886d93eeed866659cec2bca537acf7e962d4944f95e2443305357f941779",
+      "video_path": "dist/stories/short_videos/matematigi_anlamanin_iliskisel_yolu.mp4",
+      "duration": 58.48,
+      "speed": 1.11
     }
   ],
   "last_published_date_tr": "2026-12-24"

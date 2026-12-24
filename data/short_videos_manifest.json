@@ -293,7 +293,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 6309526,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematikte_ezber_mi_mantik_mi",
     "source_file": "Matematikte_Ezber_mi_Mantık_mı_.mp4",
     "sha256": "6a8bcf29d360273d22306d334f4e78f738357fa84b45aa4499b238b68cdc506f",
@@ -343,6 +343,21 @@
     "source_file": "Matematikte_Hata_Yapmanın_Gizli_Gücü.mp4",
     "sha256": "edd9a65374ab670c83cf44a8a8c39d386318c3f4616013c9777f4fbb96577613",
     "title": "Matematikte Hata Yapmanın Gizli Gücü"
+  },
+  {
+    "input_path": "hikaye videolari/Matematiği_Anlamanın_İlişkisel_Yolu.mp4",
+    "output_path": "dist/stories/short_videos/matematigi_anlamanin_iliskisel_yolu.mp4",
+    "original_duration": 64.69,
+    "output_duration": 58.48,
+    "speed": 1.1058119658119658,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 6014797,
+    "skipped_existing": false,
+    "slug": "matematigi_anlamanin_iliskisel_yolu",
+    "source_file": "Matematiği_Anlamanın_İlişkisel_Yolu.mp4",
+    "sha256": "4883886d93eeed866659cec2bca537acf7e962d4944f95e2443305357f941779",
+    "title": "Matematiği Anlamanın İlişkisel Yolu"
   },
   {
     "input_path": "hikaye videolari/Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
