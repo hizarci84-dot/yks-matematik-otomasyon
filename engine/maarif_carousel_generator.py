@@ -121,6 +121,8 @@ def latex_to_html(expr: str) -> str:
         (r"\ ", " "),
     ):
         s = s.replace(src, dst)
+    # Degree shorthand: 90^\circ -> 90°, while keeping standalone \circ for f ∘ g
+    s = re.sub(r"\^\\circ(?![a-zA-Z])", "°", s)
     # Match full LaTeX command names so prefixes like \in never corrupt \infty
     s = re.sub(r"\\([a-zA-Z]+)(?![a-zA-Z])", lambda m: token_map.get(m.group(1), m.group(0)), s)
 
@@ -196,7 +198,7 @@ def prettify_prose(text: str) -> str:
     s = str(text or "").strip()
     s = s.replace("R\\{0}", "ℝ ∖ {0}").replace(" \\ ", " ∖ ")
     s = s.replace("!=", "≠").replace("<=", "≤").replace(">=", "≥").replace("<->", "↔").replace("->", "→").replace("<-", "←")
-    s = re.sub(r"\bpi\b", "π", s)
+    s = re.sub(r"(?<![a-zA-Z])pi(?![a-zA-Z])", "π", s)
     sub_tbl = str.maketrans("0123456789+-()nkmpqrs", "₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₙₖₘₚqᵣₛ")
     sup_tbl = str.maketrans("0123456789+-()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ⁿ")
     s = re.sub(r"_\(([^()]+)\)", lambda m: m.group(1).translate(sub_tbl), s)
@@ -603,7 +605,7 @@ class MaarifCarouselGenerator:
     def prettify_caption_text(text: str) -> str:
         s = str(text or "")
         s = s.replace("!=", "≠").replace("<=", "≤").replace(">=", "≥").replace("->", "→").replace("<->", "↔")
-        s = re.sub(r"\bpi\b", "π", s)
+        s = re.sub(r"(?<![a-zA-Z])pi(?![a-zA-Z])", "π", s)
         for p_src, p_dst in (("^2", "²"), ("^3", "³"), ("^4", "⁴"), ("^5", "⁵"), ("^6", "⁶"), ("^8", "⁸")):
             s = s.replace(p_src, p_dst)
         return s

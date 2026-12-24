@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 
 from engine.multi_slide_generator import MultiSlideStoryGenerator
 from engine.maarif_carousel_generator import MaarifCarouselGenerator
+from engine.maarif_video_generator import MaarifVideoGenerator
 from engine.video_generator import ReelsVideoGenerator
 
 class InstagramPublisher:
@@ -53,6 +54,7 @@ class InstagramPublisher:
         
         self.multi_slide_gen = MultiSlideStoryGenerator()
         self.maarif_carousel_gen = MaarifCarouselGenerator()
+        self.maarif_video_gen = MaarifVideoGenerator()
         self.video_gen = ReelsVideoGenerator()
 
     def load_state(self):
@@ -697,6 +699,92 @@ class InstagramPublisher:
             "image_urls": image_urls,
         }
 
+    def _create_and_publish_feed_reel_from_url(self, video_url, caption, thumb_offset=None, location_id=None):
+        payload = {
+            "video_url": video_url,
+            "media_type": "REELS",
+            "caption": caption,
+            "share_to_feed": True,
+        }
+        if thumb_offset is not None and int(thumb_offset) > 0:
+            payload["thumb_offset"] = int(thumb_offset)
+        applied_location_id = location_id
+        if location_id:
+            payload["location_id"] = location_id
+
+        try:
+            container_id = self._create_media_container(payload, timeout=30)
+        except Exception as loc_err:
+            if "location_id" in payload:
+                print(f"  ⚠️ Meta location_id ({applied_location_id}) rejected on REELS ({loc_err}); retrying without location tag...")
+                payload.pop("location_id", None)
+                applied_location_id = None
+                container_id = self._create_media_container(payload, timeout=30)
+            else:
+                raise
+
+        print(f"  -> Feed Video container created: {container_id}. Waiting for Meta processing...")
+        self._wait_for_container_ready(container_id, label="Maarif Feed Video", max_polls=24, poll_interval=5)
+        published_id = self._publish_media_container(container_id, timeout=30)
+        return published_id, container_id, applied_location_id
+
+    def publish_reel_feed_post(
+        self,
+        video_path,
+        caption,
+        location_query="Antalya",
+        location_id=None,
+        thumb_offset=None,
+        use_github_cdn=True,
+    ):
+        """Publishes a 1080x1350 (4:5) MP4 video to Instagram Feed (via REELS + share_to_feed=true)."""
+        self._require_credentials()
+        if not os.path.exists(video_path):
+            raise FileNotFoundError(f"Feed video not found: {video_path}")
+
+        print("\n==================================================")
+        print("🎬 PUBLISHING 4:5 FEED VIDEO VIA META GRAPH API")
+        print(f"Target Account ID: {self.account_id}")
+        print(f"Video: {video_path} | Location: {location_query or location_id or 'None'}")
+        print("==================================================")
+
+        if use_github_cdn:
+            self._push_maarif_assets([video_path])
+
+        resolved_location_id = self._resolve_location_id(location_query=location_query, explicit_id=location_id)
+        video_url = self.upload_to_public_url(video_path)
+        try:
+            published_id, container_id, applied_loc = self._create_and_publish_feed_reel_from_url(
+                video_url,
+                caption=caption,
+                thumb_offset=thumb_offset,
+                location_id=resolved_location_id,
+            )
+        except Exception as first_err:
+            if "catbox.moe" in video_url:
+                raise
+            print(f"  ⚠️ İlk URL ile Feed Video yayınlanamadı ({first_err}); Catbox aynası ile yeniden deneniyor...")
+            catbox_url = self._upload_to_catbox(video_path)
+            if not catbox_url:
+                raise
+            video_url = catbox_url
+            published_id, container_id, applied_loc = self._create_and_publish_feed_reel_from_url(
+                video_url,
+                caption=caption,
+                thumb_offset=thumb_offset,
+                location_id=resolved_location_id,
+            )
+
+        print(f"  ✅ SUCCESS: Feed Video is live on Instagram! (Media ID: {published_id})")
+        return {
+            "status": "success",
+            "method": "official_meta_graph_api_feed_video",
+            "post_id": published_id,
+            "container_id": container_id,
+            "location_id": applied_loc,
+            "video_url": video_url,
+        }
+
     def run_daily_maarif_post(
         self,
         post_num=None,
@@ -706,7 +794,7 @@ class InstagramPublisher:
         location_id=None,
         use_github_cdn=True,
     ):
-        """Generates & publishes next 9-12 Maarif Modeli Mathematics 4-slide Carousel post."""
+        """Generates & publishes next 9-12 Maarif Modeli Mathematics 1080x1350 animated Feed Video."""
         curriculum = self._load_json_file(self.maarif_curriculum_file, [])
         if not curriculum:
             raise Exception(f"Maarif curriculum catalog not found or empty: {self.maarif_curriculum_file}")
@@ -736,13 +824,13 @@ class InstagramPublisher:
             post = curriculum[slot_idx]
 
         print("==================================================")
-        print(f"MAARİF GÜNLÜK CAROUSEL: POST #{post['post_num']} ({post['grade_label']} - {post['topic']})")
+        print(f"MAARİF GÜNLÜK VİDEO: POST #{post['post_num']} ({post['grade_label']} - {post['topic']})")
         print(f"Theme: {post['theme']} | Outcome: {post['outcome_code']}")
         print(f"Time (TSİ): {now_tr.strftime('%Y-%m-%d %H:%M:%S')}")
         print("==================================================")
 
-        slide_paths = self.maarif_carousel_gen.generate_carousel(post)
-        caption = MaarifCarouselGenerator.build_caption(post)
+        video_info = self.maarif_video_gen.generate_video(post)
+        caption = MaarifVideoGenerator.build_caption(post)
 
         # Hard safety guard against accidental unwanted brand strings
         if "riyazihane" in caption.lower():
@@ -751,23 +839,22 @@ class InstagramPublisher:
         if dry_run:
             print("\n🧪 DRY-RUN MODE: Skipping Meta Graph API publish & state mutation.")
             print(f"Location target: {location_query or location_id or 'None'} (default ID: {self.DEFAULT_ANTALYA_LOCATION_ID})")
-            print("Generated Slides:")
-            for sp in slide_paths:
-                print(f"  -> {sp}")
+            print(f"Generated Video: {video_info['video_path']} ({video_info['duration_sec']}s, {video_info['size_mb']} MB, thumb={video_info['thumb_offset_ms']}ms)")
             print("\nCaption Preview:\n" + caption)
             return {
                 "status": "dry_run",
                 "post_num": post["post_num"],
-                "slide_paths": slide_paths,
+                "video_info": video_info,
                 "caption": caption,
                 "location_query": location_query,
             }
 
-        result = self.publish_carousel_post(
-            slide_paths,
+        result = self.publish_reel_feed_post(
+            video_info["video_path"],
             caption=caption,
             location_query=location_query,
             location_id=location_id,
+            thumb_offset=video_info.get("thumb_offset_ms"),
             use_github_cdn=use_github_cdn,
         )
 
@@ -777,6 +864,8 @@ class InstagramPublisher:
                 "id": post["id"],
                 "grade": post["grade"],
                 "topic": post["topic"],
+                "format": "video_4x5",
+                "duration_sec": video_info["duration_sec"],
                 "location": location_query or "Antalya",
                 "location_id": result.get("location_id"),
                 "published_at": now_tr.strftime("%Y-%m-%d %H:%M:%S TSİ"),

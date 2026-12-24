@@ -1,4 +1,4 @@
-name: Daily Maarif 9-12 Feed Carousel Publish
+name: Daily Maarif 9-12 Feed Video Publish
 
 on:
   schedule:
@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish-maarif-carousel:
+  publish-maarif-video:
     runs-on: ubuntu-latest
 
     steps:
@@ -99,7 +99,15 @@ jobs:
             exit 1
           fi
 
-      - name: Generate and publish daily Maarif Carousel
+      - name: Ensure FFmpeg is available
+        if: steps.gate.outputs.should_run == 'true'
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 2
+
+      - name: Generate and publish daily Maarif Feed Video
         if: steps.gate.outputs.should_run == 'true'
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
