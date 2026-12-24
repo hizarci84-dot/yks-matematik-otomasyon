@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-23 10:47:48 TSİ",
+  "last_published_date": "2026-12-24 10:50:16 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -559,18 +559,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yks_de_neden_tikaniyorsun_iliskisel_matematik.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "yks_de_formul_ezberlemek_neden_ise_yaramaz",
       "title": "YKS'de Formül Ezberlemek Neden İşe Yaramaz",
       "source_file": "YKS'de_Formül_Ezberlemek_Neden_İşe_Yaramaz_.mp4",
       "sha256": "cf28261735bb7083bf84deb6406c05f59a0cad1b31858b211c0854112f1bdb75",
       "video_path": "dist/stories/short_videos/yks_de_formul_ezberlemek_neden_ise_yaramaz.mp4",
-      "duration": 58.48,
-      "speed": 1.18
-    },
+      "published_at": "2026-12-24 10:50:16 TSİ",
+      "published_date_tr": "2026-12-24",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17900285454653713"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yks_de_formul_ezberlemek_neden_ise_yaramaz.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "denklemlerde_karsiya_atma_ezberinin_icyuzu",
       "title": "Denklemlerde Karşıya Atma Ezberinin İçyüzü",
@@ -635,5 +644,5 @@
       "speed": 1.23
     }
   ],
-  "last_published_date_tr": "2026-12-23"
+  "last_published_date_tr": "2026-12-24"
 }
