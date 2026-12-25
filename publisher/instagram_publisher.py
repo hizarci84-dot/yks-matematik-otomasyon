@@ -882,6 +882,100 @@ class InstagramPublisher:
         print(f"\n✨ SUCCESS: Published Post #{post['post_num']} ({post['grade_label']}). Next scheduled: Post #{next_post['post_num']} ({next_post['grade_label']} - {next_post['topic']}).")
         return result
 
+    def fetch_reels_insights(self, limit=30):
+        """Fetch Reels engagement + retention telemetry (views, reach, watch time, skip rate, saves, shares)."""
+        self._require_credentials()
+        api_base = "https://graph.facebook.com/v22.0"
+        prof = requests.get(
+            f"{api_base}/{self.account_id}",
+            params={"fields": "username,followers_count,media_count", "access_token": self.access_token},
+            timeout=15,
+        ).json()
+        media_res = requests.get(
+            f"{api_base}/{self.account_id}/media",
+            params={
+                "fields": "id,media_type,media_product_type,caption,timestamp,like_count,comments_count,permalink",
+                "limit": limit,
+                "access_token": self.access_token,
+            },
+            timeout=20,
+        ).json()
+        items = media_res.get("data", [])
+        reels = [m for m in items if m.get("media_type") == "VIDEO" or m.get("media_product_type") == "REELS"]
+
+        candidate_metrics = (
+            "views",
+            "reach",
+            "saved",
+            "shares",
+            "total_interactions",
+            "ig_reels_avg_watch_time",
+            "ig_reels_video_view_total_time",
+            "reels_skip_rate",
+        )
+        supported = []
+        permission_error = None
+        if reels:
+            probe_id = reels[0]["id"]
+            for metric in candidate_metrics:
+                sr = requests.get(
+                    f"{api_base}/{probe_id}/insights",
+                    params={"metric": metric, "access_token": self.access_token},
+                    timeout=15,
+                ).json()
+                if "data" in sr and sr["data"]:
+                    supported.append(metric)
+                elif "error" in sr and sr["error"].get("code") == 10:
+                    permission_error = sr["error"].get("message")
+                    break
+
+        metric_str = ",".join(supported)
+        rows = []
+        for m in reels:
+            parsed = {}
+            if supported:
+                ins = requests.get(
+                    f"{api_base}/{m['id']}/insights",
+                    params={"metric": metric_str, "access_token": self.access_token},
+                    timeout=15,
+                ).json()
+                if "error" in ins:
+                    for sm in supported:
+                        sr = requests.get(
+                            f"{api_base}/{m['id']}/insights",
+                            params={"metric": sm, "access_token": self.access_token},
+                            timeout=12,
+                        ).json()
+                        if "data" in sr and sr["data"]:
+                            parsed[sm] = sr["data"][0]["values"][0]["value"]
+                else:
+                    for row in ins.get("data", []):
+                        parsed[row["name"]] = row["values"][0]["value"]
+            rows.append({
+                "id": m["id"],
+                "timestamp": m.get("timestamp"),
+                "likes": m.get("like_count", 0),
+                "comments": m.get("comments_count", 0),
+                "caption_head": (m.get("caption") or "").strip().splitlines()[0][:70] if m.get("caption") else "",
+                "permalink": m.get("permalink"),
+                "insights": parsed,
+            })
+
+        print(f"@{prof.get('username', '?')} | Followers={prof.get('followers_count')} | Reels={len(rows)}")
+        if permission_error:
+            print(f"⚠️ Deep Reels Insights blocked: {permission_error}")
+            print("   Action needed: Add 'instagram_manage_insights' permission to Meta Graph API token.")
+        else:
+            for r in rows[:15]:
+                ins = r["insights"]
+                avg_s = (ins.get("ig_reels_avg_watch_time", 0) or 0) / 1000.0
+                print(
+                    f"  views={ins.get('views','-')} reach={ins.get('reach','-')} "
+                    f"likes={r['likes']} saved={ins.get('saved','-')} shares={ins.get('shares','-')} "
+                    f"avg_watch={avg_s:.1f}s skip={ins.get('reels_skip_rate','-')}% | {r['caption_head']}"
+                )
+        return {"profile": prof, "supported_metrics": supported, "permission_error": permission_error, "reels": rows}
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Instagram Daily Campaign Publisher")
@@ -899,6 +993,7 @@ if __name__ == "__main__":
     parser.add_argument("--location-query", default="Antalya", help="Instagram geo-tag place name (default: Antalya)")
     parser.add_argument("--location-id", default=None, help="Explicit Meta Facebook Place Page ID for Instagram location")
     parser.add_argument("--no-location", action="store_true", help="Disable attaching location_id on Instagram Feed post")
+    parser.add_argument("--insights", action="store_true", help="Fetch Reels insights (views, reach, watch time, skip rate, saves)")
     args = parser.parse_args()
 
     publisher = InstagramPublisher()
@@ -922,6 +1017,8 @@ if __name__ == "__main__":
                 location_id=None if args.no_location else args.location_id,
                 use_github_cdn=True,
             )
+        elif args.insights:
+            publisher.fetch_reels_insights()
         elif args.short_video:
             publisher.publish_video_story(args.short_video, use_github_cdn=args.github_cdn)
         elif args.next_short:

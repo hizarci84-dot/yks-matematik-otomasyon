@@ -39,6 +39,7 @@ Bilgisayarınız kapalıyken Instagram'a doğrudan paylaşım yapabilmek için M
 3. **İzinler (Permissions)** bölümünden şu izinleri ekleyin:
    * `instagram_basic`
    * `instagram_content_publish`
+   * `instagram_manage_insights` (Reels izlenme, erişim, izlenme süresi, kaydetme ve atlama oranı istatistikleri için)
    * `pages_show_list`
    * `pages_read_engagement`
 4. **Generate Access Token** butonuna tıklayın ve izinleri onaylayın.
