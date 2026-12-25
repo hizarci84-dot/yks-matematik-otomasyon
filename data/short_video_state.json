@@ -651,6 +651,15 @@
       "video_path": "dist/stories/short_videos/matematigi_anlamanin_iliskisel_yolu.mp4",
       "duration": 58.48,
       "speed": 1.11
+    },
+    {
+      "slug": "matematigi_ezberlemeden_anlamanin_sirri",
+      "title": "Matematiği Ezberlemeden Anlamanın Sırrı",
+      "source_file": "Matematiği_Ezberlemeden_Anlamanın_Sırrı.mp4",
+      "sha256": "ca44a3671bb1723aea2e6afa9ae116b68d4ca92a8a0230d906944e055136843d",
+      "video_path": "dist/stories/short_videos/matematigi_ezberlemeden_anlamanin_sirri.mp4",
+      "duration": 58.48,
+      "speed": 1.29
     }
   ],
   "last_published_date_tr": "2026-12-24"

@@ -353,11 +353,26 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 6014797,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematigi_anlamanin_iliskisel_yolu",
     "source_file": "Matematiği_Anlamanın_İlişkisel_Yolu.mp4",
     "sha256": "4883886d93eeed866659cec2bca537acf7e962d4944f95e2443305357f941779",
     "title": "Matematiği Anlamanın İlişkisel Yolu"
+  },
+  {
+    "input_path": "hikaye videolari/Matematiği_Ezberlemeden_Anlamanın_Sırrı.mp4",
+    "output_path": "dist/stories/short_videos/matematigi_ezberlemeden_anlamanin_sirri.mp4",
+    "original_duration": 75.7,
+    "output_duration": 58.48,
+    "speed": 1.294017094017094,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 7475097,
+    "skipped_existing": false,
+    "slug": "matematigi_ezberlemeden_anlamanin_sirri",
+    "source_file": "Matematiği_Ezberlemeden_Anlamanın_Sırrı.mp4",
+    "sha256": "ca44a3671bb1723aea2e6afa9ae116b68d4ca92a8a0230d906944e055136843d",
+    "title": "Matematiği Ezberlemeden Anlamanın Sırrı"
   },
   {
     "input_path": "hikaye videolari/Matematiğin_Sessiz_Müziği__İlişkisel_Anlama.mp4",
