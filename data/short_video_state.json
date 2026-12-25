@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-24 10:50:16 TSİ",
+  "last_published_date": "2026-12-25 11:03:17 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -577,18 +577,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yks_de_formul_ezberlemek_neden_ise_yaramaz.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "denklemlerde_karsiya_atma_ezberinin_icyuzu",
       "title": "Denklemlerde Karşıya Atma Ezberinin İçyüzü",
       "source_file": "Denklemlerde_Karşıya_Atma_Ezberinin_İçyüzü.mp4",
       "sha256": "5d8f6f3429fc866cf08351a7549722223c9bedf64795f7bf6b2a68578f7c146a",
       "video_path": "dist/stories/short_videos/denklemlerde_karsiya_atma_ezberinin_icyuzu.mp4",
-      "duration": 58.5,
-      "speed": 1.39
-    },
+      "published_at": "2026-12-25 11:03:17 TSİ",
+      "published_date_tr": "2026-12-25",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17933266416440696"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/denklemlerde_karsiya_atma_ezberinin_icyuzu.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "matematik_formullerinin_arkasindaki_gizli_mantik",
       "title": "Matematik Formüllerinin Arkasındaki Gizli Mantık",
@@ -662,5 +671,5 @@
       "speed": 1.29
     }
   ],
-  "last_published_date_tr": "2026-12-24"
+  "last_published_date_tr": "2026-12-25"
 }
