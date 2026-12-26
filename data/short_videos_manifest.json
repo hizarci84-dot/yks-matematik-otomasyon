@@ -368,7 +368,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 7475097,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematigi_ezberlemeden_anlamanin_sirri",
     "source_file": "Matematiği_Ezberlemeden_Anlamanın_Sırrı.mp4",
     "sha256": "ca44a3671bb1723aea2e6afa9ae116b68d4ca92a8a0230d906944e055136843d",
@@ -538,6 +538,21 @@
     "source_file": "YKS'de_Neden_Tıkanıyorsun_(İlişkisel_Matematik).mp4",
     "sha256": "166355f9dcee2fd1a122fa4e396f6ca792aa54a32cb62c8b9396b4177e68fb82",
     "title": "YKS'de Neden Tıkanıyorsun (İlişkisel Matematik)"
+  },
+  {
+    "input_path": "hikaye videolari/YKS_Matematik__Alan_Modeliyle_Cebir.mp4",
+    "output_path": "dist/stories/short_videos/yks_matematik_alan_modeliyle_cebir.mp4",
+    "original_duration": 74.58,
+    "output_duration": 58.5,
+    "speed": 1.274871794871795,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 6685966,
+    "skipped_existing": false,
+    "slug": "yks_matematik_alan_modeliyle_cebir",
+    "source_file": "YKS_Matematik__Alan_Modeliyle_Cebir.mp4",
+    "sha256": "66a180b3e59973dcc4ca3465803fde129e2e5e8271efc0fa0b38b9cb0362bdf4",
+    "title": "YKS Matematik  Alan Modeliyle Cebir"
   },
   {
     "input_path": "hikaye videolari/YKS_Matematikte_Netler_Neden_Artmaz_.mp4",

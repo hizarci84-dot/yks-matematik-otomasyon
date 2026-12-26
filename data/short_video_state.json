@@ -669,6 +669,15 @@
       "video_path": "dist/stories/short_videos/matematigi_ezberlemeden_anlamanin_sirri.mp4",
       "duration": 58.48,
       "speed": 1.29
+    },
+    {
+      "slug": "yks_matematik_alan_modeliyle_cebir",
+      "title": "YKS Matematik  Alan Modeliyle Cebir",
+      "source_file": "YKS_Matematik__Alan_Modeliyle_Cebir.mp4",
+      "sha256": "66a180b3e59973dcc4ca3465803fde129e2e5e8271efc0fa0b38b9cb0362bdf4",
+      "video_path": "dist/stories/short_videos/yks_matematik_alan_modeliyle_cebir.mp4",
+      "duration": 58.5,
+      "speed": 1.27
     }
   ],
   "last_published_date_tr": "2026-12-25"
