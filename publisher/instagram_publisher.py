@@ -882,8 +882,10 @@ class InstagramPublisher:
         print(f"\n✨ SUCCESS: Published Post #{post['post_num']} ({post['grade_label']}). Next scheduled: Post #{next_post['post_num']} ({next_post['grade_label']} - {next_post['topic']}).")
         return result
 
-    def fetch_reels_insights(self, limit=30):
-        """Fetch Reels engagement + retention telemetry (views, reach, watch time, skip rate, saves, shares)."""
+    def fetch_reels_insights(self, limit=50):
+        """Fetch 28-day account growth funnel + Reels engagement, retention, skip-rate & save/share KPIs."""
+        import concurrent.futures
+
         self._require_credentials()
         api_base = "https://graph.facebook.com/v22.0"
         prof = requests.get(
@@ -891,6 +893,27 @@ class InstagramPublisher:
             params={"fields": "username,followers_count,media_count", "access_token": self.access_token},
             timeout=15,
         ).json()
+
+        # 1. 28-day account-level funnel metrics (reach, views, profile_views, follows, saves, shares)
+        now_ts = int(datetime.now(timezone.utc).timestamp())
+        since_ts = now_ts - 28 * 86400
+        funnel = {}
+        for m_name, extra in (
+            ("reach", {"period": "day", "metric_type": "total_value"}),
+            ("views", {"period": "day", "metric_type": "total_value"}),
+            ("profile_views", {"period": "day", "metric_type": "total_value"}),
+            ("saves", {"period": "day", "metric_type": "total_value"}),
+            ("shares", {"period": "day", "metric_type": "total_value"}),
+            ("comments", {"period": "day", "metric_type": "total_value"}),
+            ("follows_and_unfollows", {"period": "day", "metric_type": "total_value", "breakdown": "follow_type"}),
+        ):
+            params = {"metric": m_name, "since": since_ts, "until": now_ts, "access_token": self.access_token}
+            params.update(extra)
+            r = requests.get(f"{api_base}/{self.account_id}/insights", params=params, timeout=15).json()
+            if "data" in r and r["data"]:
+                funnel[m_name] = r["data"][0].get("total_value", {})
+
+        # 2. Fetch recent media items & probe available Reels insights once
         media_res = requests.get(
             f"{api_base}/{self.account_id}/media",
             params={
@@ -930,8 +953,8 @@ class InstagramPublisher:
                     break
 
         metric_str = ",".join(supported)
-        rows = []
-        for m in reels:
+
+        def _pull_item(m):
             parsed = {}
             if supported:
                 ins = requests.get(
@@ -951,7 +974,7 @@ class InstagramPublisher:
                 else:
                     for row in ins.get("data", []):
                         parsed[row["name"]] = row["values"][0]["value"]
-            rows.append({
+            return {
                 "id": m["id"],
                 "timestamp": m.get("timestamp"),
                 "likes": m.get("like_count", 0),
@@ -959,22 +982,57 @@ class InstagramPublisher:
                 "caption_head": (m.get("caption") or "").strip().splitlines()[0][:70] if m.get("caption") else "",
                 "permalink": m.get("permalink"),
                 "insights": parsed,
-            })
+            }
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            rows = list(ex.map(_pull_item, reels))
 
         print(f"@{prof.get('username', '?')} | Followers={prof.get('followers_count')} | Reels={len(rows)}")
+        if funnel:
+            f_reach = (funnel.get("reach") or {}).get("value", 0)
+            f_views = (funnel.get("views") or {}).get("value", 0)
+            f_pviews = (funnel.get("profile_views") or {}).get("value", 0)
+            f_saves = (funnel.get("saves") or {}).get("value", 0)
+            f_shares = (funnel.get("shares") or {}).get("value", 0)
+            f_comm = (funnel.get("comments") or {}).get("value", 0)
+            f_new = 0
+            f_un = 0
+            for bd in (funnel.get("follows_and_unfollows") or {}).get("breakdowns", []):
+                for res_item in bd.get("results", []):
+                    vals = res_item.get("dimension_values") or []
+                    if vals == ["FOLLOWER"]:
+                        f_new = res_item.get("value", 0)
+                    elif vals == ["NON_FOLLOWER"]:
+                        f_un = res_item.get("value", 0)
+            p_conv = (f_new / f_pviews * 100.0) if f_pviews else 0.0
+            p_ctr = (f_pviews / f_reach * 100.0) if f_reach else 0.0
+            print(
+                f"28d Funnel: reach={f_reach} views={f_views} profile_views={f_pviews} ({p_ctr:.2f}%) "
+                f"new_follows=+{f_new}/-{f_un} (profile->follow={p_conv:.1f}%) saves={f_saves} shares={f_shares} comments={f_comm}"
+            )
+
         if permission_error:
             print(f"⚠️ Deep Reels Insights blocked: {permission_error}")
             print("   Action needed: Add 'instagram_manage_insights' permission to Meta Graph API token.")
         else:
+            low_skip = [r for r in rows if r["insights"].get("reels_skip_rate") is not None and r["insights"]["reels_skip_rate"] < 50]
+            hi_skip = [r for r in rows if r["insights"].get("reels_skip_rate") is not None and r["insights"]["reels_skip_rate"] >= 50]
+            if low_skip and hi_skip:
+                print(
+                    f"Hook Threshold: skip<50% (n={len(low_skip)}) avg_views={sum(r['insights'].get('views',0) for r in low_skip)/len(low_skip):.0f} "
+                    f"vs skip>=50% (n={len(hi_skip)}) avg_views={sum(r['insights'].get('views',0) for r in hi_skip)/len(hi_skip):.0f}"
+                )
             for r in rows[:15]:
                 ins = r["insights"]
                 avg_s = (ins.get("ig_reels_avg_watch_time", 0) or 0) / 1000.0
+                rc = max(1, ins.get("reach", 1))
+                ss_pct = (ins.get("saved", 0) + ins.get("shares", 0)) / rc * 100.0
                 print(
                     f"  views={ins.get('views','-')} reach={ins.get('reach','-')} "
                     f"likes={r['likes']} saved={ins.get('saved','-')} shares={ins.get('shares','-')} "
-                    f"avg_watch={avg_s:.1f}s skip={ins.get('reels_skip_rate','-')}% | {r['caption_head']}"
+                    f"ss={ss_pct:.2f}% avg_watch={avg_s:.1f}s skip={ins.get('reels_skip_rate','-')}% | {r['caption_head']}"
                 )
-        return {"profile": prof, "supported_metrics": supported, "permission_error": permission_error, "reels": rows}
+        return {"profile": prof, "funnel_28d": funnel, "supported_metrics": supported, "permission_error": permission_error, "reels": rows}
 
 if __name__ == "__main__":
     import argparse

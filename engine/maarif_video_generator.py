@@ -69,6 +69,8 @@ def clean_for_tts(text: str) -> str:
         ("√", " karekök "),
         ("·", " çarpı "),
         ("×", " çarpı "),
+        (" − ", " eksi "),
+        (" + ", " artı "),
     ):
         s = s.replace(src, dst)
     for w_src, w_dst in (
@@ -136,7 +138,7 @@ async def _synthesize_segments(segments: List[Tuple[str, Path]], voice: str = "t
         last_err = None
         for attempt in range(3):
             try:
-                comm = edge_tts.Communicate(text, voice, rate="+9%", pitch="+0Hz")
+                comm = edge_tts.Communicate(text, voice, rate="+14%", pitch="+0Hz")
                 await asyncio.wait_for(comm.save(str(path)), timeout=25)
                 if path.exists() and path.stat().st_size > 256:
                     last_err = None
@@ -150,7 +152,12 @@ async def _synthesize_segments(segments: List[Tuple[str, Path]], voice: str = "t
             raise last_err
 
 
-def _mix_audio_segments(clips: List[Tuple[Path, float]], total_dur: float, out_m4a: Path):
+def _mix_audio_segments(
+    clips: List[Tuple[Path, float]],
+    total_dur: float,
+    out_m4a: Path,
+    chime_times: Optional[List[float]] = None,
+):
     cmd = ["ffmpeg", "-y"]
     for clip_path, _ in clips:
         cmd.extend(["-i", str(clip_path)])
@@ -161,9 +168,24 @@ def _mix_audio_segments(clips: List[Tuple[Path, float]], total_dur: float, out_m
         lbl = f"a{idx}"
         filter_parts.append(f"[{idx}:a]aresample=44100,adelay={delay_ms}:all=1[{lbl}]")
         labels.append(f"[{lbl}]")
+
+    # Gentle, royalty-free synthetic pentatonic transition cues at scene cuts
+    chime_freqs = (523, 659, 784)
+    for j, ct in enumerate(chime_times or []):
+        if 0.05 < ct < total_dur - 0.15:
+            freq = chime_freqs[j % len(chime_freqs)]
+            delay_ms = int(round(ct * 1000))
+            clbl = f"c{j}"
+            filter_parts.append(
+                f"sine=frequency={freq}:sample_rate=44100:duration=0.11,"
+                f"afade=t=in:d=0.015,afade=t=out:st=0.03:d=0.08,"
+                f"volume=0.055,adelay={delay_ms}:all=1[{clbl}]"
+            )
+            labels.append(f"[{clbl}]")
+
     filter_complex = (
         ";".join(filter_parts)
-        + f";{''.join(labels)}amix=inputs={len(clips)}:duration=longest:normalize=0,apad[aout]"
+        + f";{''.join(labels)}amix=inputs={len(labels)}:duration=longest:normalize=0,apad[aout]"
     )
     cmd.extend([
         "-filter_complex", filter_complex,
@@ -243,30 +265,28 @@ class MaarifVideoGenerator:
         f_main_math = latex_to_html(formulas[0]["latex"]) if formulas else html_lib.escape(prettify_prose(post["topic"]))
 
         et = post["example_or_trap"]
-        trap_title = concise_sentence(et.get("title", "Sınav Püf Noktası"), max_chars=56)
+        is_trap = et.get("mode", "trap") == "trap"
+        hook_badge = f"SINAV TUZAĞI · #{post_num}/84" if is_trap else f"PRATİK KANIT · #{post_num}/84"
+        grade_short = f"{post['grade']}. Sınıf"
+        trap_title = concise_sentence(et.get("title", "Sınav Püf Noktası"), max_chars=54)
         trap_math = latex_to_html(et.get("solution_latex") or et.get("prompt_latex") or "")
-        trap_takeaway = concise_sentence(et.get("takeaway", ""), max_chars=128)
+        trap_takeaway = concise_sentence(et.get("takeaway", ""), max_chars=120)
 
         q = post["question"]
         q_stem, q_opts = split_question_and_options(q.get("prompt", ""))
         q_expr_html = latex_to_html(q["prompt_latex"]) if _should_show_quiz_expr(post, q_stem) else ""
-        q_hint = concise_sentence(q.get("hint", ""), max_chars=116)
+        q_hint = concise_sentence(q.get("hint", ""), max_chars=106)
 
-        # Keep voiceover crisp (~20-27s total) synced tightly to animation beats
-        v1_line = concise_sentence(raw_h1, max_chars=90)
-        if len(v1_line) < 24:
-            v1_line = f"{v1_line} {concise_sentence(c_meta.get('cover_lead') or post['hook'], max_chars=65)}"
-        v2_line = concise_sentence(raw_h2, max_chars=90)
-        if len(v2_line) < 24:
-            sp_title = (post.get("summary_points") or [{}])[0].get("title", "")
-            if sp_title:
-                v2_line = f"{v2_line} {concise_sentence(sp_title, max_chars=50)}"
+        # High-retention ~16-20s narration: crisp 1-sentence hook -> fast insight -> trap -> save+comment CTA
+        v1_line = concise_sentence(raw_h1, max_chars=78)
+        v2_line = concise_sentence(raw_h2, max_chars=78)
+        v3_line = concise_sentence(et.get("takeaway", f_main_title), max_chars=82)
 
         voice_scripts = [
             clean_for_tts(v1_line),
             clean_for_tts(v2_line),
-            clean_for_tts(f"Unutma! {concise_sentence(et.get('takeaway', f_main_title), max_chars=95)}"),
-            clean_for_tts("Şimdi sıra sende! Soruyu çöz, cevabı yoruma yaz."),
+            clean_for_tts(f"Dikkat! {v3_line}"),
+            clean_for_tts("Sıra sende! Cevabı tek harfle yoruma yaz, sınavdan önce bakmak için kaydet."),
         ]
 
         # Build option pills HTML (supports 3 or 4 options, plus open-ended fallback)
@@ -287,7 +307,7 @@ class MaarifVideoGenerator:
         else:
             opts_html = (
                 '<div id="q-opt-0" class="q-opt">'
-                '<span class="q-letter">💬</span>'
+                '<span class="q-letter">?</span>'
                 '<span>Cevabını Yorumlara Yaz</span>'
                 "</div>"
             )
@@ -310,6 +330,9 @@ class MaarifVideoGenerator:
         return {
             "post_num": post_num,
             "eyebrow": eyebrow,
+            "hook_badge": hook_badge,
+            "is_trap": is_trap,
+            "grade_short": grade_short,
             "h1_html": h1_html,
             "h2_html": h2_html,
             "h3_html": f'<span class="c-sin em-hl">{html_lib.escape(trap_title)}</span>',
@@ -372,11 +395,19 @@ class MaarifVideoGenerator:
   }}
   .handle {{ font-size: 19px; font-weight: 600; color: #94A3B8; letter-spacing: 0.1px; }}
   .topic-tag {{
-    padding: 7px 18px; border-radius: 999px;
+    padding: 8px 18px; border-radius: 999px;
     background: rgba(129, 140, 248, 0.18);
-    border: 1px solid rgba(165, 180, 252, 0.32);
-    font-size: 15.5px; font-weight: 700; letter-spacing: 1.4px;
+    border: 1px solid rgba(165, 180, 252, 0.34);
+    font-size: 15.5px; font-weight: 800; letter-spacing: 1.2px;
     color: #C7D2FE; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+  }}
+  .topic-tag svg {{ flex-shrink: 0; }}
+  .topic-tag.hook-alert {{
+    background: rgba(251, 146, 60, 0.20);
+    border: 1.5px solid rgba(251, 146, 60, 0.58);
+    color: #FDBA74;
+    box-shadow: 0 0 24px rgba(251, 146, 60, 0.22);
   }}
 
   .glass-panel {{
@@ -471,24 +502,43 @@ class MaarifVideoGenerator:
     color: #FDBA74; font-size: 20px; font-weight: 600; line-height: 1.32;
     margin-bottom: 28px; text-align: center;
   }}
-  .quiz-opts {{ width: 100%; display: flex; flex-direction: column; gap: 15px; }}
+  .quiz-opts {{ width: 100%; display: flex; flex-direction: column; gap: 13px; }}
   .q-opt {{
-    padding: 20px 32px; border-radius: 20px;
+    padding: 18px 30px; border-radius: 20px;
     background: rgba(255, 255, 255, 0.07);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 16px 36px rgba(2, 6, 23, 0.28);
     font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
-    font-size: 30px; font-weight: 700; color: #F8FAFC;
-    display: flex; align-items: center; gap: 24px;
+    font-size: 29px; font-weight: 700; color: #F8FAFC;
+    display: flex; align-items: center; gap: 22px;
   }}
   .q-letter {{
-    width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px;
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px;
     background: rgba(129, 140, 248, 0.22); color: #4ADE80;
     display: flex; align-items: center; justify-content: center;
-    font-size: 24px; font-weight: 800;
+    font-size: 23px; font-weight: 800;
   }}
   .quiz-cta {{
-    margin-top: 28px; font-size: 25px; font-weight: 700; color: #FB923C;
+    margin-top: 20px; font-size: 24px; font-weight: 700; color: #FB923C;
+    text-align: center; display: inline-flex; align-items: center; gap: 9px;
+  }}
+  .quiz-timer-track {{
+    margin-top: 10px; width: 320px; height: 6px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12); overflow: hidden;
+  }}
+  .quiz-timer-fill {{
+    height: 100%; width: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #4ADE80 0%, #38BDF8 50%, #FB923C 100%);
+  }}
+  .growth-bar {{
+    margin-top: 14px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }}
+  .g-chip {{
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 17px; font-weight: 700; color: #CBD5E1;
+    display: inline-flex; align-items: center; gap: 7px;
   }}
 
   /* Stacked CSS math styling for dark glass canvas */
@@ -520,8 +570,8 @@ class MaarifVideoGenerator:
   <div class="top-progress"><div id="pfill" class="top-fill"></div></div>
 
   <div class="topbar">
-    <div class="brand">{logo_img}<span class="handle">{BRAND_HANDLE}</span></div>
-    <div id="topic-tag" class="topic-tag">{html_lib.escape(spec['eyebrow'])}</div>
+    <div class="brand">{logo_img}<span class="handle">{BRAND_HANDLE} · {html_lib.escape(spec['grade_short'])}</span></div>
+    <div id="topic-tag" class="topic-tag hook-alert"></div>
   </div>
 
   <div class="headline-wrap">
@@ -553,7 +603,16 @@ class MaarifVideoGenerator:
     <div class="quiz-opts">
       {spec['opts_html']}
     </div>
-    <div id="quiz-cta" class="quiz-cta" style="opacity:0;">Cevabını yoruma yaz 👇</div>
+    <div id="quiz-cta" class="quiz-cta" style="opacity:0;">
+      <span>Tek harfle yoruma yaz</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </div>
+    <div id="quiz-timer-track" class="quiz-timer-track" style="opacity:0;"><div id="quiz-timer-fill" class="quiz-timer-fill"></div></div>
+    <div id="growth-bar" class="growth-bar" style="opacity:0;">
+      <span class="g-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Sınav İçin Kaydet</span>
+      <span class="g-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Arkadaşına Gönder</span>
+      <span class="g-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Seri #{spec['post_num']}/84</span>
+    </div>
   </div>
 
   <div class="footer">
@@ -574,18 +633,25 @@ const H3_HTML = {json.dumps(spec['h3_html'])};
 const H4_HTML = {json.dumps(spec['h4_html'])};
 const PILL1_HTML = {json.dumps(spec['pill_1'])};
 const PILL2_HTML = {json.dumps(spec['pill_2'])};
-const EYEBROW_1 = {json.dumps(spec['eyebrow'])};
+const EYEBROW_1_HTML = {json.dumps(
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+    + ('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+       if spec['is_trap'] else '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>')
+    + '</svg>' + html_lib.escape(spec['hook_badge'])
+)};
+const EYEBROW_2 = {json.dumps(spec['eyebrow'])};
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const norm = (t, t0, t1) => clamp((t - t0) / Math.max(0.001, t1 - t0), 0, 1);
 const easeOut = x => 1 - Math.pow(1 - x, 3);
 const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
+// Compress Act 2 relative offsets (0.70x) so animated proof completes rapidly inside high-retention window
 const parseT = (v) => {{
   if (v === undefined || v === null || v === '') return 0;
   const s = String(v).trim();
-  if (s.startsWith('s2')) return T2 + parseFloat(s.slice(2) || '0');
-  if (s.startsWith('s3')) return T3 + parseFloat(s.slice(2) || '0');
+  if (s.startsWith('s2')) return T2 + parseFloat(s.slice(2) || '0') * 0.70;
+  if (s.startsWith('s3')) return T3 + parseFloat(s.slice(2) || '0') * 0.75;
   return parseFloat(s);
 }};
 
@@ -633,13 +699,27 @@ window.seek = function(t) {{
   o2.style.transform = `translate(${{(42 * Math.sin(p * Math.PI)).toFixed(1)}}px, ${{(-34 * Math.cos(p * Math.PI)).toFixed(1)}}px)`;
 
   drawEls.forEach(d => {{
-    const prog = easeOut(norm(t, d.t0, d.t1));
+    let prog;
+    if (d.t0 < T2) {{
+      // Zero-wait Frame 0: Act 1 strokes start 45% visible and finish briskly by 0.75s
+      prog = clamp(0.45 + 0.55 * easeOut(norm(t, 0, Math.min(0.75, Math.max(0.35, d.t1 - d.t0)))), 0, 1);
+    }} else {{
+      prog = easeOut(norm(t, d.t0, d.t1));
+    }}
     d.el.style.strokeDashoffset = (d.len * (1 - prog)).toFixed(1);
     d.el.style.opacity = prog > 0.01 ? '1' : '0';
   }});
 
   fadeEls.forEach(f => {{
-    let op = easeOut(norm(t, f.t0, f.t1));
+    let op;
+    if (f.t0 < T2) {{
+      const t0Fast = Math.min(f.t0 * 0.22, 0.18);
+      const t1Fast = Math.min(Math.max(t0Fast + 0.35, f.t1 * 0.38), 0.72);
+      const base = f.t0 <= 0.65 ? 0.40 : 0.0;
+      op = base + (1 - base) * easeOut(norm(t, t0Fast, t1Fast));
+    }} else {{
+      op = easeOut(norm(t, f.t0, f.t1));
+    }}
     if (f.out0 !== null && f.out1 !== null) {{
       op *= (1 - easeOut(norm(t, f.out0, f.out1)));
     }}
@@ -670,59 +750,75 @@ window.seek = function(t) {{
   const fStep = document.getElementById('f-step');
 
   if (t < T2) {{
-    tag.textContent = EYEBROW_1;
+    tag.innerHTML = EYEBROW_1_HTML;
+    tag.classList.add('hook-alert');
     headline.innerHTML = H1_HTML;
     diag.style.opacity = 1;
     glassBox.style.opacity = 1;
     ruleLayer.style.opacity = 0;
     quizLayer.style.opacity = 0;
-    twWrap.style.opacity = easeOut(norm(t, 1.3, 2.1)).toFixed(3);
+    twWrap.style.opacity = (0.35 + 0.65 * easeOut(norm(t, 0.0, 0.45))).toFixed(3);
     twPill.innerHTML = PILL1_HTML;
-    fStep.textContent = '01 / 04 · Görsel Sezgi';
+    fStep.textContent = '01 / 04 · Kanca & Sezgi';
   }} else if (t < T3) {{
-    tag.textContent = 'GÖRSEL MANTIK';
+    tag.textContent = EYEBROW_2;
+    tag.classList.remove('hook-alert');
     headline.innerHTML = H2_HTML;
-    const diagOut = 1 - easeOut(norm(t, T3 - 0.45, T3));
+    const diagOut = 1 - easeOut(norm(t, T3 - 0.32, T3));
     diag.style.opacity = diagOut.toFixed(3);
     glassBox.style.opacity = diagOut.toFixed(3);
     ruleLayer.style.opacity = 0;
     quizLayer.style.opacity = 0;
-    twWrap.style.opacity = (easeOut(norm(t, T2 + 0.9, T2 + 1.8)) * diagOut).toFixed(3);
+    twWrap.style.opacity = (easeOut(norm(t, T2 + 0.45, T2 + 1.05)) * diagOut).toFixed(3);
     twPill.innerHTML = PILL2_HTML;
-    fStep.textContent = '02 / 04 · Dönüşüm & Kanıt';
+    fStep.textContent = '02 / 04 · Canlı Kanıt';
   }} else if (t < T4) {{
     tag.textContent = 'ALTIN KURAL';
+    tag.classList.remove('hook-alert');
     headline.innerHTML = H3_HTML;
     diag.style.opacity = 0;
     glassBox.style.opacity = 0;
     twWrap.style.opacity = 0;
     quizLayer.style.opacity = 0;
-    const rOut = 1 - easeOut(norm(t, T4 - 0.4, T4));
-    const rIn = easeOut(norm(t, T3, T3 + 0.45));
+    const rOut = 1 - easeOut(norm(t, T4 - 0.30, T4));
+    const rIn = easeOut(norm(t, T3, T3 + 0.35));
     ruleLayer.style.opacity = (rIn * rOut).toFixed(3);
-    document.getElementById('rule-r1').style.opacity = easeOut(norm(t, T3 + 0.1, T3 + 0.6)).toFixed(3);
-    document.getElementById('rule-r2').style.opacity = easeOut(norm(t, T3 + 0.7, T3 + 1.3)).toFixed(3);
-    document.getElementById('rule-foot').style.opacity = easeOut(norm(t, T3 + 1.5, T3 + 2.2)).toFixed(3);
-    fStep.textContent = '03 / 04 · Özet Kural';
+    const r1 = document.getElementById('rule-r1');
+    const r2 = document.getElementById('rule-r2');
+    const rFoot = document.getElementById('rule-foot');
+    r1.style.opacity = easeOut(norm(t, T3 + 0.05, T3 + 0.45)).toFixed(3);
+    r2.style.opacity = easeOut(norm(t, T3 + 0.65, T3 + 1.15)).toFixed(3);
+    rFoot.style.opacity = easeOut(norm(t, T3 + 1.40, T3 + 1.95)).toFixed(3);
+    const pulse = 0.5 + 0.5 * Math.sin(Math.max(0, t - (T3 + 1.2)) * 3.8);
+    const glow = (0.20 + 0.32 * pulse).toFixed(2);
+    r2.style.boxShadow = `0 20px 44px rgba(2, 6, 23, 0.32), 0 0 ${{(26 + 24 * pulse).toFixed(0)}}px rgba(251, 146, 60, ${{glow}})`;
+    r2.style.transform = `scale(${{(1 + 0.012 * pulse * easeOut(norm(t, T3 + 1.2, T3 + 1.8))).toFixed(4)}})`;
+    fStep.textContent = '03 / 04 · Sınav Püf Noktası';
   }} else {{
     tag.textContent = 'SIRA SENDE';
+    tag.classList.add('hook-alert');
     headline.innerHTML = H4_HTML;
     diag.style.opacity = 0;
     glassBox.style.opacity = 0;
     twWrap.style.opacity = 0;
     ruleLayer.style.opacity = 0;
-    quizLayer.style.opacity = easeOut(norm(t, T4, T4 + 0.45)).toFixed(3);
+    quizLayer.style.opacity = easeOut(norm(t, T4, T4 + 0.35)).toFixed(3);
     for (let i = 0; i < N_OPTS; i++) {{
       const el = document.getElementById('q-opt-' + i);
       if (!el) continue;
-      const ts = T4 + 0.4 + i * 0.32;
-      const pOpt = easeOut(norm(t, ts, ts + 0.4));
+      const ts = T4 + 0.25 + i * 0.24;
+      const pOpt = easeOut(norm(t, ts, ts + 0.32));
       el.style.opacity = pOpt.toFixed(3);
-      el.style.transform = `translateY(${{((1 - pOpt) * 16).toFixed(1)}}px)`;
+      el.style.transform = `translateY(${{((1 - pOpt) * 14).toFixed(1)}}px)`;
     }}
-    const ctaStart = T4 + 0.55 + N_OPTS * 0.32;
-    document.getElementById('quiz-cta').style.opacity = easeOut(norm(t, ctaStart, ctaStart + 0.45)).toFixed(3);
-    fStep.textContent = '04 / 04 · Sıra Sende';
+    const ctaStart = T4 + 0.35 + N_OPTS * 0.24;
+    const ctaOp = easeOut(norm(t, ctaStart, ctaStart + 0.35)).toFixed(3);
+    document.getElementById('quiz-cta').style.opacity = ctaOp;
+    document.getElementById('quiz-timer-track').style.opacity = ctaOp;
+    document.getElementById('growth-bar').style.opacity = ctaOp;
+    const remFrac = 1 - norm(t, ctaStart + 0.2, TOTAL - 0.15);
+    document.getElementById('quiz-timer-fill').style.width = (clamp(remFrac, 0, 1) * 100).toFixed(2) + '%';
+    fStep.textContent = '04 / 04 · Kaydet & Yorumla';
   }}
 }};
 }})();
@@ -747,20 +843,20 @@ window.seek = function(t) {{
             asyncio.run(_synthesize_segments(segments, voice=self.voice))
             durs = [_probe_duration(p) for _, p in segments]
 
-            s1_start = 0.25
-            t2 = max(3.6, s1_start + durs[0] + 0.45)
-            t3 = max(t2 + 4.0, t2 + durs[1] + 0.65)
-            t4 = max(t3 + 3.6, t3 + durs[2] + 0.55)
-            total = t4 + durs[3] + 2.6
+            s1_start = 0.06
+            t2 = max(2.4, s1_start + durs[0] + 0.18)
+            t3 = max(t2 + 2.7, t2 + durs[1] + 0.28)
+            t4 = max(t3 + 2.5, t3 + durs[2] + 0.25)
+            total = t4 + durs[3] + 1.25
 
             mixed_m4a = tmp_dir / "mixed.m4a"
             clips = [
                 (segments[0][1], s1_start),
-                (segments[1][1], t2 + 0.15),
-                (segments[2][1], t3 + 0.15),
-                (segments[3][1], t4 + 0.15),
+                (segments[1][1], t2 + 0.08),
+                (segments[2][1], t3 + 0.08),
+                (segments[3][1], t4 + 0.08),
             ]
-            _mix_audio_segments(clips, total, mixed_m4a)
+            _mix_audio_segments(clips, total, mixed_m4a, chime_times=[t2, t3, t4])
 
             timings = {"t2": t2, "t3": t3, "t4": t4, "total": total}
             html = self.build_html(spec, timings)
@@ -799,7 +895,7 @@ window.seek = function(t) {{
                 finally:
                     browser.close()
 
-        thumb_offset_ms = int(round((t2 + min(3.2, (t3 - t2) * 0.72)) * 1000))
+        thumb_offset_ms = int(round((t2 + min(2.2, (t3 - t2) * 0.75)) * 1000))
         size_mb = out_mp4.stat().st_size / (1024 * 1024)
         print(
             f"Rendered Maarif Video #{post_num:03d}: {out_mp4} "
@@ -821,19 +917,27 @@ window.seek = function(t) {{
             f"🔹 {pt(sp['title'])}: {pt(sp['body'])}"
             for sp in post.get("summary_points", [])[:3]
         )
-        tags = post.get("hashtags", "").strip()
-        if "#antalya" not in tags.lower():
-            tags = f"{tags} #antalya".strip()
+        # Keep strictly <= 5 focused hashtags per Instagram 2025-2026 discovery guidance, always preserving #antalya
+        raw_tags = [t for t in post.get("hashtags", "").strip().split() if t.startswith("#")]
+        non_geo = []
+        for t in raw_tags:
+            tl = t.lower()
+            if tl == "#antalya":
+                continue
+            if tl not in [x.lower() for x in non_geo]:
+                non_geo.append(t)
+        tags = " ".join(non_geo[:4] + ["#antalya"])
         return (
-            f"📌 {post['grade_label']} MATEMATİK | {pt(post['topic'])}\n"
-            f"📚 {post['theme']} • Kazanım: {post['outcome_code']}\n\n"
+            f"🎬 MAARİF 84 SERİ · BÖLÜM {post['post_num']}/84 | {post['grade_label']} MATEMATİK\n"
+            f"📌 {pt(post['topic'])} ({post['outcome_code']})\n\n"
             f"💡 {pt(post['hook'])}\n\n"
             f"📝 Kısa Konu Özeti:\n"
             f"{summary_lines}\n\n"
-            f"🎯 Günün Püf Noktası ({pt(et['title'])}):\n"
+            f"🎯 Sınav Püf Noktası ({pt(et['title'])}):\n"
             f"{pt(et['takeaway'])}\n\n"
-            f"👇 Videonun sonundaki 'Sıra Sende' sorusunu önce kendi başına çöz ve cevabını yoruma yaz!\n"
-            f"🔖 Sınav öncesi elinin altında olması için KAYDETMEYİ unutma.\n\n"
+            f"👇 Videonun sonundaki 'Sıra Sende' sorusunun cevabını TEK HARFLE yoruma yaz!\n"
+            f"🔖 Sınav öncesi tekrar için KAYDET · ✈️ Bu hatayı yapan arkadaşına GÖNDER.\n"
+            f"➕ Tüm 84 bölümü kaçırmamak için {BRAND_HANDLE} hesabını takip et.\n\n"
             f"— — —\n"
             f"✅ Çözüm Anahtarı (Kendini dene, sonra bak):\n"
             f"{pt(q['answer_key'])}\n\n"

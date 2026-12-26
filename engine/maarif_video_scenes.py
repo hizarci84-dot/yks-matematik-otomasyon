@@ -778,16 +778,23 @@ def _scene_tiles_anim(post_num: int) -> Dict:
         return {"svg": _wrap_svg("\n".join(parts)), "pill_1": '<span class="c-cos">Kök derecesi üssün paydasına iner</span>', "pill_2": '<span class="c-sin">Çift kökten dışarı mutlak değer |a| çıkar!</span>'}
 
     if post_num == 17:
-        # Animated (a^2 - b^2) square cut -> shifts b*(a-b) piece to become (a-b)(a+b)!
+        # Animated (a^2 - b^2) square cut -> shifts to become (a+b) x (a-b) rectangle
         parts = [
-            f'<rect class="anim-draw" data-t0="0.3" data-t1="1.3" x="130" y="165" width="310" height="310" rx="14" fill="rgba(74,222,128,0.14)" stroke="{c["cos"]}" stroke-width="3.5"/>',
-            f'<rect class="anim-fade" data-t0="1.2" data-t1="1.9" x="320" y="165" width="120" height="120" rx="10" fill="rgba(251,146,60,0.22)" stroke="{c["sin"]}" stroke-width="3" stroke-dasharray="6 5"/>',
-            _lbl(235, 345, "a² − b²", 38, c["cos"], 800, "middle", 'class="anim-fade" data-t0="0.8" data-t1="1.5"'),
-            _lbl(380, 234, "− b²", 28, c["sin"], 700, "middle", 'class="anim-fade" data-t0="1.3" data-t1="2.0"'),
-            f'<line class="anim-draw" data-t0="s2+0.3" data-t1="s2+1.1" x1="470" y1="320" x2="545" y2="320" stroke="{c["sky"]}" stroke-width="5.5" marker-end="url(#arrSky)"/>',
-            f'<g class="anim-fade" data-t0="s2+0.9" data-t1="s2+1.8"><rect x="575" y="215" width="310" height="210" rx="16" fill="rgba(56,189,248,0.16)" stroke="{c["sky"]}" stroke-width="3.5"/>'
-            + _lbl(730, 330, "(a − b)(a + b)", 34, c["sky"], 800, "middle")
-            + _lbl(730, 195, "a + b", 26, c["ink"], 700, "middle") + _lbl(730, 465, "a − b", 26, c["ink"], 700, "middle") + '</g>',
+            f'<rect class="anim-draw" data-t0="0.2" data-t1="1.1" x="125" y="170" width="310" height="310" rx="14" fill="rgba(74,222,128,0.14)" stroke="{c["cos"]}" stroke-width="3.5"/>',
+            f'<rect class="anim-fade" data-t0="0.9" data-t1="1.6" x="315" y="170" width="120" height="120" rx="10" fill="rgba(251,146,60,0.22)" stroke="{c["sin"]}" stroke-width="3" stroke-dasharray="6 5"/>',
+            _lbl(100, 332, "a", 28, c["ink"], 700, "middle", 'class="anim-fade" data-t0="0.3" data-t1="0.9"'),
+            _lbl(280, 514, "a", 28, c["ink"], 700, "middle", 'class="anim-fade" data-t0="0.3" data-t1="0.9"'),
+            _lbl(375, 152, "b", 26, c["sin"], 700, "middle", 'class="anim-fade" data-t0="0.9" data-t1="1.5"'),
+            _lbl(225, 355, "a² − b²", 38, c["cos"], 800, "middle", 'class="anim-fade" data-t0="0.5" data-t1="1.2"'),
+            _lbl(375, 238, "− b²", 28, c["sin"], 700, "middle", 'class="anim-fade" data-t0="1.0" data-t1="1.7"'),
+            f'<g class="anim-fade" data-t0="0.4" data-t1="1.1" data-out0="s2+0.3" data-out1="s2+0.9">'
+            f'<rect x="562" y="220" width="305" height="210" rx="16" fill="rgba(255,255,255,0.03)" stroke="{c["ghost_stroke"]}" stroke-width="2.5" stroke-dasharray="8 6"/>'
+            + _lbl(714, 338, "Yeni Alan = ?", 30, c["muted"], 700, "middle") + '</g>',
+            f'<line class="anim-draw" data-t0="s2+0.25" data-t1="s2+1.0" x1="462" y1="325" x2="538" y2="325" stroke="{c["sky"]}" stroke-width="5.5" marker-end="url(#arrSky)"/>',
+            f'<g class="anim-fade" data-t0="s2+0.8" data-t1="s2+1.6"><rect x="562" y="220" width="305" height="210" rx="16" fill="rgba(56,189,248,0.16)" stroke="{c["sky"]}" stroke-width="3.5"/>'
+            + _lbl(714, 336, "(a − b)(a + b)", 33, c["sky"], 800, "middle")
+            + _lbl(714, 198, "a + b", 26, c["ink"], 700, "middle")
+            + _lbl(884, 334, "a − b", 25, c["ink"], 700, "start") + '</g>',
         ]
         return {"svg": _wrap_svg("\n".join(parts)), "pill_1": '<span class="c-cos">Büyük kareden küçük b² kesilir</span>', "pill_2": '<span class="c-ok">Kalan alan = (a − b) · (a + b)</span>'}
 
