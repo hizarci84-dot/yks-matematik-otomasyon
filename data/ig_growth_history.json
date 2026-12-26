@@ -1,7 +1,7 @@
 [
   {
     "date_tr": "2026-12-26",
-    "generated_at_tr": "2026-12-26 13:45 TSİ",
+    "generated_at_tr": "2026-12-26 13:53 TSİ",
     "followers": 1308,
     "media_count": 617,
     "funnel_28d": {
@@ -31,10 +31,10 @@
       },
       "MAARIF_4x5": {
         "n": 2,
-        "avg_views": 325.0,
+        "avg_views": 325.5,
         "avg_reach": 282.5,
         "ss_pct": 0.18,
-        "avg_skip": 66.9,
+        "avg_skip": 66.8,
         "avg_watch_s": 4.7,
         "saves": 1,
         "shares": 0,
