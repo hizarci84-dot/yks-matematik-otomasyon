@@ -200,11 +200,12 @@ def _mix_audio_segments(
 
 
 class MaarifVideoGenerator:
-    """Generates Kozmik Cam Bento (1080x1350) animated MP4 math lessons for Instagram Feed."""
+    """Generates Kozmik Cam Bento animated MP4 math lessons (9:16 Reels or 4:5 Feed)."""
 
     W = 1080
-    H = 1350
+    H = 1920
     FPS = 24
+    ASPECT_HEIGHTS = {"4x5": 1350, "9x16": 1920}
 
     def __init__(
         self,
@@ -212,11 +213,14 @@ class MaarifVideoGenerator:
         copy_path: str = "data/maarif_v3_copy.json",
         fonts_dir: str = "assets/fonts/studio",
         voice: str = "tr-TR-AhmetNeural",
+        aspect: str = "9x16",
     ):
         self.output_dir = output_dir
         self.copy_path = copy_path
         self.fonts_dir = Path(fonts_dir)
         self.voice = voice
+        self.aspect = aspect if aspect in self.ASPECT_HEIGHTS else "9x16"
+        self.H = self.ASPECT_HEIGHTS[self.aspect]
         os.makedirs(self.output_dir, exist_ok=True)
         self._v3_copy = self._load_copy_map()
         self._fonts_css = self._build_inlined_fonts_css()
@@ -353,9 +357,30 @@ class MaarifVideoGenerator:
             "voice_scripts": voice_scripts,
         }
 
-    def build_html(self, spec: Dict, timings: Dict[str, float]) -> str:
+    def build_html(self, spec: Dict, timings: Dict[str, float], aspect: Optional[str] = None) -> str:
         logo_img = f'<img src="{self._logo_uri}" />' if self._logo_uri else ""
         t2, t3, t4, total = timings["t2"], timings["t3"], timings["t4"], timings["total"]
+        eff_aspect = aspect if aspect in self.ASPECT_HEIGHTS else self.aspect
+        is_reels = eff_aspect == "9x16"
+        canvas_h = self.ASPECT_HEIGHTS[eff_aspect]
+
+        # Instagram Reels 9:16 safe-zone coordinates (keeps content inside 4:5 center profile-grid crop
+        # AND clear of Reels top header, right engagement icons, and bottom caption/audio bar)
+        topbar_top = 162 if is_reels else 48
+        headline_top = 278 if is_reels else 138
+        headline_h = 148 if is_reels else 138
+        headline_sz = 50 if is_reels else 48
+        glass_top = 446 if is_reels else 282
+        glass_h = 780 if is_reels else 736
+        svg_top = 466 if is_reels else 280
+        takeaway_top = 1260 if is_reels else 1055
+        rule_top = 486 if is_reels else 332
+        rule_right = 108 if is_reels else 94
+        quiz_top = 452 if is_reels else 305
+        quiz_left = 84 if is_reels else 100
+        quiz_right = 112 if is_reels else 100
+        footer_pos = "top: 1518px;" if is_reels else "bottom: 50px;"
+
         stem_sz = 33 if len(spec["q_stem_html"]) < 82 else 27
         expr_sz = 46 if len(re.sub(r"<[^>]+>", "", spec["q_expr_html"])) < 34 else 35
         rule1_sz = 34 if len(re.sub(r"<[^>]+>", "", spec["f_main_math"])) < 36 else 26
@@ -369,7 +394,7 @@ class MaarifVideoGenerator:
   {self._fonts_css}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
-    width: 1080px; height: 1350px; overflow: hidden;
+    width: 1080px; height: {canvas_h}px; overflow: hidden;
     background: linear-gradient(155deg, #0F172A 0%, #1E1B4B 48%, #090D1C 100%);
     font-family: 'DM Sans', 'DejaVu Sans', sans-serif;
     color: #F8FAFC;
@@ -377,7 +402,7 @@ class MaarifVideoGenerator:
   }}
 
   .top-progress {{
-    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    position: absolute; top: 0; left: 0; right: 0; height: 7px;
     background: rgba(255, 255, 255, 0.10);
   }}
   .top-fill {{
@@ -385,7 +410,7 @@ class MaarifVideoGenerator:
     background: linear-gradient(90deg, #4ADE80 0%, #38BDF8 50%, #FB923C 100%);
   }}
   .topbar {{
-    position: absolute; top: 48px; left: 68px; right: 68px;
+    position: absolute; top: {topbar_top}px; left: 68px; right: 68px;
     display: flex; align-items: center; justify-content: space-between;
   }}
   .brand {{ display: flex; align-items: center; gap: 12px; }}
@@ -411,7 +436,7 @@ class MaarifVideoGenerator:
   }}
 
   .glass-panel {{
-    position: absolute; top: 282px; left: 54px; right: 54px; height: 736px;
+    position: absolute; top: {glass_top}px; left: 54px; right: 54px; height: {glass_h}px;
     border-radius: 36px;
     background: rgba(255, 255, 255, 0.045);
     border: 1.5px solid rgba(255, 255, 255, 0.14);
@@ -420,12 +445,12 @@ class MaarifVideoGenerator:
   }}
 
   .headline-wrap {{
-    position: absolute; top: 138px; left: 72px; right: 72px; height: 138px;
+    position: absolute; top: {headline_top}px; left: 72px; right: 72px; height: {headline_h}px;
     display: flex; align-items: center; justify-content: center; text-align: center;
   }}
   .headline {{
     font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
-    font-size: 48px; font-weight: 800; line-height: 1.14;
+    font-size: {headline_sz}px; font-weight: 800; line-height: 1.14;
     letter-spacing: -1.0px; color: #F8FAFC;
   }}
   .c-cos {{ color: #4ADE80; }}
@@ -434,12 +459,12 @@ class MaarifVideoGenerator:
   .em-hl {{ font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; }}
 
   .stage-svg {{
-    position: absolute; top: 280px; left: 40px; width: 1000px; height: 740px;
+    position: absolute; top: {svg_top}px; left: 40px; width: 1000px; height: 740px;
   }}
   .stage-svg text {{ font-family: 'DM Sans', 'DejaVu Sans', sans-serif; }}
 
   .takeaway-wrap {{
-    position: absolute; top: 1055px; left: 72px; right: 72px; height: 130px;
+    position: absolute; top: {takeaway_top}px; left: 72px; right: 72px; height: 132px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
   }}
@@ -454,7 +479,7 @@ class MaarifVideoGenerator:
 
   /* Act 3: Rule cards */
   .rule-layer {{
-    position: absolute; top: 332px; left: 94px; right: 94px;
+    position: absolute; top: {rule_top}px; left: 88px; right: {rule_right}px;
     display: flex; flex-direction: column; gap: 30px;
     opacity: 0; pointer-events: none;
   }}
@@ -482,7 +507,7 @@ class MaarifVideoGenerator:
 
   /* Act 4: Clean quiz screen */
   .quiz-layer {{
-    position: absolute; top: 305px; left: 100px; right: 100px;
+    position: absolute; top: {quiz_top}px; left: {quiz_left}px; right: {quiz_right}px;
     display: flex; flex-direction: column; align-items: center;
     opacity: 0; pointer-events: none;
   }}
@@ -556,7 +581,7 @@ class MaarifVideoGenerator:
   .obar {{ border-top: 2.5px solid #F8FAFC; padding-top: 1px; }}
 
   .footer {{
-    position: absolute; bottom: 50px; left: 68px; right: 68px;
+    position: absolute; {footer_pos} left: 68px; right: 68px;
     display: flex; justify-content: space-between; align-items: center;
     font-size: 18px; font-weight: 600; color: #94A3B8;
   }}
@@ -826,10 +851,12 @@ window.seek = function(t) {{
 </body>
 </html>"""
 
-    def generate_video(self, post: Dict) -> Dict:
-        """Render animated 1080x1350 MP4 with synced edge-tts Turkish voiceover."""
+    def generate_video(self, post: Dict, aspect: Optional[str] = None) -> Dict:
+        """Render animated 9:16 (1080x1920) or 4:5 (1080x1350) MP4 with synced Turkish voiceover."""
         t0 = time.time()
         post_num = int(post["post_num"])
+        eff_aspect = aspect if aspect in self.ASPECT_HEIGHTS else self.aspect
+        canvas_h = self.ASPECT_HEIGHTS[eff_aspect]
         spec = self._build_scene_spec(post)
         out_mp4 = Path(self.output_dir) / f"post_{post_num:03d}.mp4"
 
@@ -859,9 +886,9 @@ window.seek = function(t) {{
             _mix_audio_segments(clips, total, mixed_m4a, chime_times=[t2, t3, t4])
 
             timings = {"t2": t2, "t3": t3, "t4": t4, "total": total}
-            html = self.build_html(spec, timings)
+            html = self.build_html(spec, timings, aspect=eff_aspect)
             total_frames = int(math.ceil(total * self.FPS))
-            print(f"[Video #{post_num:03d}] Audio={total:.2f}s -> Rendering {total_frames} frames @ {self.FPS}fps...", flush=True)
+            print(f"[Video #{post_num:03d} | {eff_aspect} {self.W}x{canvas_h}] Audio={total:.2f}s -> Rendering {total_frames} frames @ {self.FPS}fps...", flush=True)
 
             ffmpeg_cmd = [
                 "ffmpeg", "-y",
@@ -878,7 +905,7 @@ window.seek = function(t) {{
             with sync_playwright() as pw:
                 browser = pw.chromium.launch()
                 try:
-                    page = browser.new_page(viewport={"width": self.W, "height": self.H}, device_scale_factor=1)
+                    page = browser.new_page(viewport={"width": self.W, "height": canvas_h}, device_scale_factor=1)
                     page.set_content(html, wait_until="load")
 
                     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -903,6 +930,8 @@ window.seek = function(t) {{
         )
         return {
             "video_path": str(out_mp4),
+            "aspect": eff_aspect,
+            "resolution": f"{self.W}x{canvas_h}",
             "duration_sec": round(total, 2),
             "thumb_offset_ms": thumb_offset_ms,
             "size_mb": round(size_mb, 2),
@@ -951,12 +980,13 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Generate Maarif Kozmik Cam Bento animated videos")
     parser.add_argument("--post-num", type=int, nargs="+", default=[15], help="1-based post_num list to render")
+    parser.add_argument("--aspect", choices=["9x16", "4x5"], default="9x16", help="Video aspect ratio (9x16 Reels or 4x5 Feed)")
     parser.add_argument("--curriculum", default="data/maarif_curriculum.json", help="Curriculum JSON path")
     args = parser.parse_args()
 
     items = json.loads(Path(args.curriculum).read_text(encoding="utf-8"))
     by_num = {item["post_num"]: item for item in items}
-    gen = MaarifVideoGenerator()
+    gen = MaarifVideoGenerator(aspect=args.aspect)
     for num in args.post_num:
         if num not in by_num:
             raise SystemExit(f"Post #{num} not found in {args.curriculum}")

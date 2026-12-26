@@ -793,8 +793,9 @@ class InstagramPublisher:
         location_query="Antalya",
         location_id=None,
         use_github_cdn=True,
+        aspect="9x16",
     ):
-        """Generates & publishes next 9-12 Maarif Modeli Mathematics 1080x1350 animated Feed Video."""
+        """Generates & publishes next 9-12 Maarif Modeli Mathematics animated Video (9:16 Reels or 4:5 Feed)."""
         curriculum = self._load_json_file(self.maarif_curriculum_file, [])
         if not curriculum:
             raise Exception(f"Maarif curriculum catalog not found or empty: {self.maarif_curriculum_file}")
@@ -829,7 +830,7 @@ class InstagramPublisher:
         print(f"Time (TSİ): {now_tr.strftime('%Y-%m-%d %H:%M:%S')}")
         print("==================================================")
 
-        video_info = self.maarif_video_gen.generate_video(post)
+        video_info = self.maarif_video_gen.generate_video(post, aspect=aspect)
         caption = MaarifVideoGenerator.build_caption(post)
 
         # Hard safety guard against accidental unwanted brand strings
@@ -839,7 +840,11 @@ class InstagramPublisher:
         if dry_run:
             print("\n🧪 DRY-RUN MODE: Skipping Meta Graph API publish & state mutation.")
             print(f"Location target: {location_query or location_id or 'None'} (default ID: {self.DEFAULT_ANTALYA_LOCATION_ID})")
-            print(f"Generated Video: {video_info['video_path']} ({video_info['duration_sec']}s, {video_info['size_mb']} MB, thumb={video_info['thumb_offset_ms']}ms)")
+            print(
+                f"Generated Video: {video_info['video_path']} "
+                f"({video_info.get('aspect', aspect)} {video_info.get('resolution', '')}, "
+                f"{video_info['duration_sec']}s, {video_info['size_mb']} MB, thumb={video_info['thumb_offset_ms']}ms)"
+            )
             print("\nCaption Preview:\n" + caption)
             return {
                 "status": "dry_run",
@@ -864,7 +869,8 @@ class InstagramPublisher:
                 "id": post["id"],
                 "grade": post["grade"],
                 "topic": post["topic"],
-                "format": "video_4x5",
+                "format": f"video_{video_info.get('aspect', aspect)}",
+                "resolution": video_info.get("resolution"),
                 "duration_sec": video_info["duration_sec"],
                 "location": location_query or "Antalya",
                 "location_id": result.get("location_id"),
@@ -1034,6 +1040,181 @@ class InstagramPublisher:
                 )
         return {"profile": prof, "funnel_28d": funnel, "supported_metrics": supported, "permission_error": permission_error, "reels": rows}
 
+    def generate_weekly_report(
+        self,
+        limit=50,
+        history_file="data/ig_growth_history.json",
+        report_file="data/weekly_ig_report.md",
+        notify=False,
+        ntfy_topic="mufithoca_matematik_bildirim",
+    ):
+        """Pull live insights, compute Wox vs Maarif 9:16 vs 4:5 A/B comparison, persist trend log & optional ntfy alert."""
+        data = self.fetch_reels_insights(limit=limit)
+        prof = data["profile"]
+        funnel = data["funnel_28d"]
+        reels = data["reels"]
+
+        maarif_state = self._load_json_file(self.maarif_state_file, {})
+        maarif_fmt_by_id = {
+            str(p.get("post_id")): p.get("format", "video_4x5")
+            for p in maarif_state.get("published_posts", [])
+            if p.get("post_id")
+        }
+
+        buckets = {"WOX_9x16": [], "MAARIF_9x16": [], "MAARIF_4x5": [], "OTHER_REELS": []}
+        for r in reels:
+            pid = str(r["id"])
+            head = r.get("caption_head") or ""
+            if pid in maarif_fmt_by_id:
+                fmt = maarif_fmt_by_id[pid]
+                buckets["MAARIF_9x16" if "9x16" in fmt else "MAARIF_4x5"].append(r)
+            elif head.startswith("🎬 MAARİF") or "SINIF MATEMATİK" in head:
+                buckets["MAARIF_4x5"].append(r)
+            elif head.startswith("📐"):
+                buckets["WOX_9x16"].append(r)
+            else:
+                buckets["OTHER_REELS"].append(r)
+
+        def _agg(items):
+            if not items:
+                return None
+            n = len(items)
+            views = sum(x["insights"].get("views", 0) for x in items)
+            reach = sum(x["insights"].get("reach", 0) for x in items)
+            saves = sum(x["insights"].get("saved", 0) for x in items)
+            shares = sum(x["insights"].get("shares", 0) for x in items)
+            comments = sum(x.get("comments", 0) for x in items)
+            skips = [x["insights"]["reels_skip_rate"] for x in items if x["insights"].get("reels_skip_rate") is not None]
+            watches = [x["insights"]["ig_reels_avg_watch_time"] / 1000.0 for x in items if x["insights"].get("ig_reels_avg_watch_time")]
+            return {
+                "n": n,
+                "avg_views": round(views / n, 1),
+                "avg_reach": round(reach / n, 1),
+                "ss_pct": round((saves + shares) / max(1, reach) * 100.0, 2),
+                "avg_skip": round(sum(skips) / len(skips), 1) if skips else None,
+                "avg_watch_s": round(sum(watches) / len(watches), 1) if watches else None,
+                "saves": saves,
+                "shares": shares,
+                "comments": comments,
+            }
+
+        summary_by_cat = {k: _agg(v) for k, v in buckets.items() if v}
+
+        f_reach = (funnel.get("reach") or {}).get("value", 0)
+        f_views = (funnel.get("views") or {}).get("value", 0)
+        f_pviews = (funnel.get("profile_views") or {}).get("value", 0)
+        f_saves = (funnel.get("saves") or {}).get("value", 0)
+        f_shares = (funnel.get("shares") or {}).get("value", 0)
+        f_comm = (funnel.get("comments") or {}).get("value", 0)
+        f_new, f_un = 0, 0
+        for bd in (funnel.get("follows_and_unfollows") or {}).get("breakdowns", []):
+            for res_item in bd.get("results", []):
+                vals = res_item.get("dimension_values") or []
+                if vals == ["FOLLOWER"]:
+                    f_new = res_item.get("value", 0)
+                elif vals == ["NON_FOLLOWER"]:
+                    f_un = res_item.get("value", 0)
+
+        now_tr = datetime.now(self.TR_TZ)
+        today_tr = now_tr.strftime("%Y-%m-%d")
+        snap = {
+            "date_tr": today_tr,
+            "generated_at_tr": now_tr.strftime("%Y-%m-%d %H:%M TSİ"),
+            "followers": prof.get("followers_count"),
+            "media_count": prof.get("media_count"),
+            "funnel_28d": {
+                "reach": f_reach,
+                "views": f_views,
+                "profile_views": f_pviews,
+                "profile_ctr_pct": round(f_pviews / max(1, f_reach) * 100.0, 2),
+                "new_follows": f_new,
+                "unfollows": f_un,
+                "net_follows": f_new - f_un,
+                "profile_to_follow_pct": round(f_new / max(1, f_pviews) * 100.0, 1),
+                "saves": f_saves,
+                "shares": f_shares,
+                "comments": f_comm,
+            },
+            "categories": summary_by_cat,
+        }
+
+        history = self._load_json_file(history_file, [])
+        prev = history[-1] if history and history[-1].get("date_tr") != today_tr else (history[-2] if len(history) >= 2 else None)
+        if history and history[-1].get("date_tr") == today_tr:
+            history[-1] = snap
+        else:
+            history.append(snap)
+        self._save_json_file(history_file, history)
+
+        delta_f = (snap["followers"] - prev["followers"]) if (prev and prev.get("followers") and snap["followers"]) else 0
+        delta_txt = f" ({delta_f:+d} önceki kayda göre)" if prev else ""
+
+        lines = [
+            f"# 📊 Haftalık Instagram Performans Raporu (@{prof.get('username', 'mufithocailematematik')})",
+            f"*Oluşturulma: {snap['generated_at_tr']}*",
+            "",
+            "## 1. 28 Günlük Büyüme Hunisi",
+            f"- **Takipçi:** `{snap['followers']}`{delta_txt} | **Toplam Gönderi:** `{snap['media_count']}`",
+            f"- **Erişim / İzlenme (28g):** `{f_reach:,}` erişim · `{f_views:,}` izlenme",
+            f"- **Profil Ziyareti → Takip:** `{f_pviews}` ziyaret (`%{snap['funnel_28d']['profile_ctr_pct']}`) → `+{f_new} / -{f_un}` net `{f_new - f_un:+d}` (**`%{snap['funnel_28d']['profile_to_follow_pct']}` dönüşüm**)",
+            f"- **Etkileşim (28g):** `{f_saves}` kaydet · `{f_shares}` paylaşım · `{f_comm}` yorum",
+            "",
+            "## 2. Format & A/B Kıyaslaması (Wox 9:16 vs Maarif 9:16 vs Maarif 4:5)",
+            "| Format | Adet | Ort. İzlenme | Ort. Geçme (Skip) | Ort. İzleme | Kaydet+Paylaş % | Yorum |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for cat_name in ("WOX_9x16", "MAARIF_9x16", "MAARIF_4x5", "OTHER_REELS"):
+            st = summary_by_cat.get(cat_name)
+            if not st:
+                continue
+            sk = f"%{st['avg_skip']}" if st["avg_skip"] is not None else "-"
+            wt = f"{st['avg_watch_s']}s" if st["avg_watch_s"] is not None else "-"
+            lines.append(
+                f"| `{cat_name}` | {st['n']} | {st['avg_views']} | {sk} | {wt} | %{st['ss_pct']} | {st['comments']} |"
+            )
+
+        top_reels = sorted(reels, key=lambda x: x["insights"].get("views", 0), reverse=True)[:5]
+        lines.extend(["", "## 3. En Yüksek İzlenen 5 Reels"])
+        for r in top_reels:
+            ins = r["insights"]
+            lines.append(
+                f"- **{ins.get('views', 0)} izlenme** (skip `%{ins.get('reels_skip_rate', '-')}`, "
+                f"kaydet `{ins.get('saved', 0)}`, paylaşım `{ins.get('shares', 0)}`, yorum `{r.get('comments', 0)}`) — {r['caption_head']}"
+            )
+
+        os.makedirs(os.path.dirname(report_file) or ".", exist_ok=True)
+        with open(report_file, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        print(f"📝 Weekly report saved: {report_file} & {history_file}")
+
+        if notify and ntfy_topic:
+            try:
+                m9 = summary_by_cat.get("MAARIF_9x16")
+                m4 = summary_by_cat.get("MAARIF_4x5")
+                wx = summary_by_cat.get("WOX_9x16")
+                msg_parts = [
+                    f"Takipci: {snap['followers']}{delta_txt}",
+                    f"28g Erisim: {f_reach:,} | Profil->Takip: %{snap['funnel_28d']['profile_to_follow_pct']} (+{f_new}/-{f_un})",
+                    f"Kaydet: {f_saves} | Paylasim: {f_shares} | Yorum: {f_comm}",
+                ]
+                if wx:
+                    msg_parts.append(f"Wox 9:16 (n={wx['n']}): {wx['avg_views']} izlenme, skip %{wx['avg_skip']}")
+                if m9:
+                    msg_parts.append(f"Maarif 9:16 (n={m9['n']}): {m9['avg_views']} izlenme, skip %{m9['avg_skip']}")
+                if m4:
+                    msg_parts.append(f"Maarif 4:5 (n={m4['n']}): {m4['avg_views']} izlenme, skip %{m4['avg_skip']}")
+                requests.post(
+                    f"https://ntfy.sh/{ntfy_topic}",
+                    data="\n".join(msg_parts).encode("utf-8"),
+                    headers={"Title": "Haftalik IG Raporu (@mufithocailematematik)", "Tags": "bar_chart,chart_with_upwards_trend"},
+                    timeout=10,
+                )
+                print(f"📲 Weekly summary pushed via ntfy.sh/{ntfy_topic}")
+            except Exception as nerr:
+                print(f"⚠️ ntfy bildirimi gönderilemedi: {nerr}")
+
+        return snap
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Instagram Daily Campaign Publisher")
@@ -1044,14 +1225,17 @@ if __name__ == "__main__":
     parser.add_argument("--force-short", action="store_true", help="Allow publishing short video story even if already published today")
     parser.add_argument("--reconcile-short-state", default=None, help="Merge a saved local short_video_state.json onto current short_video_state.json")
     parser.add_argument("--github-cdn", action="store_true", help="Commit & push --short-video asset to GitHub CDN before publishing")
-    parser.add_argument("--maarif-post", action="store_true", help="Generate & publish daily 9-12 Maarif Matematik 4-slide Feed Carousel")
-    parser.add_argument("--maarif-dry-run", action="store_true", help="Render Maarif Carousel slides & caption locally without publishing")
+    parser.add_argument("--maarif-post", action="store_true", help="Generate & publish daily 9-12 Maarif Matematik animated video")
+    parser.add_argument("--maarif-dry-run", action="store_true", help="Render Maarif video & caption locally without publishing")
     parser.add_argument("--maarif-num", type=int, default=None, help="Override Maarif post_num (1-84)")
+    parser.add_argument("--maarif-aspect", choices=["9x16", "4x5"], default="9x16", help="Maarif video aspect ratio (default: 9x16 Reels A/B)")
     parser.add_argument("--maarif-force", action="store_true", help="Allow publishing even if already published today")
     parser.add_argument("--location-query", default="Antalya", help="Instagram geo-tag place name (default: Antalya)")
     parser.add_argument("--location-id", default=None, help="Explicit Meta Facebook Place Page ID for Instagram location")
     parser.add_argument("--no-location", action="store_true", help="Disable attaching location_id on Instagram Feed post")
     parser.add_argument("--insights", action="store_true", help="Fetch Reels insights (views, reach, watch time, skip rate, saves)")
+    parser.add_argument("--weekly-report", action="store_true", help="Generate weekly Markdown + JSON growth & A/B report")
+    parser.add_argument("--notify", action="store_true", help="Send summary push notification via ntfy.sh with --weekly-report")
     args = parser.parse_args()
 
     publisher = InstagramPublisher()
@@ -1074,7 +1258,10 @@ if __name__ == "__main__":
                 location_query=None if args.no_location else args.location_query,
                 location_id=None if args.no_location else args.location_id,
                 use_github_cdn=True,
+                aspect=args.maarif_aspect,
             )
+        elif args.weekly_report:
+            publisher.generate_weekly_report(notify=args.notify)
         elif args.insights:
             publisher.fetch_reels_insights()
         elif args.short_video:

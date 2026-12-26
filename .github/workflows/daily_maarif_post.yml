@@ -2,8 +2,8 @@ name: Daily Maarif 9-12 Feed Video Publish
 
 on:
   schedule:
-    # GitHub Actions schedule kuyrugu 10-14 saat gecikebildigi icin sabahtan baslayan kademeli tetikleyiciler.
-    # 19:30 TSİ oncesi uyananlar pip kurulumundan once 2 saniyede atlar; 19:30-23:59 TSİ arasi ilk uyanan paylasir.
+    # GitHub Actions schedule kuyrugu gecikebildigi icin kademeli tetikleyiciler.
+    # 18:00 TSİ Wox Reels ile erisim cakismamasi icin 21:00-23:59 TSİ arasi (>=3 saat bosluk) yayinlanir.
     - cron: '17 3 * * *'
     - cron: '29 5 * * *'
     - cron: '41 7 * * *'
@@ -12,14 +12,22 @@ on:
     - cron: '37 14 * * *'
     - cron: '12 17 * * *'
     - cron: '47 18 * * *'
+    - cron: '19 19 * * *'
   workflow_dispatch:
     inputs:
       post_num:
         description: 'Opsiyonel: Belirli bir gönderi numarasını (1-84) çalıştır'
         required: false
         default: ''
+      aspect_ratio:
+        description: 'Video en-boy oranı A/B testi (9x16 tam ekran Reels veya 4x5 Feed)'
+        type: choice
+        options:
+          - 9x16
+          - 4x5
+        default: '9x16'
       dry_run:
-        description: 'Yalnızca görselleri oluşturup yayınlamadan test et (true/false)'
+        description: 'Yalnızca videoyu oluşturup yayınlamadan test et (true/false)'
         required: false
         default: 'false'
 
@@ -51,12 +59,12 @@ jobs:
           now_tr = datetime.now(tr_tz)
           today_tr = now_tr.strftime("%Y-%m-%d")
           event_name = "${{ github.event_name }}"
-          in_window = (now_tr.hour == 19 and now_tr.minute >= 30) or (20 <= now_tr.hour <= 23)
+          in_window = (21 <= now_tr.hour <= 23)
 
           should_run = True
           if event_name == "schedule":
               if not in_window:
-                  print(f"Skipping early schedule wake-up ({now_tr.strftime('%H:%M')} TSİ; target 19:30-23:59 TSİ).")
+                  print(f"Skipping early schedule wake-up ({now_tr.strftime('%H:%M')} TSİ; target 21:00-23:59 TSİ for >=3h gap after 18:00 Wox Reel).")
                   should_run = False
               elif os.path.exists("data/maarif_state.json"):
                   with open("data/maarif_state.json", encoding="utf-8") as f:
@@ -122,6 +130,11 @@ jobs:
           else
             ARGS="--maarif-post"
           fi
+          ASPECT="${{ github.event.inputs.aspect_ratio }}"
+          if [ -z "$ASPECT" ]; then
+            ASPECT="9x16"
+          fi
+          ARGS="$ARGS --maarif-aspect $ASPECT"
           if [ -n "${{ github.event.inputs.post_num }}" ]; then
             ARGS="$ARGS --maarif-num ${{ github.event.inputs.post_num }}"
           fi

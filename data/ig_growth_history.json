@@ -1,0 +1,56 @@
+[
+  {
+    "date_tr": "2026-12-26",
+    "generated_at_tr": "2026-12-26 13:45 TSİ",
+    "followers": 1308,
+    "media_count": 617,
+    "funnel_28d": {
+      "reach": 26343,
+      "views": 38628,
+      "profile_views": 118,
+      "profile_ctr_pct": 0.45,
+      "new_follows": 70,
+      "unfollows": 33,
+      "net_follows": 37,
+      "profile_to_follow_pct": 59.3,
+      "saves": 118,
+      "shares": 101,
+      "comments": 1
+    },
+    "categories": {
+      "WOX_9x16": {
+        "n": 33,
+        "avg_views": 1375.2,
+        "avg_reach": 1174.7,
+        "ss_pct": 0.68,
+        "avg_skip": 51.8,
+        "avg_watch_s": 16.9,
+        "saves": 156,
+        "shares": 108,
+        "comments": 1
+      },
+      "MAARIF_4x5": {
+        "n": 2,
+        "avg_views": 325.0,
+        "avg_reach": 282.5,
+        "ss_pct": 0.18,
+        "avg_skip": 66.9,
+        "avg_watch_s": 4.7,
+        "saves": 1,
+        "shares": 0,
+        "comments": 0
+      },
+      "OTHER_REELS": {
+        "n": 1,
+        "avg_views": 222.0,
+        "avg_reach": 175.0,
+        "ss_pct": 0.0,
+        "avg_skip": 82.7,
+        "avg_watch_s": 2.5,
+        "saves": 0,
+        "shares": 0,
+        "comments": 0
+      }
+    }
+  }
+]

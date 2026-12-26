@@ -1,0 +1,61 @@
+name: Weekly Instagram Growth & A/B Insights Report
+
+on:
+  schedule:
+    # Her Pazar akşamı ~19:00 TSİ (16:00 UTC) otomatik performans & A/B özet raporu
+    - cron: '11 16 * * 0'
+  workflow_dispatch:
+    inputs:
+      notify_phone:
+        description: 'ntfy.sh üzerinden telefona özet bildirim gönder (true/false)'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-insights:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate weekly Instagram report & A/B snapshot
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          NOTIFY_FLAG="--notify"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.notify_phone }}" = "false" ]; then
+            NOTIFY_FLAG=""
+          fi
+          python publisher/instagram_publisher.py --weekly-report $NOTIFY_FLAG
+
+      - name: Commit updated growth history & report
+        run: |
+          git config --local user.name "Müfit Hoca Bot"
+          git config --local user.email "bot@mufithocailematematik.com"
+          git add data/ig_growth_history.json data/weekly_ig_report.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update weekly Instagram growth report [skip ci]"
+            git pull --rebase --autostash origin ${{ github.ref_name }} || true
+            git push origin ${{ github.ref_name }}
+          else
+            echo "No weekly report changes to push."
+          fi
