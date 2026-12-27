@@ -52,5 +52,70 @@
         "comments": 0
       }
     }
+  },
+  {
+    "date_tr": "2026-12-27",
+    "generated_at_tr": "2026-12-27 23:37 TSİ",
+    "followers": 1308,
+    "media_count": 621,
+    "funnel_28d": {
+      "reach": 26842,
+      "views": 39677,
+      "profile_views": 113,
+      "profile_ctr_pct": 0.42,
+      "new_follows": 71,
+      "unfollows": 33,
+      "net_follows": 38,
+      "profile_to_follow_pct": 62.8,
+      "saves": 123,
+      "shares": 112,
+      "comments": 1
+    },
+    "categories": {
+      "WOX_9x16": {
+        "n": 31,
+        "avg_views": 1269.4,
+        "avg_reach": 1105.0,
+        "ss_pct": 0.69,
+        "avg_skip": 52.5,
+        "avg_watch_s": 16.6,
+        "saves": 140,
+        "shares": 98,
+        "comments": 1
+      },
+      "MAARIF_9x16": {
+        "n": 2,
+        "avg_views": 311.0,
+        "avg_reach": 267.5,
+        "ss_pct": 2.24,
+        "avg_skip": 70.2,
+        "avg_watch_s": 3.6,
+        "saves": 1,
+        "shares": 11,
+        "comments": 0
+      },
+      "MAARIF_4x5": {
+        "n": 2,
+        "avg_views": 351.0,
+        "avg_reach": 305.5,
+        "ss_pct": 0.16,
+        "avg_skip": 68.5,
+        "avg_watch_s": 4.5,
+        "saves": 1,
+        "shares": 0,
+        "comments": 0
+      },
+      "OTHER_REELS": {
+        "n": 1,
+        "avg_views": 222.0,
+        "avg_reach": 175.0,
+        "ss_pct": 0.0,
+        "avg_skip": 82.7,
+        "avg_watch_s": 2.5,
+        "saves": 0,
+        "shares": 0,
+        "comments": 0
+      }
+    }
   }
 ]
