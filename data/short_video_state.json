@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-26 10:47:39 TSİ",
+  "last_published_date": "2026-12-27 10:44:48 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -613,18 +613,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/matematik_formullerinin_arkasindaki_gizli_mantik.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim",
       "title": "Kübik Denklemlerin Sırrı  Tarihsel-Genetik Yaklaşım",
       "source_file": "Kübik_Denklemlerin_Sırrı__Tarihsel-Genetik_Yaklaşım.mp4",
       "sha256": "984ee94e998ffd19f267efb4c73714137d7171ae8dc16626ac04ea89c6155f94",
       "video_path": "dist/stories/short_videos/kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim.mp4",
-      "duration": 58.49,
-      "speed": 1.42
-    },
+      "published_at": "2026-12-27 10:44:48 TSİ",
+      "published_date_tr": "2026-12-27",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18135262273946167"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/kubik_denklemlerin_sirri_tarihsel_genetik_yaklasim.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "geometride_benzerligin_gizli_mantigi",
       "title": "Geometride Benzerliğin Gizli Mantığı",
@@ -689,5 +698,5 @@
       "speed": 1.27
     }
   ],
-  "last_published_date_tr": "2026-12-26"
+  "last_published_date_tr": "2026-12-27"
 }
