@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-26",
+  "last_generated_date": "2026-12-28",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
@@ -32,7 +32,10 @@
     "bf26dd30-6e18-4ea6-879b-71a96a5d539a": 3,
     "7ee1bb03-4d4f-4a16-a7fe-f55bc7cd7ac5": 3,
     "57cbeb3c-28ea-4396-82be-70f7fe8594b0": 3,
-    "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 2
+    "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 2,
+    "6d3f87c4-b9f5-45b5-992b-64de325810f2": 1,
+    "cfb274c3-c6d5-4a54-8676-e6b35e255fa3": 1,
+    "bcc3fc4f-2e32-4e75-9138-8fd4d82db41c": 1
   },
   "generated_history": [
     {
@@ -645,6 +648,27 @@
       "processed_video_path": "dist/stories/short_videos/yks_matematik_alan_modeliyle_cebir.mp4",
       "duration": 58.5,
       "speed": 1.27
+    },
+    {
+      "date": "2026-12-28",
+      "generated_at": "2026-12-28 10:43:31",
+      "topic_title": "Matematik Kaygısı Zihni Nasıl Kilitler?",
+      "planned_title": "Matematikte Derin Bakis: (PDF) Matematik Başarısı ve Matematiğe İli",
+      "artifact_id": "2181151d-13bb-454a-a254-c28ae8358771",
+      "source_ids": [
+        "6d3f87c4-b9f5-45b5-992b-64de325810f2",
+        "cfb274c3-c6d5-4a54-8676-e6b35e255fa3",
+        "bcc3fc4f-2e32-4e75-9138-8fd4d82db41c"
+      ],
+      "source_titles": [
+        "(PDF) Matematik Başarısı ve Matematiğe İlişkin Tutum: Meta-analiz Çalışması",
+        "(PDF) Matematik Duyuşsal Özellik Faktörlerinin Cinsiyete Göre Ölçme Değişmezliğinin İncelenmesi: TIMSS 2019 Türkiye Örneği - ResearchGate",
+        "(PDF) Matematik Kaygısı Müdahale Programının Etkililiğinin İncelenmesi - ResearchGate"
+      ],
+      "raw_video_path": "hikaye videolari/Matematik_Kaygısı_Zihni_Nasıl_Kilitler_.mp4",
+      "processed_video_path": "dist/stories/short_videos/matematik_kaygisi_zihni_nasil_kilitler.mp4",
+      "duration": 58.5,
+      "speed": 1.39
     }
   ]
 }

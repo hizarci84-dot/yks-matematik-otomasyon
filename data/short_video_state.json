@@ -696,6 +696,15 @@
       "video_path": "dist/stories/short_videos/yks_matematik_alan_modeliyle_cebir.mp4",
       "duration": 58.5,
       "speed": 1.27
+    },
+    {
+      "slug": "matematik_kaygisi_zihni_nasil_kilitler",
+      "title": "Matematik Kaygısı Zihni Nasıl Kilitler",
+      "source_file": "Matematik_Kaygısı_Zihni_Nasıl_Kilitler_.mp4",
+      "sha256": "ece8c91e7dcd79dd91136e75646fe1ae214f825090e63c2f0fad7ce31bcd2755",
+      "video_path": "dist/stories/short_videos/matematik_kaygisi_zihni_nasil_kilitler.mp4",
+      "duration": 58.5,
+      "speed": 1.39
     }
   ],
   "last_published_date_tr": "2026-12-27"
