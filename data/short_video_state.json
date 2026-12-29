@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-28 11:48:45 TSİ",
+  "last_published_date": "2026-12-29 11:48:47 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -649,18 +649,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/geometride_benzerligin_gizli_mantigi.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor",
       "title": "Formül Ezberlemek Yeni Nesil Sorularda Neden İşe Yaramıyor",
       "source_file": "Formül_Ezberlemek_Yeni_Nesil_Sorularda_Neden_İşe_Yaramıyor.mp4",
       "sha256": "1d96e099244faf2851c5e93ac028028163cc1743a5702ee5f88d70a8b4762f3d",
       "video_path": "dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
-      "duration": 58.5,
-      "speed": 1.27
-    },
+      "published_at": "2026-12-29 11:48:47 TSİ",
+      "published_date_tr": "2026-12-29",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "18080761799769187"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "yks_matematikte_netler_neden_artmaz",
       "title": "YKS Matematikte Netler Neden Artmaz",
@@ -716,5 +725,5 @@
       "speed": 1.39
     }
   ],
-  "last_published_date_tr": "2026-12-28"
+  "last_published_date_tr": "2026-12-29"
 }
