@@ -1,5 +1,5 @@
 {
-  "last_published_date": "2026-12-29 11:48:47 TSİ",
+  "last_published_date": "2026-12-30 11:33:48 TSİ",
   "published_history": [
     {
       "slug": "357_yillik_hatayi_duzeltmek",
@@ -667,18 +667,27 @@
         "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/formul_ezberlemek_yeni_nesil_sorularda_neden_ise_yaramiyor.mp4",
         "reels_id": null
       }
-    }
-  ],
-  "queue": [
+    },
     {
       "slug": "yks_matematikte_netler_neden_artmaz",
       "title": "YKS Matematikte Netler Neden Artmaz",
       "source_file": "YKS_Matematikte_Netler_Neden_Artmaz_.mp4",
       "sha256": "3776a917c73989be6b140e67b8aedd7b8095e244ce33adda4ea64bdbbb43aceb",
       "video_path": "dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
-      "duration": 58.48,
-      "speed": 1.26
-    },
+      "published_at": "2026-12-30 11:33:48 TSİ",
+      "published_date_tr": "2026-12-30",
+      "result": {
+        "status": "success",
+        "method": "official_meta_graph_api",
+        "story_ids": [
+          "17874590781658794"
+        ],
+        "video_url": "https://raw.githubusercontent.com/hizarci84-dot/yks-matematik-otomasyon/main/dist/stories/short_videos/yks_matematikte_netler_neden_artmaz.mp4",
+        "reels_id": null
+      }
+    }
+  ],
+  "queue": [
     {
       "slug": "matematikte_ezber_mi_mantik_mi",
       "title": "Matematikte Ezber mi Mantık mı",
@@ -734,5 +743,5 @@
       "speed": 1.21
     }
   ],
-  "last_published_date_tr": "2026-12-29"
+  "last_published_date_tr": "2026-12-30"
 }
