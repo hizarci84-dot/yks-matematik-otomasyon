@@ -723,6 +723,15 @@
       "video_path": "dist/stories/short_videos/matematik_kaygisi_zihni_nasil_kilitler.mp4",
       "duration": 58.5,
       "speed": 1.39
+    },
+    {
+      "slug": "gercekci_matematik_egitimi_ezberi_nasil_yener",
+      "title": "Gerçekçi Matematik Eğitimi Ezberi Nasıl Yener",
+      "source_file": "Gerçekçi_Matematik_Eğitimi_Ezberi_Nasıl_Yener.mp4",
+      "sha256": "c4ad0216f4fb6061ba23e4b3d19ef1c068cd762f19a881593c9a4805c0bc8ab4",
+      "video_path": "dist/stories/short_videos/gercekci_matematik_egitimi_ezberi_nasil_yener.mp4",
+      "duration": 58.48,
+      "speed": 1.21
     }
   ],
   "last_published_date_tr": "2026-12-29"

@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-28",
+  "last_generated_date": "2026-12-30",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
@@ -35,7 +35,10 @@
     "47d0b56f-100f-4c77-90a4-3e5d350a77d4": 2,
     "6d3f87c4-b9f5-45b5-992b-64de325810f2": 1,
     "cfb274c3-c6d5-4a54-8676-e6b35e255fa3": 1,
-    "bcc3fc4f-2e32-4e75-9138-8fd4d82db41c": 1
+    "bcc3fc4f-2e32-4e75-9138-8fd4d82db41c": 1,
+    "e002821d-e521-405f-8766-2c993cb0a7ea": 1,
+    "7c8ead06-f1ef-44be-a794-06143274800b": 1,
+    "5accaa15-5c20-475b-b6b7-7daeace815e5": 1
   },
   "generated_history": [
     {
@@ -669,6 +672,27 @@
       "processed_video_path": "dist/stories/short_videos/matematik_kaygisi_zihni_nasil_kilitler.mp4",
       "duration": 58.5,
       "speed": 1.39
+    },
+    {
+      "date": "2026-12-30",
+      "generated_at": "2026-12-30 08:03:21",
+      "topic_title": "Gerçekçi Matematik Eğitimi Ezberi Nasıl Yener",
+      "planned_title": "Matematikte Derin Bakis: (PDF) MATEMATİK BAŞARISINI ETKİLEYEN FAKTÖ",
+      "artifact_id": "d93a8caf-35e7-45c4-a35e-e32ae905f5f5",
+      "source_ids": [
+        "e002821d-e521-405f-8766-2c993cb0a7ea",
+        "7c8ead06-f1ef-44be-a794-06143274800b",
+        "5accaa15-5c20-475b-b6b7-7daeace815e5"
+      ],
+      "source_titles": [
+        "(PDF) MATEMATİK BAŞARISINI ETKİLEYEN FAKTÖRLERİN ÖNCELİKLENDİRİLMESİ: BULANIK DEMATEL UYGULAMASI - ResearchGate",
+        "(PDF) Özel Öğrenme Güçlüğünde Erken Müdahale ve Erken Tanı: Müdahaleye Tepki Modeli [Early Intervention and Early Diagnosis of Specific Learning Disabilities - ResearchGate",
+        "32T.C. Marmara Üniversitesi Eğitim Bilimleri Enstitüsü İlköğretim Matematik Anabilim Dalı Matematik Eğitimi Bilim Dalı"
+      ],
+      "raw_video_path": "hikaye videolari/Gerçekçi_Matematik_Eğitimi_Ezberi_Nasıl_Yener.mp4",
+      "processed_video_path": "dist/stories/short_videos/gercekci_matematik_egitimi_ezberi_nasil_yener.mp4",
+      "duration": 58.48,
+      "speed": 1.21
     }
   ]
 }

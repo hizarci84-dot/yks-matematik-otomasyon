@@ -180,6 +180,21 @@
     "title": "Gerçekçi Matematik  Formüller Nasıl İnşa Edilir"
   },
   {
+    "input_path": "hikaye videolari/Gerçekçi_Matematik_Eğitimi_Ezberi_Nasıl_Yener.mp4",
+    "output_path": "dist/stories/short_videos/gercekci_matematik_egitimi_ezberi_nasil_yener.mp4",
+    "original_duration": 70.82,
+    "output_duration": 58.48,
+    "speed": 1.2105982905982904,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 5462383,
+    "skipped_existing": false,
+    "slug": "gercekci_matematik_egitimi_ezberi_nasil_yener",
+    "source_file": "Gerçekçi_Matematik_Eğitimi_Ezberi_Nasıl_Yener.mp4",
+    "sha256": "c4ad0216f4fb6061ba23e4b3d19ef1c068cd762f19a881593c9a4805c0bc8ab4",
+    "title": "Gerçekçi Matematik Eğitimi Ezberi Nasıl Yener"
+  },
+  {
     "input_path": "hikaye videolari/İlişkisel_Anlama__Matematik_Neden_Ezber_Değildir_.mp4",
     "output_path": "dist/stories/short_videos/iliskisel_anlama_matematik_neden_ezber_degildir.mp4",
     "original_duration": 68.82,
@@ -233,7 +248,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5319613,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "matematik_kaygisi_zihni_nasil_kilitler",
     "source_file": "Matematik_Kaygısı_Zihni_Nasıl_Kilitler_.mp4",
     "sha256": "ece8c91e7dcd79dd91136e75646fe1ae214f825090e63c2f0fad7ce31bcd2755",
