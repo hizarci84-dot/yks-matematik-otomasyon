@@ -1,7 +1,7 @@
 {
-  "current_index": 21,
+  "current_index": 22,
   "total_posts": 84,
-  "last_published_date": "2026-12-30",
+  "last_published_date": "2026-12-31",
   "published_posts": [
     {
       "post_num": 1,
@@ -231,6 +231,19 @@
       "location_id": "114957048520360",
       "published_at": "2026-12-30 22:41:09 TSİ",
       "post_id": "17983144647183662"
+    },
+    {
+      "post_num": 22,
+      "id": "M10-06",
+      "grade": 10,
+      "topic": "Parabollerde Sıfırlar ve Diskriminant (Δ) İlişkisi",
+      "format": "video_9x16",
+      "resolution": "1080x1920",
+      "duration_sec": 23.28,
+      "location": "Antalya",
+      "location_id": "114957048520360",
+      "published_at": "2026-12-31 22:57:51 TSİ",
+      "post_id": "18131347934316860"
     }
   ]
 }
