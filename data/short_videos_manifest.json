@@ -188,7 +188,7 @@
     "width": 720,
     "height": 1280,
     "size_bytes": 5462383,
-    "skipped_existing": false,
+    "skipped_existing": true,
     "slug": "gercekci_matematik_egitimi_ezberi_nasil_yener",
     "source_file": "Gerçekçi_Matematik_Eğitimi_Ezberi_Nasıl_Yener.mp4",
     "sha256": "c4ad0216f4fb6061ba23e4b3d19ef1c068cd762f19a881593c9a4805c0bc8ab4",
@@ -343,6 +343,21 @@
     "source_file": "Matematikte_Ezber_Neden_İşe_Yaramaz_.mp4",
     "sha256": "f3ee80022e7a386089947e0a2f0825e07b93bdae12e390c5acb266b9dddd1d82",
     "title": "Matematikte Ezber Neden İşe Yaramaz"
+  },
+  {
+    "input_path": "hikaye videolari/Matematikte_Ezberi_Çökerten_Yöntem__Kavramsal_Akıl_Yürütme.mp4",
+    "output_path": "dist/stories/short_videos/matematikte_ezberi_cokerten_yontem_kavramsal_akil_yurutme.mp4",
+    "original_duration": 76.23,
+    "output_duration": 58.49,
+    "speed": 1.3030769230769232,
+    "width": 720,
+    "height": 1280,
+    "size_bytes": 8250261,
+    "skipped_existing": false,
+    "slug": "matematikte_ezberi_cokerten_yontem_kavramsal_akil_yurutme",
+    "source_file": "Matematikte_Ezberi_Çökerten_Yöntem__Kavramsal_Akıl_Yürütme.mp4",
+    "sha256": "0bbf31e4655850ebfb9c6c484cf94c3f6f33a8436b547b68b4387fbcccdca6ef",
+    "title": "Matematikte Ezberi Çökerten Yöntem  Kavramsal Akıl Yürütme"
   },
   {
     "input_path": "hikaye videolari/Matematikte_Formüller_Neden_En_Son_Öğretilmeli.mp4",

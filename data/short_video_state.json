@@ -741,6 +741,15 @@
       "video_path": "dist/stories/short_videos/gercekci_matematik_egitimi_ezberi_nasil_yener.mp4",
       "duration": 58.48,
       "speed": 1.21
+    },
+    {
+      "slug": "matematikte_ezberi_cokerten_yontem_kavramsal_akil_yurutme",
+      "title": "Matematikte Ezberi Çökerten Yöntem  Kavramsal Akıl Yürütme",
+      "source_file": "Matematikte_Ezberi_Çökerten_Yöntem__Kavramsal_Akıl_Yürütme.mp4",
+      "sha256": "0bbf31e4655850ebfb9c6c484cf94c3f6f33a8436b547b68b4387fbcccdca6ef",
+      "video_path": "dist/stories/short_videos/matematikte_ezberi_cokerten_yontem_kavramsal_akil_yurutme.mp4",
+      "duration": 58.49,
+      "speed": 1.3
     }
   ],
   "last_published_date_tr": "2026-12-30"

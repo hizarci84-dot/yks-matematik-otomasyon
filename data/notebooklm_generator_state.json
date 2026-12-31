@@ -1,5 +1,5 @@
 {
-  "last_generated_date": "2026-12-30",
+  "last_generated_date": "2026-12-31",
   "source_usage_counts": {
     "2a0a3af1-e318-4a1d-b62d-ee63b5085599": 3,
     "306e11b8-7766-47ed-85b1-e695ee08e18d": 3,
@@ -38,7 +38,10 @@
     "bcc3fc4f-2e32-4e75-9138-8fd4d82db41c": 1,
     "e002821d-e521-405f-8766-2c993cb0a7ea": 1,
     "7c8ead06-f1ef-44be-a794-06143274800b": 1,
-    "5accaa15-5c20-475b-b6b7-7daeace815e5": 1
+    "5accaa15-5c20-475b-b6b7-7daeace815e5": 1,
+    "4b362172-d66a-485a-a0a1-2bf296819783": 1,
+    "dab8b377-b351-4131-89b7-97b435c88dd2": 1,
+    "5942c3c9-9c38-471d-8c3b-0b88a70bfaf7": 1
   },
   "generated_history": [
     {
@@ -693,6 +696,27 @@
       "processed_video_path": "dist/stories/short_videos/gercekci_matematik_egitimi_ezberi_nasil_yener.mp4",
       "duration": 58.48,
       "speed": 1.21
+    },
+    {
+      "date": "2026-12-31",
+      "generated_at": "2026-12-31 09:07:17",
+      "topic_title": "Matematikte Ezberi Çökerten Yöntem: Kavramsal Akıl Yürütme",
+      "planned_title": "Matematikte Derin Bakis: 8. Sınıf Öğrencilerinin Matematik Başarısı",
+      "artifact_id": "b6798b61-f71d-4b37-940e-400aa27dafe1",
+      "source_ids": [
+        "4b362172-d66a-485a-a0a1-2bf296819783",
+        "dab8b377-b351-4131-89b7-97b435c88dd2",
+        "5942c3c9-9c38-471d-8c3b-0b88a70bfaf7"
+      ],
+      "source_titles": [
+        "8. Sınıf Öğrencilerinin Matematik Başarısını Etkileyen Faktörler: TIMSS 2023 Verileriyle Çok Düzeyli Bir Modelleme - RPubs",
+        "Bir Bakışta PISA 2022 – ERG - Eğitim Reformu Girişimi",
+        "ERG PISA 2022 Raporu: Türkiye'de her 5 öğrenciden 1'i temel yeterliliklere sahip değil"
+      ],
+      "raw_video_path": "hikaye videolari/Matematikte_Ezberi_Çökerten_Yöntem__Kavramsal_Akıl_Yürütme.mp4",
+      "processed_video_path": "dist/stories/short_videos/matematikte_ezberi_cokerten_yontem_kavramsal_akil_yurutme.mp4",
+      "duration": 58.49,
+      "speed": 1.3
     }
   ]
 }
